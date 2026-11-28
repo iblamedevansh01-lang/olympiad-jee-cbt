@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olympiad-to-JEE Advanced CBT Simulator v2 | Live Cloud Sync</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #0f766e;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --header-bg: #0f172a;
+      --subbar-bg: #1e293b;
+      --radius: 8px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #991b1b; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover { background: #5b21b6; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: #94a3b8; }
+    .btn-dark { background: #334155; color: #f8fafc; border-color: #475569; }
+    .btn-dark:hover { background: #475569; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-blue { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-green { background: var(--success-bg); color: var(--success); }
+    .badge-amber { background: var(--warning-bg); color: var(--warning); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); }
+    .badge-red { background: var(--danger-bg); color: var(--danger); }
+    .badge-slate { background: #e2e8f0; color: #334155; }
+
+    /* Top Header */
+    .topbar {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--primary);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; color: #fff;
+    }
+    .brand h1 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { font-size: 0.76rem; color: #94a3b8; }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+    .container { max-width: 1360px; margin: 0 auto; padding: 20px; }
+
+    /* Lobby Hero & Grid */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    .hero-banner h2 { font-size: 1.4rem; margin-bottom: 4px; }
+    .hero-banner p { color: #cbd5e1; font-size: 0.9rem; max-width: 720px; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 110px;
+    }
+    .stat-pill .num { font-size: 1.35rem; font-weight: 800; color: #38bdf8; }
+    .stat-pill .lbl { font-size: 0.72rem; text-transform: uppercase; color: #e2e8f0; letter-spacing: 0.04em; }
+
+    .section-title {
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .mock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mock-card h3 { font-size: 1rem; color: var(--text); margin-top: 4px; }
+    .mock-card p { font-size: 0.84rem; color: var(--text-muted); }
+    .mock-meta {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      font-size: 0.78rem; color: var(--text-muted);
+      padding-top: 8px; border-top: 1px solid var(--border-light);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
+    /* Explorer List */
+    .explorer-controls {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    }
+    .explorer-list {
+      max-height: 430px;
+      overflow-y: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+    }
+    .exp-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-item:hover { background: var(--surface-alt); }
+    .exp-q { font-size: 0.86rem; margin-top: 4px; color: #1e293b; }
+
+    /* =========================================================
+       AUTHENTIC TCS iON / JEE ADVANCED CBT EXAM INTERFACE
+       ========================================================= */
+    .cbt-header {
+      background: var(--subbar-bg);
+      color: #fff;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .subj-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .subj-tab {
+      padding: 6px 14px;
+      border-radius: 5px;
+      background: #334155;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .subj-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: #60a5fa;
+    }
+    .timer-box {
+      background: #0f172a;
+      border: 1px solid #475569;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .timer-box.urgent { color: #f87171; border-color: #ef4444; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.65; } }
+
+    .cbt-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      min-height: calc(100vh - 115px);
+    }
+    @media (max-width: 900px) {
+      .cbt-layout { grid-template-columns: 1fr; }
+    }
+
+    .question-pane {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+    .q-ribbon {
+      background: var(--surface-alt);
+      padding: 8px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .q-scroll { padding: 20px 24px; flex: 1; overflow-y: auto; }
+    .q-stem { font-size: 1.02rem; line-height: 1.65; margin-bottom: 16px; color: #0f172a; }
+    .q-svg-wrap {
+      margin: 12px 0 18px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    /* Options */
+    .options-list { display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
+    .opt-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      background: #fff;
+    }
+    .opt-card:hover { border-color: #60a5fa; background: #eff6ff; }
+    .opt-card.selected { border-color: var(--primary); background: #dbeafe; }
+    .opt-marker {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid #94a3b8;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .opt-card.selected .opt-marker {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    .opt-card.mcq .opt-marker { border-radius: 5px; }
+
+    /* Numerical Keypad */
+    .num-pad-box {
+      max-width: 320px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .num-display {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border: 1.5px solid var(--primary);
+      border-radius: 6px;
+      background: #fff;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .key-btn {
+      padding: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .key-btn:hover { background: #e2e8f0; }
+
+    .q-footer {
+      padding: 12px 18px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Right Palette (TCS iON Style) */
+    .palette-pane {
+      background: #f8fafc;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.74rem;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .pal-icon {
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.75rem; flex-shrink: 0;
+    }
+    .st-not-visited { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 4px; }
+    .st-not-answered { background: #dc2626; color: #fff; border-radius: 4px 4px 12px 12px; }
+    .st-answered { background: #16a34a; color: #fff; border-radius: 12px 12px 4px 4px; }
+    .st-marked { background: #7c3aed; color: #fff; border-radius: 50%; }
+    .st-ans-marked {
+      background: #7c3aed; color: #fff; border-radius: 50%;
+      box-shadow: inset 0 0 0 2px #22c55e;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      background: #fff;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .pal-btn {
+      height: 36px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pal-btn.current { outline: 2.5px solid #0f172a; outline-offset: 2px; }
+
+    /* Scientific Calculator Floating Widget */
+    .calc-widget {
+      position: fixed;
+      top: 72px;
+      right: 24px;
+      width: 310px;
+      background: #1e293b;
+      color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+      border: 1px solid #475569;
+      z-index: 900;
+      display: none;
+      overflow: hidden;
+    }
+    .calc-widget.open { display: block; }
+    .calc-hdr {
+      background: #0f172a;
+      padding: 8px 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; font-weight: 700;
+    }
+    .calc-scr {
+      width: 100%;
+      background: #0f172a;
+      color: #38bdf8;
+      border: none;
+      border-bottom: 1px solid #334155;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      text-align: right;
+    }
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 8px;
+    }
+    .c-btn {
+      padding: 8px 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      background: #334155;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .c-btn:hover { background: #475569; }
+    .c-btn.op { background: #2563eb; }
+    .c-btn.eq { background: #16a34a; }
+    .c-btn.clr { background: #dc2626; }
+
+    /* Results & Analytics */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
+    .kpi-lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-light); }
+    th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted); }
+
+    .sol-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #94a3b8;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .sol-card.correct { border-left-color: #16a34a; }
+    .sol-card.partial { border-left-color: #eab308; }
+    .sol-card.incorrect { border-left-color: #dc2626; }
+    .sol-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #14532d;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 10px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px;
+      background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      z-index: 1200;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">CBT</div>
+      <div>
+        <h1>Olympiad → JEE Advanced CBT Simulator v2</h1>
+        <p id="headerSubtitle">90 Built-In Elite Problems + Live Cloud Feed Auto-Sync</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge badge-blue" id="bankCountBadge">Total Bank: 90 Qs</span>
+      <button class="btn btn-dark btn-sm" id="btnSyncFeed" onclick="syncLiveFeed(true)">🔄 Sync Live Feed</button>
+      <button class="btn btn-outline btn-sm" onclick="openActivityLogModal()">📡 Live Feed Log</button>
+      <button class="btn btn-outline btn-sm" onclick="openParserModal()">📄 Handout Parser</button>
+      <button class="btn btn-outline btn-sm" id="btnHomeNav" style="display:none;" onclick="confirmReturnHome()">🏠 Lobby</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: HOME LOBBY & CUSTOM TEST BUILDER
+       ========================================================= -->
+  <main id="viewLobby" class="view active">
+    <div class="container">
+      <div class="hero-banner">
+        <div>
+          <h2>Elite Olympiad-to-JEE Advanced Computer-Based Test Portal</h2>
+          <p>Curated multi-concept problems from MIT (8.012, 8.022, 5.111, 5.60, 18.01, Integration Bee), Harvard (Physics 15a, Chem 30, HMMT), IPhO/INPhO, IChO/INChO, Putnam, IMO/INMO/IOQM, Pathfinder, Irodov, Krotov &amp; Kalda — strictly calibrated to official JEE Advanced syllabus boundaries and partial marking rules.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill"><div class="num" id="statPhysics">30</div><div class="lbl">Physics</div></div>
+          <div class="stat-pill"><div class="num" id="statChemistry">30</div><div class="lbl">Chemistry</div></div>
+          <div class="stat-pill"><div class="num" id="statMath">30</div><div class="lbl">Maths</div></div>
+          <div class="stat-pill"><div class="num" id="statLive">0</div><div class="lbl">Live Cloud</div></div>
+        </div>
+      </div>
+
+      <!-- Curated Mocks -->
+      <div class="section-title">
+        <span>🎯 Pre-Built Curated JEE Advanced &amp; Olympiad Mocks</span>
+        <span class="badge badge-slate">SCQ (+3/-1) • MCQ (+4/-2 Partial) • INT (+4/0)</span>
+      </div>
+      <div class="mock-grid" id="curatedMocksGrid"></div>
+
+      <!-- Custom Builder + Source Explorer -->
+      <div class="two-col">
+        <div class="panel">
+          <div class="section-title"><span>⚙️ Custom CBT Mock Builder</span></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Subject Filter</label>
+              <select id="buildSubject">
+                <option value="ALL">All Subjects (PCM Balanced)</option>
+                <option value="Physics">Physics Only</option>
+                <option value="Chemistry">Chemistry Only</option>
+                <option value="Mathematics">Mathematics Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Elite Source Filter</label>
+              <select id="buildSource">
+                <option value="ALL">All Sources (MIT, Harvard, Olympiads...)</option>
+                <option value="MIT">MIT (8.012, 8.022, 5.111, 18.01, Int. Bee)</option>
+                <option value="Harvard">Harvard &amp; HMMT</option>
+                <option value="IPhO">IPhO / INPhO</option>
+                <option value="IChO">IChO / INChO</option>
+                <option value="Putnam">Putnam / IMO / INMO / IOQM</option>
+                <option value="Pathfinder">Pathfinder / Irodov / Krotov / Kalda</option>
+                <option value="LIVE">Live Cloud Harvested Feed Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Difficulty Tier</label>
+              <select id="buildDiff">
+                <option value="ALL">All Tiers (Advanced + Olympiad)</option>
+                <option value="Advanced">JEE Advanced Rank-Decider</option>
+                <option value="Olympiad">Olympiad Stretch</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Question Format</label>
+              <select id="buildType">
+                <option value="ALL">Mixed (SCQ + MCQ + INT)</option>
+                <option value="SCQ">Single Correct (+3/-1)</option>
+                <option value="MCQ">Multiple Correct (+4/-2)</option>
+                <option value="INT">Non-Negative Integer (+4/0)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Number of Questions</label>
+              <input type="number" id="buildCount" min="1" max="150" value="18" />
+            </div>
+            <div class="form-group">
+              <label>Duration (Minutes)</label>
+              <input type="number" id="buildDuration" min="5" max="360" value="60" />
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%; padding:10px;" onclick="launchCustomMock()">🚀 Launch Custom CBT Test</button>
+
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-light); display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+            <button class="btn btn-outline btn-sm" onclick="exportBankJSON()">⬇️ Export Full JSON Bank</button>
+            <button class="btn btn-outline btn-sm" onclick="openJsonImportModal()">⬆️ Import JSON Bank</button>
+            <button class="btn btn-outline btn-sm" onclick="clearCustomStorage()">🗑️ Clear Custom/Cached</button>
+          </div>
+        </div>
+
+        <!-- Source Bank Explorer -->
+        <div class="panel">
+          <div class="section-title">
+            <span>📚 Source Bank Explorer</span>
+            <span class="badge badge-blue" id="explorerCount">Showing 90</span>
+          </div>
+          <div class="explorer-controls">
+            <input type="text" id="expSearch" placeholder="Search topic, formula, MIT, Pathfinder, Nernst..." oninput="renderExplorer()" style="flex:1; min-width:180px;" />
+            <select id="expSubj" onchange="renderExplorer()" style="width:auto;">
+              <option value="ALL">All Subjects</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Mathematics">Mathematics</option>
+            </select>
+            <select id="expType" onchange="renderExplorer()" style="width:auto;">
+              <option value="ALL">All Types</option>
+              <option value="SCQ">SCQ</option>
+              <option value="MCQ">MCQ</option>
+              <option value="INT">INT</option>
+            </select>
+          </div>
+          <div class="explorer-list" id="explorerList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: AUTHENTIC TCS iON / JEE ADVANCED CBT INTERFACE
+       ========================================================= -->
+  <section id="viewCBT" class="view">
+    <div class="cbt-header">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <strong id="cbtExamTitle" style="font-size:0.95rem;">Mock Exam</strong>
+        <div class="subj-tabs" id="cbtSubjectTabs"></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn btn-dark btn-sm" onclick="toggleCalc()">🧮 Scientific Calculator</button>
+        <div class="timer-box" id="cbtTimer">03:00:00</div>
+      </div>
+    </div>
+
+    <div class="cbt-layout">
+      <!-- Left Question Area -->
+      <div class="question-pane">
+        <div>
+          <div class="q-ribbon">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong id="qNumLabel">Question No. 1</strong>
+              <span class="badge badge-blue" id="qSourceBadge">MIT 8.012</span>
+              <span class="badge badge-slate" id="qTopicBadge">Mechanics</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="badge badge-amber" id="qTypeBadge">Single Correct</span>
+              <span class="badge badge-green" id="qMarksBadge">+3 / -1</span>
+            </div>
+          </div>
+
+          <div class="q-scroll">
+            <div class="q-stem" id="qStem"></div>
+            <div id="qSvgContainer"></div>
+            <div id="qInteraction"></div>
+          </div>
+        </div>
+
+        <div class="q-footer">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-purple" onclick="markForReviewAndNext()">Mark for Review &amp; Next</button>
+            <button class="btn btn-outline" onclick="clearResponse()">Clear Response</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="prevQuestion()">← Previous</button>
+            <button class="btn btn-success" onclick="saveAndNext()">Save &amp; Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Question Palette -->
+      <aside class="palette-pane">
+        <div>
+          <div class="legend-grid">
+            <div class="legend-item"><span class="pal-icon st-answered" id="legAns">0</span> Answered</div>
+            <div class="legend-item"><span class="pal-icon st-not-answered" id="legNotAns">0</span> Not Answered</div>
+            <div class="legend-item"><span class="pal-icon st-not-visited" id="legNotVis">0</span> Not Visited</div>
+            <div class="legend-item"><span class="pal-icon st-marked" id="legMarked">0</span> Marked</div>
+            <div class="legend-item" style="grid-column: span 2;"><span class="pal-icon st-ans-marked" id="legAnsMarked">0</span> Answered &amp; Marked for Review</div>
+          </div>
+
+          <div style="margin:12px 0 6px; font-size:0.82rem; font-weight:700; color:var(--text-muted);" id="paletteHeader">Question Palette</div>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="openPaperModal()">📋 View Full Question Paper</button>
+          <button class="btn btn-primary" style="width:100%; padding:11px;" onclick="openSubmitModal()">Submit Exam</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: POST-TEST DIAGNOSTIC ANALYTICS & SOLUTIONS
+       ========================================================= -->
+  <section id="viewResults" class="view">
+    <div class="container">
+      <div class="hero-banner">
+        <div>
+          <h2 id="resTitle">Exam Diagnostic Report</h2>
+          <p id="resSub">Official JEE Advanced Partial Marking Evaluation</p>
+        </div>
+        <button class="btn btn-outline" onclick="returnHome()">← Back to CBT Lobby</button>
+      </div>
+
+      <div class="kpi-grid" id="resKpis"></div>
+
+      <div class="panel" style="margin-bottom:22px; overflow-x:auto;">
+        <div class="section-title"><span>📊 Subject-Wise Performance Breakdown</span></div>
+        <table id="resSubjTable"></table>
+      </div>
+
+      <div class="section-title">
+        <span>🧠 Detailed Question-by-Question Review &amp; Olympiad Derivations</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="filterReview('ALL')">All</button>
+          <button class="btn btn-outline btn-sm" onclick="filterReview('CORRECT')">Correct</button>
+          <button class="btn btn-outline btn-sm" onclick="filterReview('PARTIAL')">Partial</button>
+          <button class="btn btn-outline btn-sm" onclick="filterReview('INCORRECT')">Incorrect</button>
+          <button class="btn btn-outline btn-sm" onclick="filterReview('UNATTEMPTED')">Unattempted</button>
+        </div>
+      </div>
+      <div id="reviewContainer"></div>
+    </div>
+  </section>
+
+  <!-- FLOATING SCIENTIFIC CALCULATOR -->
+  <div class="calc-widget" id="calcWidget">
+    <div class="calc-hdr">
+      <span>TCS iON Scientific Calculator (RAD)</span>
+      <button style="background:none; border:none; color:#94a3b8; cursor:pointer; font-weight:700;" onclick="toggleCalc()">✕</button>
+    </div>
+    <input type="text" class="calc-scr" id="calcDisplay" readonly value="0" />
+    <div class="calc-keys">
+      <button class="c-btn" onclick="calcFn('sin')">sin</button>
+      <button class="c-btn" onclick="calcFn('cos')">cos</button>
+      <button class="c-btn" onclick="calcFn('tan')">tan</button>
+      <button class="c-btn" onclick="calcFn('ln')">ln</button>
+      <button class="c-btn clr" onclick="calcClear()">AC</button>
+
+      <button class="c-btn" onclick="calcFn('sqrt')">√</button>
+      <button class="c-btn" onclick="calcAdd('**')">xʸ</button>
+      <button class="c-btn" onclick="calcFn('log')">log</button>
+      <button class="c-btn" onclick="calcAdd('Math.PI')">π</button>
+      <button class="c-btn" onclick="calcBack()">⌫</button>
+
+      <button class="c-btn" onclick="calcAdd('7')">7</button>
+      <button class="c-btn" onclick="calcAdd('8')">8</button>
+      <button class="c-btn" onclick="calcAdd('9')">9</button>
+      <button class="c-btn" onclick="calcAdd('(')">(</button>
+      <button class="c-btn op" onclick="calcAdd('/')">÷</button>
+
+      <button class="c-btn" onclick="calcAdd('4')">4</button>
+      <button class="c-btn" onclick="calcAdd('5')">5</button>
+      <button class="c-btn" onclick="calcAdd('6')">6</button>
+      <button class="c-btn" onclick="calcAdd(')')">)</button>
+      <button class="c-btn op" onclick="calcAdd('*')">×</button>
+
+      <button class="c-btn" onclick="calcAdd('1')">1</button>
+      <button class="c-btn" onclick="calcAdd('2')">2</button>
+      <button class="c-btn" onclick="calcAdd('3')">3</button>
+      <button class="c-btn" onclick="calcAdd('Math.E')">e</button>
+      <button class="c-btn op" onclick="calcAdd('-')">−</button>
+
+      <button class="c-btn" onclick="calcAdd('0')">0</button>
+      <button class="c-btn" onclick="calcAdd('.')">.</button>
+      <button class="c-btn" onclick="calcUseAns()">ANS</button>
+      <button class="c-btn eq" onclick="calcEval()">=</button>
+      <button class="c-btn op" onclick="calcAdd('+')">+</button>
+    </div>
+  </div>
+
+  <!-- GENERIC MODAL -->
+  <div class="modal-backdrop" id="appModal">
+    <div class="modal-dialog" id="modalContent"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    /* ========================================================================
+       1. BUILT-IN 90 VERIFIED JEE ADVANCED-CALIBRATED OLYMPIAD QUESTIONS
+       ======================================================================== */
+    const BUILTIN_BANK = [
+      // ==================== PHYSICS (30 QUESTIONS: PHY-01 to PHY-30) ====================
+      {
+        id: "PHY-01", subj: "Physics", type: "SCQ", source: "MIT 8.012 Honors", diff: "Advanced", topic: "Variable Mass Systems",
+        q: "A uniform flexible chain of mass <i>M</i> and length <i>L</i> is held vertically so its lower end just touches a horizontal weighing scale. It is released from rest at <i>t</i> = 0. When a length <i>x</i> (<i>x</i> &lt; <i>L</i>) has fallen onto the scale, what is the normal force registered by the scale?",
+        svg: `<svg width="220" height="140" viewBox="0 0 220 140"><rect x="30" y="112" width="160" height="14" rx="3" fill="#cbd5e1" stroke="#475569"/><text x="110" y="123" font-size="9" text-anchor="middle" fill="#0f172a" font-weight="bold">WEIGHING SCALE</text><line x1="110" y1="14" x2="110" y2="105" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="6,3"/><path d="M92,110 Q110,104 128,110" stroke="#1d4ed8" stroke-width="5" fill="none"/><text x="122" y="55" font-size="11" fill="#1e3a8a">L − x</text><text x="134" y="103" font-size="11" fill="#b91c1c">x coiled</text></svg>`,
+        opts: ["Mgx / L", "2Mgx / L", "3Mgx / L", "Mg(L + x) / L"],
+        ans: 2,
+        sol: "Linear mass density λ = M/L. The falling segment is in free fall, so links hit the scale at speed v = √(2gx). Static weight on scale = λxg = Mgx/L. Impulsive thrust from stopping links = v(dm/dt) = v(λv) = λv² = 2Mgx/L. Total reading N = 3Mgx/L."
+      },
+      {
+        id: "PHY-02", subj: "Physics", type: "MCQ", source: "Pathfinder Mechanics", diff: "Olympiad", topic: "Rolling with Slipping",
+        q: "A uniform solid cylinder of mass <i>M</i> and radius <i>R</i> is projected on a rough horizontal floor (coefficient of friction μ) with initial forward linear velocity <i>v</i><sub>0</sub> and backward angular velocity ω<sub>0</sub> = 3<i>v</i><sub>0</sub>/<i>R</i>. Which statements are CORRECT?",
+        opts: [
+          "The cylinder momentarily stops translating before reversing direction.",
+          "Pure rolling begins with backward speed v₀ / 3.",
+          "Angular momentum about any fixed point on the floor is conserved throughout.",
+          "Total mechanical energy dissipated by friction is (4/3) Mv₀²."
+        ],
+        ans: [0, 1, 2, 3],
+        sol: "Friction acts along the floor, so torque about any floor point is zero (C is true). Taking forward as +x, initial L = Mv₀R − Iω₀ = Mv₀R − (1/2)MR²(3v₀/R) = −(1/2)Mv₀R. At pure rolling (v = −v_f, ω = v_f/R), L = −(3/2)Mv_f R ⇒ v_f = v₀/3 backward (A, B true). ΔK = [½Mv₀² + ¼MR²(9v₀²/R²)] − ¾M(v₀/3)² = (11/4 − 1/12)Mv₀² = (4/3)Mv₀² (D true)."
+      },
+      {
+        id: "PHY-03", subj: "Physics", type: "INT", source: "IPhO / Krotov", diff: "Advanced", topic: "Constrained Circular Motion",
+        q: "A small block slides from rest from the top of a smooth fixed hemisphere of radius <i>R</i>. If the angle θ with the vertical at which it loses contact satisfies cos θ = <i>p</i>/<i>q</i> (in lowest integer terms), find 10<i>p</i> + <i>q</i>.",
+        opts: [],
+        ans: 23,
+        sol: "By energy conservation, ½mv² = mgR(1 − cos θ) ⇒ v² = 2gR(1 − cos θ). Radial equation: mg cos θ − N = mv²/R. Setting N = 0 gives g cos θ = 2g(1 − cos θ) ⇒ cos θ = 2/3. Hence p = 2, q = 3, and 10p + q = 23."
+      },
+      {
+        id: "PHY-04", subj: "Physics", type: "SCQ", source: "Harvard Physics 15a", diff: "Advanced", topic: "Kepler Orbits & Impulse",
+        q: "A satellite moves in a circular orbit of radius <i>R</i> around Earth with speed <i>v</i><sub>0</sub>. An instantaneous tangential thruster burn increases its speed to √(3/2)<i>v</i><sub>0</sub>. What is its maximum distance (apogee) from Earth's center in the new elliptical orbit?",
+        opts: ["2R", "3R", "4R", "(3/2)R"],
+        ans: 1,
+        sol: "Initial circular speed satisfies v₀² = GM/R. New specific energy E = ½(3/2 v₀²) − GM/R = −GM/(4R) = −GM/(2a) ⇒ semi-major axis a = 2R. Since perigee r_p = R, apogee r_a = 2a − r_p = 3R."
+      },
+      {
+        id: "PHY-05", subj: "Physics", type: "INT", source: "Kalda Mechanics Handout", diff: "Olympiad", topic: "Virtual Work & Equilibrium",
+        q: "A smooth uniform rod of length 2<i>L</i> and mass <i>M</i> = 10 kg rests with its lower end on a smooth horizontal floor and leans against a smooth vertical wall, held at θ = 45° to the horizontal by a horizontal string tied to its lower end. Find the tension (in N) in the string (take <i>g</i> = 10 m/s²).",
+        opts: [],
+        ans: 50,
+        sol: "Using virtual work for a small angle variation δθ: horizontal position of lower end x = 2L cos θ ⇒ δx = −2L sin θ δθ; CM height y = L sin θ ⇒ δy = L cos θ δθ. δW = −T δx − Mg δy = 0 ⇒ T(2L sin 45°) = Mg(L cos 45°) ⇒ T = Mg/2 = 50 N."
+      },
+      {
+        id: "PHY-06", subj: "Physics", type: "SCQ", source: "MIT 8.022 Electrodynamics", diff: "Advanced", topic: "Method of Images",
+        q: "A point charge +<i>q</i> is held at a perpendicular distance <i>d</i> from an infinite grounded conducting plane. What is the electrostatic potential energy of this charge-conductor system?",
+        opts: ["−q² / (4πε₀d)", "−q² / (8πε₀d)", "−q² / (16πε₀d)", "−q² / (2πε₀d)"],
+        ans: 2,
+        sol: "By the method of images, the force on +q at distance x from the plane is F(x) = −q² / [4πε₀(2x)²] = −q² / (16πε₀x²). Integrating work from ∞ to d gives U = −∫ F(x) dx = −q² / (16πε₀d) (half the two-point-charge energy because the field exists only in half-space)."
+      },
+      {
+        id: "PHY-07", subj: "Physics", type: "MCQ", source: "Pathfinder Electrodynamics", diff: "Olympiad", topic: "Spherical Capacitor & Dielectrics",
+        q: "A spherical capacitor consists of concentric conducting shells of radii <i>a</i> and <i>b</i>. Half of the inter-shell volume (a hemispherical shell region) is filled with a linear dielectric of permittivity <i>K</i>, while the other half is vacuum. Which statements are CORRECT?",
+        opts: [
+          "The electric field in the region a < r < b is purely radial in both halves.",
+          "The two hemispherical regions behave effectively as two capacitors in parallel.",
+          "The total capacitance is 2πε₀(K + 1)ab / (b − a).",
+          "Free surface charge density on the inner sphere is uniform across both halves."
+        ],
+        ans: [0, 1, 2],
+        sol: "A purely radial field E_r = V / [r²(1/a − 1/b)] satisfies tangential continuity across the equatorial dielectric boundary and equipotential conditions on r = a, b (A, B true). C = ½C₀ + ½KC₀ = 2πε₀(K+1)ab/(b−a) (C true). Since σ_f = εE_r, free charge density is K times higher on the dielectric hemisphere (D false)."
+      },
+      {
+        id: "PHY-08", subj: "Physics", type: "INT", source: "INPhO Electrodynamics", diff: "Advanced", topic: "RC Transient & Energy Dissipation",
+        q: "A 2 μF capacitor charged to 100 V is connected at <i>t</i> = 0 through a 10 Ω resistor to an uncharged 6 μF capacitor. Find the total heat (in mJ) dissipated in the resistor until steady state is reached.",
+        opts: [],
+        ans: 7.5,
+        sol: "Initial energy U_i = ½(2 μF)(100)² = 10 mJ. By charge conservation, Q = 200 μC is shared across C_eq = 2 + 6 = 8 μF, giving V_f = 25 V. Final energy U_f = ½(8 μF)(25)² = 2.5 mJ. Heat dissipated = 10 − 2.5 = 7.5 mJ."
+      },
+      {
+        id: "PHY-09", subj: "Physics", type: "SCQ", source: "Irodov Electromagnetism", diff: "Advanced", topic: "Cavity Magnetostatics",
+        q: "A long solid cylindrical conductor of radius <i>R</i> carries a uniform current density <i>J</i> along its axis. A cylindrical hole of radius <i>a</i> is bored parallel to the axis, with its center displaced by distance <i>d</i> (<i>d</i> + <i>a</i> &lt; <i>R</i>). What is the magnetic field magnitude inside the hole?",
+        svg: `<svg width="160" height="140" viewBox="0 0 160 140"><circle cx="80" cy="70" r="55" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><circle cx="102" cy="70" r="20" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/><circle cx="80" cy="70" r="2.5" fill="#0f172a"/><circle cx="102" cy="70" r="2.5" fill="#1d4ed8"/><line x1="80" y1="70" x2="102" y2="70" stroke="#dc2626" stroke-width="1.5"/><text x="91" y="65" font-size="10" fill="#dc2626" text-anchor="middle">d</text></svg>`,
+        opts: ["μ₀Jd / 2", "μ₀Jd", "μ₀J(R − a) / 2", "μ₀Jd / 4"],
+        ans: 0,
+        sol: "By superposition of +J over the solid cylinder and −J over the cavity, B = ½μ₀(J × r₁) − ½μ₀(J × r₂) = ½μ₀(J × d). Thus the field inside the cavity is uniform with magnitude μ₀Jd / 2."
+      },
+      {
+        id: "PHY-10", subj: "Physics", type: "MCQ", source: "Pathfinder EMI", diff: "Olympiad", topic: "Motional EMF & Capacitor Rails",
+        q: "Two smooth parallel conducting rails separated by distance <i>l</i> lie horizontally in a uniform vertical magnetic field <i>B</i>, connected at one end to an uncharged capacitor <i>C</i>. A conducting rod of mass <i>m</i> is placed across the rails at rest and pulled by a constant horizontal force <i>F</i>. Neglecting resistance, which statements are CORRECT?",
+        opts: [
+          "The rod moves with constant acceleration a = F / (m + B²l²C).",
+          "The current in the loop remains constant at FBlC / (m + B²l²C).",
+          "The charge on the capacitor grows linearly with time.",
+          "The rod asymptotically approaches a terminal velocity."
+        ],
+        ans: [0, 1, 2],
+        sol: "Induced EMF ε = Blv ⇒ capacitor charge q = CBlv ⇒ current I = dq/dt = CBla. Newton's 2nd law: F − BIl = ma ⇒ F − B²l²Ca = ma ⇒ a = F/(m + B²l²C) (constant, A true). Thus I = CBla is constant (B true) and q = It grows linearly with t (C true)."
+      },
+      {
+        id: "PHY-11", subj: "Physics", type: "SCQ", source: "Irodov Thermodynamics", diff: "Advanced", topic: "Polytropic Processes",
+        q: "One mole of an ideal monatomic gas undergoes a process governed by <i>P</i> = <i>P</i><sub>0</sub> − α<i>V</i>, where <i>P</i><sub>0</sub> and α are positive constants. At what volume <i>V</i> does the molar heat capacity of the gas vanish?",
+        opts: ["3P₀ / (8α)", "5P₀ / (8α)", "P₀ / (2α)", "5P₀ / (6α)"],
+        ans: 1,
+        sol: "From PV = RT = P₀V − αV², differentiating wrt V gives R(dT/dV) = P₀ − 2αV. Molar heat capacity C = C_V + P(dV/dT) = (3/2)R + (P₀ − αV)R / (P₀ − 2αV) = 0 ⇒ 3(P₀ − 2αV) + 2(P₀ − αV) = 0 ⇒ V = 5P₀ / (8α)."
+      },
+      {
+        id: "PHY-12", subj: "Physics", type: "INT", source: "Pathfinder Heat Transfer", diff: "Advanced", topic: "Spherical Shell Conduction",
+        q: "A hollow spherical shell of inner radius <i>a</i> = 10 cm and outer radius <i>b</i> = 20 cm has thermal conductivity <i>k</i> = 50 W/(m·K). Its inner surface is kept at 100°C and outer at 0°C. Find the steady-state radial heat current (in W, take π = 3.14).",
+        opts: [],
+        ans: 12560,
+        sol: "Thermal resistance of a spherical shell R_th = (b − a) / (4πkab). Heat current H = ΔT / R_th = 4πkab ΔT / (b − a) = 4 × 3.14 × 50 × 0.1 × 0.2 × 100 / 0.1 = 12560 W."
+      },
+      {
+        id: "PHY-13", subj: "Physics", type: "SCQ", source: "Krotov Fluid Mechanics", diff: "Advanced", topic: "Rotating Fluid Paraboloid",
+        q: "A cylindrical vessel of radius <i>R</i> is filled with liquid of density ρ to height <i>H</i> (<i>H</i> &gt; ω²<i>R</i>²/4<i>g</i>) and rotated about its vertical axis at angular speed ω without spilling. What is the gauge pressure at the center of the bottom face?",
+        opts: ["ρgH", "ρgH − ¼ρω²R²", "ρgH + ¼ρω²R²", "ρgH − ½ρω²R²"],
+        ans: 1,
+        sol: "The free surface forms z(r) = z₀ + ω²r²/(2g). Volume conservation: ∫₀^R z(r)·2πr dr = πR²H ⇒ z₀ = H − ω²R²/(4g). Gauge pressure at the bottom center is ρgz₀ = ρgH − ¼ρω²R²."
+      },
+      {
+        id: "PHY-14", subj: "Physics", type: "INT", source: "INPhO Optics", diff: "Advanced", topic: "YDSE with Oblique Incidence & Slab",
+        q: "In YDSE (<i>d</i> = 1.0 mm, <i>D</i> = 1.0 m, λ = 500 nm), light is incident at angle θ<sub>0</sub> with sin θ<sub>0</sub> = 1.5 × 10<sup>−3</sup> (upper slit receives light earlier). A transparent slab (<i>t</i> = 5 μm, μ = 1.5) covers the lower slit. Find the distance (in mm) of the central bright fringe from the screen center <i>O</i>.",
+        opts: [],
+        ans: 1,
+        sol: "At coordinate y above O, total path difference Δx = [yd/D + (μ − 1)t] − d sin θ₀. Setting Δx = 0 gives yd/D = 1.5 μm − 2.5 μm = −1.0 μm ⇒ |y| = 1.0 × 10⁻⁶ × 1.0 / 10⁻³ = 1 mm."
+      },
+      {
+        id: "PHY-15", subj: "Physics", type: "INT", source: "Kalda Optics Handout", diff: "Olympiad", topic: "Graded-Index Fermat Optics",
+        q: "A light ray enters a medium (<i>y</i> ≥ 0) at the origin at an angle of incidence 30° from vacuum (<i>n</i> = 1). If the refractive index varies with depth <i>y</i> (in meters) as <i>n</i>(<i>y</i>) = √(1 − <i>y</i>), find the maximum depth <i>y</i><sub>max</sub> (in cm) reached before the ray turns back.",
+        opts: [],
+        ans: 75,
+        sol: "By Snell's Law in stratified media, n(y) sin θ(y) = 1 · sin 30° = 0.5. At the turning point, θ = 90° ⇒ √(1 − y_max) = 0.5 ⇒ 1 − y_max = 0.25 ⇒ y_max = 0.75 m = 75 cm."
+      },
+      {
+        id: "PHY-16", subj: "Physics", type: "SCQ", source: "IPhO Optics", diff: "Advanced", topic: "Thin Film Interference",
+        q: "A soap film (μ = 1.33) in air is illuminated at normal incidence with white light. In the reflected spectrum, adjacent dark bands occur at 600 nm and 480 nm. What is the thickness of the film?",
+        opts: ["902 nm", "451 nm", "1200 nm", "600 nm"],
+        ans: 0,
+        sol: "Destructive interference in reflection for a soap film in air: 2μt = mλ₁ = (m + 1)λ₂ ⇒ 600m = 480(m + 1) ⇒ m = 4. Thus t = 4 × 600 / (2 × 1.33) ≈ 902 nm."
+      },
+      {
+        id: "PHY-17", subj: "Physics", type: "INT", source: "INPhO Modern Physics", diff: "Advanced", topic: "Bohr Model & Nuclear Recoil",
+        q: "A stationary He<sup>+</sup> ion (<i>Z</i> = 2, rest energy <i>Mc</i>² = 3.72 × 10<sup>9</sup> eV) emits a photon in the transition <i>n</i> = 2 → 1 (unrecoiled energy Δ<i>E</i> = 40.8 eV). If the recoil kinetic energy of the ion is α × 10<sup>−8</sup> eV, find α rounded to the nearest integer.",
+        opts: [],
+        ans: 22,
+        sol: "By momentum conservation, p_ion = p_photon ≈ ΔE/c. Recoil energy K = p²/(2M) = (ΔE)² / (2Mc²) = (40.8)² / (2 × 3.72 × 10⁹) ≈ 22.37 × 10⁻⁸ eV ⇒ α = 22."
+      },
+      {
+        id: "PHY-18", subj: "Physics", type: "INT", source: "IPhO Shortlist Mechanics", diff: "Advanced", topic: "Rolling on Accelerating Plank",
+        q: "A uniform solid cylinder of mass <i>M</i> and radius <i>R</i> rests on a horizontal plank pulled with constant acceleration <i>a</i><sub>0</sub> = 6 m/s². Assuming no slipping between cylinder and plank, find the acceleration (in m/s²) of the cylinder's center of mass relative to the ground.",
+        opts: [],
+        ans: 2,
+        sol: "f = Ma_cm and fR = (½MR²)α ⇒ αR = 2a_cm. No-slip constraint on accelerating plank: a_cm + αR = a₀ ⇒ 3a_cm = 6 ⇒ a_cm = 2 m/s²."
+      },
+      {
+        id: "PHY-19", subj: "Physics", type: "MCQ", source: "Pathfinder Rotational Dynamics", diff: "Olympiad", topic: "Instantaneous Axis & Spool Pulling",
+        q: "A spool of inner radius <i>r</i>, outer radius <i>R</i>, and mass <i>M</i> rests on a rough horizontal floor. A string wrapped around the inner hub is pulled at angle θ above the horizontal with tension <i>T</i>. Which statements are CORRECT?",
+        opts: [
+          "If cos θ > r/R and friction suffices, the spool rolls forward (toward the pull).",
+          "If cos θ = r/R, static friction on the spool vanishes for any T.",
+          "If cos θ < r/R and friction suffices, the spool rolls backward.",
+          "At cos θ = r/R, the line of action of T passes through the bottom contact point."
+        ],
+        ans: [0, 1, 2, 3],
+        sol: "Taking torque about the bottom contact point (ICOR), the lever arm of T is R cos θ − r. For cos θ > r/R torque is clockwise (forward rolling, A); for cos θ < r/R torque is counterclockwise (backward rolling, C); at cos θ = r/R, T passes directly through the contact point (D) so f_s = 0 (B)."
+      },
+      {
+        id: "PHY-20", subj: "Physics", type: "INT", source: "Harvard Physics 15a", diff: "Advanced", topic: "Infinite LC Ladder",
+        q: "An infinite ladder network has series inductors <i>L</i> = 2 mH and shunt capacitors <i>C</i> = 1 μF. At angular frequency ω = 10<sup>4</sup> rad/s, the real part of its characteristic impedance is <i>R</i><sub>0</sub>. Find <i>R</i><sub>0</sub>² / 100.",
+        opts: [],
+        ans: 19,
+        sol: "Characteristic impedance Z₀ = jωL/2 + √(L/C − ω²L²/4). Here L/C = 2000 Ω² and ω²L²/4 = (10⁸)(4×10⁻⁶)/4 = 100 Ω², giving R₀² = 1900 ⇒ R₀²/100 = 19."
+      },
+      {
+        id: "PHY-21", subj: "Physics", type: "SCQ", source: "Irodov Mechanics", diff: "Advanced", topic: "Capillary Rise & Energetics",
+        q: "A glass capillary tube of inner radius <i>r</i> is dipped vertically into water (surface tension <i>T</i>, density ρ, contact angle 0°). How much heat is liberated as water rises to its equilibrium height <i>h</i> = 2<i>T</i>/(ρ<i>gr</i>)?",
+        opts: ["πT² / (ρg)", "2πT² / (ρg)", "4πT² / (ρg)", "0"],
+        ans: 1,
+        sol: "Work done by surface tension W_ST = (2πrT)h = 4πT²/(ρg). Gravitational PE gained by water column ΔU = (πr²hρ)g(h/2) = 2πT²/(ρg). By energy conservation, heat liberated Q = W_ST − ΔU = 2πT²/(ρg)."
+      },
+      {
+        id: "PHY-22", subj: "Physics", type: "INT", source: "Harvard Physics 15a", diff: "Advanced", topic: "Physical Pendulum",
+        q: "A uniform thin rod of length <i>L</i> = 1.5 m is pivoted smoothly at one end and oscillates with small amplitude in a vertical plane. Find the length (in m) of an equivalent simple pendulum with the same period.",
+        opts: [],
+        ans: 1,
+        sol: "T = 2π√(I / Mgd_cm) = 2π√[(⅓ML²) / (MgL/2)] = 2π√(2L / 3g). Thus L_eq = (2/3) × 1.5 = 1 m."
+      },
+      {
+        id: "PHY-23", subj: "Physics", type: "SCQ", source: "MIT 8.012 Oscillations", diff: "Advanced", topic: "Reduced Mass & Coupled Springs",
+        q: "Two blocks of masses <i>m</i> and 3<i>m</i> are connected by a light spring of stiffness <i>k</i> on a frictionless horizontal table. What is the angular frequency of small longitudinal oscillations?",
+        opts: ["√(4k / 3m)", "√(3k / 4m)", "√(k / 4m)", "√(2k / m)"],
+        ans: 0,
+        sol: "Reduced mass μ = m(3m) / (m + 3m) = 3m/4. Angular frequency ω = √(k/μ) = √(4k / 3m)."
+      },
+      {
+        id: "PHY-24", subj: "Physics", type: "SCQ", source: "Irodov Electrodynamics", diff: "Advanced", topic: "Series RLC Phasors",
+        q: "In a series <i>RLC</i> circuit driven by an AC source <i>V</i> = <i>V</i><sub>0</sub> sin(ω<i>t</i>), the voltage amplitudes across <i>R</i>, <i>L</i>, and <i>C</i> are 30 V, 80 V, and 40 V respectively. What is the source peak voltage <i>V</i><sub>0</sub>?",
+        opts: ["50 V", "70 V", "150 V", "90 V"],
+        ans: 0,
+        sol: "V₀ = √[V_R² + (V_L − V_C)²] = √[30² + (80 − 40)²] = √(900 + 1600) = 50 V."
+      },
+      {
+        id: "PHY-25", subj: "Physics", type: "MCQ", source: "MIT 8.022 Electrostatics", diff: "Olympiad", topic: "Non-Uniform Volume Charge",
+        q: "A solid non-conducting sphere of radius <i>R</i> carries a spherically symmetric volume charge density ρ(<i>r</i>) = ρ<sub>0</sub>(1 − <i>r</i>/<i>R</i>) for <i>r</i> ≤ <i>R</i>. Which statements are CORRECT?",
+        opts: [
+          "Total charge of the sphere is Q = (1/3)πρ₀R³.",
+          "Electric field inside (r < R) is E(r) = (ρ₀r / ε₀)(1/3 − r/4R).",
+          "The electric field attains its maximum magnitude at r = (2/3)R.",
+          "The electrostatic potential at the center is ρ₀R² / (6ε₀)."
+        ],
+        ans: [0, 1, 2, 3],
+        sol: "Q = ∫₀^R ρ₀(1 − r/R)4πr² dr = ⅓πρ₀R³ (A). Gauss's law gives E(r) = (ρ₀r/ε₀)(1/3 − r/4R) (B), maximized at dE/dr = 0 ⇒ r = 2R/3 (C). V(0) = V(R) + ∫₀^R E dr = ρ₀R²/(12ε₀) + ρ₀R²/(12ε₀) = ρ₀R²/(6ε₀) (D)."
+      },
+      {
+        id: "PHY-26", subj: "Physics", type: "INT", source: "Krotov Mechanics", diff: "Advanced", topic: "Projectile on Inclined Plane",
+        q: "A particle is projected from the base of an inclined plane of inclination β = 30° at angle α with the horizontal so that it strikes the incline perpendicularly. Find the integer value of 2√3 tan(α − β).",
+        opts: [],
+        ans: 3,
+        sol: "In incline coordinates, v_x(T) = u cos(α − β) − g sin β · T = 0 and T = 2u sin(α − β)/(g cos β). Eliminating T yields cot(α − β) = 2 tan β = 2/√3 ⇒ tan(α − β) = √3/2 ⇒ 2√3 tan(α − β) = 3."
+      },
+      {
+        id: "PHY-27", subj: "Physics", type: "INT", source: "Harvard Physics 15a", diff: "Advanced", topic: "Elastic Collision & Spring Compression",
+        q: "A 2 kg block moving at 6 m/s collides head-on with a stationary 4 kg block attached to an ideal spring of stiffness <i>k</i> = 4800 N/m on a smooth floor. Find the maximum compression of the spring (in cm).",
+        opts: [],
+        ans: 10,
+        sol: "At maximum compression, common speed v_cm = (2×6)/(2+4) = 2 m/s. Spring PE = loss in KE: ½kx² = ½(2)(36) − ½(6)(4) = 24 J ⇒ x² = 48/4800 = 0.01 ⇒ x = 0.1 m = 10 cm."
+      },
+      {
+        id: "PHY-28", subj: "Physics", type: "INT", source: "IPhO Thermodynamics", diff: "Advanced", topic: "Irreversible Adiabatic Work",
+        q: "Two moles of an ideal diatomic gas at 300 K expand adiabatically against a constant external pressure of 1 atm until its volume increases from 10 L to 20 L. Given 1 atm·L = 100 J, find the magnitude of work done by the gas (in J).",
+        opts: [],
+        ans: 1000,
+        sol: "Against constant external pressure P_ext = 1 atm, W = P_ext ΔV = 1 × (20 − 10) = 10 atm·L = 1000 J."
+      },
+      {
+        id: "PHY-29", subj: "Physics", type: "SCQ", source: "MIT 8.022 / Purcell", diff: "Olympiad", topic: "Magnetic Force & Frame Invariance",
+        q: "A long straight wire carries steady current <i>I</i> along +<i>x</i>. An electron (−<i>e</i>) moves parallel to the wire at radial distance <i>r</i> with velocity <i>v</i> <b>i</b> in the same direction as <i>I</i>. What is the direction of the magnetic force on the electron in the lab frame?",
+        opts: ["Radially away from the wire", "Radially toward the wire", "Parallel to the wire (+x)", "Zero"],
+        ans: 0,
+        sol: "At a point on +y, B points along +z (k̂). For q = −e and v = v î, F = q(v × B) = (−e)(v î × B k̂) = +evB ĵ, which points radially away from the wire."
+      },
+      {
+        id: "PHY-30", subj: "Physics", type: "INT", source: "Pathfinder Gravitation", diff: "Olympiad", topic: "Tunnel Chord Oscillations",
+        q: "A smooth straight tunnel is dug along a chord of a uniform solid Earth of radius <i>R</i> at a perpendicular distance <i>R</i>/2 from the center. If the time period of small oscillations of a particle inside the tunnel is <i>T</i><sub>0</sub> (equal to the surface satellite period 2π√(<i>R</i>/<i>g</i>)), find the ratio 10 × (<i>T</i> / <i>T</i><sub>0</sub>).",
+        opts: [],
+        ans: 10,
+        sol: "The restoring component of gravity along any smooth chord tunnel is F_x = −(GMm/R³)x, independent of the chord's distance from the center! Thus T = 2π√(R³/GM) = T₀, so 10(T/T₀) = 10."
+      },
+
+      // ==================== CHEMISTRY (30 QUESTIONS: CHM-01 to CHM-30) ====================
+      {
+        id: "CHM-01", subj: "Chemistry", type: "SCQ", source: "IChO Physical Chemistry", diff: "Olympiad", topic: "Sequential First-Order Kinetics",
+        q: "In a consecutive first-order reaction <i>A</i> →<sup><i>k</i><sub>1</sub></sup> <i>B</i> →<sup><i>k</i><sub>2</sub></sup> <i>C</i> starting with pure <i>A</i> at concentration [<i>A</i>]<sub>0</sub>, if <i>k</i><sub>2</sub> = 2<i>k</i><sub>1</sub>, what is the maximum concentration of intermediate <i>B</i> attained?",
+        opts: ["[A]₀ / 2", "[A]₀ / 4", "[A]₀ / e", "2[A]₀ / 3"],
+        ans: 1,
+        sol: "[B]_max = [A]₀ (k₁ / k₂)^(k₂ / (k₂ − k₁)) = [A]₀ (1/2)^(2k₁ / k₁) = [A]₀ (1/2)² = [A]₀ / 4."
+      },
+      {
+        id: "CHM-02", subj: "Chemistry", type: "INT", source: "MIT 5.111 Electrochemistry", diff: "Advanced", topic: "Concentration Cell & Ksp",
+        q: "For the concentration cell Ag(s) | AgI(satd. aq) || Ag<sup>+</sup>(0.10 M) | Ag(s) at 298 K, the measured EMF is 0.413 V (take 2.303<i>RT</i>/<i>F</i> = 0.059 V). If <i>K</i><sub>sp</sub>(AgI) = 10<sup>−<i>x</i></sup>, find the integer <i>x</i>.",
+        opts: [],
+        ans: 16,
+        sol: "E_cell = 0.059 log₁₀(0.10 / [Ag⁺]_anode) ⇒ 0.413 / 0.059 = 7 ⇒ [Ag⁺]_anode = 10⁻⁸ M. Thus K_sp = [Ag⁺][I⁻] = (10⁻⁸)² = 10⁻¹⁶ ⇒ x = 16."
+      },
+      {
+        id: "CHM-03", subj: "Chemistry", type: "INT", source: "INChO Organic Synthesis", diff: "Olympiad", topic: "Stereospecific Elimination & Hydroxylation",
+        q: "Optically pure (2<i>R</i>, 3<i>S</i>)-2,3-dibromobutane is heated with Zn dust in ethanol (anti-elimination) to yield alkene <b>X</b>, which is then treated with cold dilute alkaline KMnO<sub>4</sub> (syn-dihydroxylation) to give product <b>Y</b>. How many chiral centers exist in one molecule of <b>Y</b>?",
+        opts: [],
+        ans: 2,
+        sol: "(2R,3S)-2,3-dibromobutane is the meso isomer; anti-elimination gives trans-but-2-ene (X). Syn-dihydroxylation of trans-but-2-ene yields a racemic mixture of (2R,3R) and (2S,3S)-butane-2,3-diol (Y), each containing 2 stereogenic (chiral) carbon centers."
+      },
+      {
+        id: "CHM-04", subj: "Chemistry", type: "MCQ", source: "Harvard Chem 30 / Coordination", diff: "Advanced", topic: "Crystal Field Theory & Magnetism",
+        q: "Compare the two octahedral complexes <b>P</b> = [Co(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup> and <b>Q</b> = [CoF<sub>6</sub>]<sup>3−</sup> (Atomic number of Co = 27). Which statements are CORRECT?",
+        opts: [
+          "Complex P is diamagnetic with inner-orbital d²sp³ hybridization.",
+          "Complex Q has 4 unpaired electrons and spin-only magnetic moment √24 BM.",
+          "The CFSE magnitude of P (neglecting pairing energy) is 2.4 Δ₀.",
+          "Both P and Q exhibit geometrical isomerism."
+        ],
+        ans: [0, 1, 2],
+        sol: "Co³⁺ is d⁶. NH₃ acts as a strong-field ligand giving low-spin t₂g⁶ eg⁰ (d²sp³, diamagnetic, CFSE = −2.4Δ₀; A, C true). F⁻ is weak-field giving high-spin t₂g⁴ eg² with 4 unpaired electrons and μ = √24 BM (B true). [MA₆] octahedral complexes have no geometrical isomers (D false)."
+      },
+      {
+        id: "CHM-05", subj: "Chemistry", type: "SCQ", source: "IChO Quantum Chemistry", diff: "Advanced", topic: "Radial Wavefunctions & Nodes",
+        q: "For a hydrogen-like species of atomic number <i>Z</i>, an orbital's radial wavefunction is <i>R</i>(<i>r</i>) = <i>N</i>(6 − σ)σ <i>e</i><sup>−σ/2</sup>, where σ = 2<i>Zr</i>/(3<i>a</i><sub>0</sub>). Identify the orbital and its total number of nodes.",
+        opts: ["3s orbital, 2 nodes", "3p orbital, 2 nodes", "3d orbital, 2 nodes", "4p orbital, 3 nodes"],
+        ans: 1,
+        sol: "From σ = 2Zr/(na₀), n = 3. The prefactor σ¹ = r^l gives l = 1 (p-orbital). Total nodes = n − 1 = 3 − 1 = 2 (1 radial + 1 angular). Hence 3p orbital."
+      },
+      {
+        id: "CHM-06", subj: "Chemistry", type: "INT", source: "INChO Ionic Equilibrium", diff: "Advanced", topic: "Amphiprotic Salt pH",
+        q: "For carbonic acid (H<sub>2</sub>CO<sub>3</sub>) at 298 K, <i>pK</i><sub>a1</sub> = 6.35 and <i>pK</i><sub>a2</sub> = 10.33. Calculate 100 × pH of an aqueous 0.10 M NaHCO<sub>3</sub> solution.",
+        opts: [],
+        ans: 834,
+        sol: "HCO₃⁻ is amphiprotic, so pH = (pK_a1 + pK_a2) / 2 = (6.35 + 10.33) / 2 = 8.34. Hence 100 × pH = 834."
+      },
+      {
+        id: "CHM-07", subj: "Chemistry", type: "SCQ", source: "MIT 5.12 Organic Chemistry", diff: "Olympiad", topic: "Pericyclic Electrocyclization",
+        q: "When (2<i>E</i>, 4<i>Z</i>, 6<i>E</i>)-octa-2,4,6-triene is heated thermally, it undergoes electrocyclic ring closure to 5,6-dimethylcyclohexa-1,3-diene. What is the orbital rotation mode and stereochemistry of the two methyl groups?",
+        opts: [
+          "Disrotatory; cis-5,6-dimethylcyclohexa-1,3-diene",
+          "Conrotatory; trans-5,6-dimethylcyclohexa-1,3-diene",
+          "Disrotatory; trans-5,6-dimethylcyclohexa-1,3-diene",
+          "Conrotatory; cis-5,6-dimethylcyclohexa-1,3-diene"
+        ],
+        ans: 0,
+        sol: "A 6π (4n+2) electron system undergoes thermal disrotatory ring closure. Both terminal methyl groups point outward (E, E), so disrotatory motion places both methyl groups on the same face of the ring (cis)."
+      },
+      {
+        id: "CHM-08", subj: "Chemistry", type: "INT", source: "IChO Solid State", diff: "Advanced", topic: "Metal Deficiency Defects",
+        q: "A non-stoichiometric nickel oxide crystal has formula Ni<sub>0.96</sub>O<sub>1.00</sub>, containing only Ni<sup>2+</sup> and Ni<sup>3+</sup> ions. Compute the exact integer value of 3 × (% of total Ni ions in the +3 oxidation state).",
+        opts: [],
+        ans: 25,
+        sol: "Per 100 O²⁻ ions there are 96 Ni ions. Let y be Ni³⁺: 3y + 2(96 − y) = 200 ⇒ y = 8. Fraction of Ni³⁺ = 8/96 = 1/12 = (25/3)%. Multiplying by 3 gives 25."
+      },
+      {
+        id: "CHM-09", subj: "Chemistry", type: "MCQ", source: "MIT 5.60 Thermodynamics", diff: "Advanced", topic: "Gibbs Free Energy & Equilibrium",
+        q: "For the gas-phase reaction 2<i>A</i>(g) ⇌ <i>B</i>(g) + <i>C</i>(g) at 300 K, Δ<i>G</i>° = −1.72 kJ/mol and Δ<i>H</i>° = +20.0 kJ/mol (<i>R</i> = 8.314 J/mol·K). Which statements are CORRECT?",
+        opts: [
+          "The equilibrium constant Kp at 300 K is approximately 2.0.",
+          "Increasing total pressure at constant temperature shifts the equilibrium.",
+          "Increasing temperature increases the value of Kp.",
+          "Starting with P_A = 1 bar, P_B = 2 bar, P_C = 2 bar, net reaction proceeds backward."
+        ],
+        ans: [0, 2, 3],
+        sol: "ln Kp = −ΔG°/(RT) = 1720 / (8.314 × 300) ≈ 0.69 ⇒ Kp ≈ 2.0 (A true). Δn_g = 0, so pressure does not shift equilibrium (B false). ΔH° > 0 (endothermic), so Kp rises with T (C true). Qp = 4 > Kp, so net shift is backward (D true)."
+      },
+      {
+        id: "CHM-10", subj: "Chemistry", type: "SCQ", source: "INChO Real Gases", diff: "Advanced", topic: "Van der Waals High-Pressure Limit",
+        q: "At very high pressures where <i>P</i> ≫ <i>a</i>/<i>V</i><sub>m</sub>², what is the compressibility factor <i>Z</i> = <i>PV</i><sub>m</sub>/(<i>RT</i>) for 1 mole of a van der Waals gas?",
+        opts: ["1 + Pb / (RT)", "1 − Pb / (RT)", "1 + a / (RTV_m)", "Pb / (RT)"],
+        ans: 0,
+        sol: "Neglecting a/V_m² gives P(V_m − b) = RT ⇒ PV_m = RT + Pb ⇒ Z = PV_m/(RT) = 1 + Pb/(RT)."
+      },
+      {
+        id: "CHM-11", subj: "Chemistry", type: "INT", source: "IChO Chemical Bonding", diff: "Advanced", topic: "Molecular Orbital Theory",
+        q: "Among the eight diatomic species B<sub>2</sub>, C<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, O<sub>2</sub><sup>+</sup>, O<sub>2</sub><sup>−</sup>, NO, and CN<sup>−</sup>, how many are paramagnetic?",
+        opts: [],
+        ans: 5,
+        sol: "Paramagnetic species with unpaired electrons: B₂ (2 unpaired in π2p), O₂ (2 unpaired in π*2p), O₂⁺ (1 unpaired), O₂⁻ (1 unpaired), and NO (1 unpaired). C₂, N₂, and CN⁻ are diamagnetic. Total = 5."
+      },
+      {
+        id: "CHM-12", subj: "Chemistry", type: "SCQ", source: "MIT 5.12 Stereochemistry", diff: "Olympiad", topic: "Neighbouring Group Participation (NGP)",
+        q: "Treatment of optically pure (2<i>R</i>, 3<i>S</i>)-3-bromobutan-2-ol with concentrated HBr yields which stereoisomer of 2,3-dibromobutane as the major product?",
+        opts: [
+          "Pure meso-(2R,3S)-2,3-dibromobutane (overall retention)",
+          "Racemic mixture of (2R,3R) and (2S,3S)-2,3-dibromobutane",
+          "Pure (2R,3R)-2,3-dibromobutane",
+          "Pure (2S,3S)-2,3-dibromobutane"
+        ],
+        ans: 0,
+        sol: "Neighbouring bromine participates via anti-periplanar attack to form a bridged bromonium ion (first inversion), followed by ring opening by Br⁻ (second inversion). Double inversion results in overall retention of configuration, giving pure meso-(2R,3S)-2,3-dibromobutane."
+      },
+      {
+        id: "CHM-13", subj: "Chemistry", type: "MCQ", source: "INChO Salt Analysis", diff: "Advanced", topic: "Qualitative Inorganic Analysis",
+        q: "An aqueous blue solution of salt <b>X</b> turns deep royal blue with excess aqueous NH<sub>3</sub> and forms a chocolate-brown precipitate <b>Y</b> with K<sub>4</sub>[Fe(CN)<sub>6</sub>]. Which statements are CORRECT?",
+        opts: [
+          "The metal cation in X is Cu²⁺.",
+          "The deep royal blue complex ion has square-planar geometry.",
+          "The chocolate-brown precipitate Y is Cu₂[Fe(CN)₆].",
+          "Excess KCN added to X gives a paramagnetic yellow solution."
+        ],
+        ans: [0, 1, 2],
+        sol: "Cu²⁺ forms square-planar [Cu(NH₃)₄]²⁺ (deep blue, A & B true) and chocolate-brown Cu₂[Fe(CN)₆] (C true). With excess KCN, Cu²⁺ reduces to Cu⁺ forming colorless diamagnetic [Cu(CN)₄]³⁻ (D false)."
+      },
+      {
+        id: "CHM-14", subj: "Chemistry", type: "INT", source: "MIT 5.60 Thermochemistry", diff: "Advanced", topic: "Born-Haber Cycle",
+        q: "For NaCl(s): Δ<i>H</i><sub>f</sub>° = −411 kJ/mol, sublimation enthalpy of Na(s) = +108 kJ/mol, IE<sub>1</sub> of Na(g) = +496 kJ/mol, bond dissociation energy of Cl<sub>2</sub>(g) = +242 kJ/mol, and electron gain enthalpy of Cl(g) = −349 kJ/mol. Find the magnitude of lattice enthalpy of NaCl(s) (in kJ/mol).",
+        opts: [],
+        ans: 787,
+        sol: "ΔH_f° = ΔH_sub + IE₁ + ½BDE(Cl₂) + ΔH_eg − U_L ⇒ −411 = 108 + 496 + 121 − 349 − U_L = 376 − U_L ⇒ U_L = 787 kJ/mol."
+      },
+      {
+        id: "CHM-15", subj: "Chemistry", type: "SCQ", source: "MIT 5.12 Mechanisms", diff: "Advanced", topic: "Pinacol-Pinacolone Rearrangement",
+        q: "When 1,1-diphenyl-2-methylpropane-1,2-diol is heated with concentrated H<sub>2</sub>SO<sub>4</sub>, which ketone is formed predominantly?",
+        opts: [
+          "3,3-diphenylbutan-2-one",
+          "2-methyl-1,1-diphenylpropan-2-one",
+          "1,2-diphenyl-2-methylpropan-1-one",
+          "1,1-diphenylpropan-2-one"
+        ],
+        ans: 0,
+        sol: "Protonation and dehydration occurs at the benzylic −C(Ph)₂OH carbon to generate the resonance-stabilized diphenyl carbocation, followed by 1,2-methyl shift to yield Ph₂(Me)C−COCH₃ (3,3-diphenylbutan-2-one)."
+      },
+      {
+        id: "CHM-16", subj: "Chemistry", type: "INT", source: "IChO Electrochemistry", diff: "Advanced", topic: "Latimer Diagram & Disproportionation",
+        q: "In acidic aqueous solution, <i>E</i>°(Cu<sup>2+</sup>/Cu<sup>+</sup>) = +0.15 V and <i>E</i>°(Cu<sup>+</sup>/Cu) = +0.52 V. Calculate 100 × <i>E</i>°<sub>cell</sub> (in V) for the disproportionation 2Cu<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + Cu(s).",
+        opts: [],
+        ans: 37,
+        sol: "E°_cell = E°(Cu⁺/Cu) − E°(Cu²⁺/Cu⁺) = 0.52 − 0.15 = +0.37 V ⇒ 100 × 0.37 = 37."
+      },
+      {
+        id: "CHM-17", subj: "Chemistry", type: "MCQ", source: "INChO p-Block Chemistry", diff: "Advanced", topic: "Borazine vs Benzene",
+        q: "Compare borazine (B<sub>3</sub>N<sub>3</sub>H<sub>6</sub>) with benzene (C<sub>6</sub>H<sub>6</sub>). Which statements are CORRECT?",
+        opts: [
+          "Borazine is isoelectronic and planar hexagonal like benzene.",
+          "Borazine readily undergoes polar addition with HCl due to Bδ⁺−Nδ⁻ polarity.",
+          "In B₃N₃H₆ + 3HCl → B₃N₃H₉Cl₃, chlorine atoms bond exclusively to boron.",
+          "Borazine possesses higher aromatic stabilization energy than benzene."
+        ],
+        ans: [0, 1, 2],
+        sol: "Borazine has 42 electrons and planar D₃h symmetry (A true). Polar B−N bonds make it far more reactive toward HCl addition than benzene (B true), with Cl⁻ attacking B and H⁺ attacking N (C true). Its delocalization energy is smaller than benzene's (D false)."
+      },
+      {
+        id: "CHM-18", subj: "Chemistry", type: "SCQ", source: "MIT 5.12 Carbonyls", diff: "Advanced", topic: "Intramolecular Aldol Condensation",
+        q: "Heating hexane-2,5-dione with dilute aqueous NaOH produces which major cyclic α,β-unsaturated ketone?",
+        opts: [
+          "3-methylcyclopent-2-en-1-one",
+          "2-methylcyclopent-2-en-1-one",
+          "cyclohex-2-en-1-one",
+          "3-methylcyclobutenone"
+        ],
+        ans: 0,
+        sol: "Deprotonation at C-1 forms a kinetic/thermodynamic path to a strain-free 5-membered ring via attack on C-5 carbonyl, dehydrating to 3-methylcyclopent-2-en-1-one."
+      },
+      {
+        id: "CHM-19", subj: "Chemistry", type: "INT", source: "INChO Kinetics", diff: "Advanced", topic: "Parallel First-Order Decay",
+        q: "A reactant <i>A</i> decomposes via two parallel first-order pathways: <i>A</i> → <i>B</i> (<i>k</i><sub>1</sub> = 2.0 × 10<sup>−2</sup> s<sup>−1</sup>) and <i>A</i> → <i>C</i> (<i>k</i><sub>2</sub> = 6.0 × 10<sup>−2</sup> s<sup>−1</sup>). What percentage of initial <i>A</i> ends up as <i>C</i>?",
+        opts: [],
+        ans: 75,
+        sol: "Percentage yield of C = [k₂ / (k₁ + k₂)] × 100% = (6.0 / 8.0) × 100% = 75%."
+      },
+      {
+        id: "CHM-20", subj: "Chemistry", type: "SCQ", source: "IChO Solutions", diff: "Advanced", topic: "Colligative Properties & Dimerization",
+        q: "Benzoic acid partially dimerizes in benzene. Dissolving 0.10 mol of benzoic acid in 1.0 kg of benzene (<i>K</i><sub>f</sub> = 5.0 K·kg/mol) lowers the freezing point by 0.30 K. What is the degree of dimerization α?",
+        opts: ["0.40", "0.60", "0.80", "0.20"],
+        ans: 2,
+        sol: "ΔT_f = i K_f m ⇒ 0.30 = i(5.0)(0.10) ⇒ i = 0.60. For dimerization, i = 1 − α/2 = 0.60 ⇒ α = 0.80."
+      },
+      {
+        id: "CHM-21", subj: "Chemistry", type: "INT", source: "Harvard Chem 30", diff: "Advanced", topic: "Coordination Stereoisomers",
+        q: "How many total stereoisomers (geometrical + optical) exist for the octahedral complex [Co(en)<sub>2</sub>Cl<sub>2</sub>]<sup>+</sup> (en = ethylenediamine)?",
+        opts: [],
+        ans: 3,
+        sol: "The trans isomer has a center/plane of symmetry (achiral, 1 isomer). The cis isomer is chiral and exists as a pair of d/l enantiomers (2 isomers). Total stereoisomers = 3."
+      },
+      {
+        id: "CHM-22", subj: "Chemistry", type: "MCQ", source: "MIT 5.12 Aromaticity", diff: "Advanced", topic: "Hückel Aromatic Ions",
+        q: "Which of the following cyclic conjugated species are AROMATIC according to Hückel's (4<i>n</i> + 2)π rule?",
+        opts: [
+          "Cyclopropenyl cation (C₃H₃⁺)",
+          "Cyclopentadienyl anion (C₅H₅⁻)",
+          "Tropylium cation (C₇H₇⁺)",
+          "Cyclooctatetraene (C₈H₈)"
+        ],
+        ans: [0, 1, 2],
+        sol: "C₃H₃⁺ (2π), C₅H₅⁻ (6π), and C₇H₇⁺ (6π) are planar, cyclic, fully conjugated, and satisfy 4n + 2 (A, B, C true). C₈H₈ has 8π electrons and is tub-shaped non-aromatic (D false)."
+      },
+      {
+        id: "CHM-23", subj: "Chemistry", type: "SCQ", source: "MIT 5.12 Rearrangements", diff: "Advanced", topic: "Beckmann Rearrangement",
+        q: "When (<i>E</i>)-acetophenone oxime (where −OH is <i>anti</i> to the phenyl ring) is treated with PCl<sub>5</sub> followed by hydrolysis, what is the major amide formed?",
+        opts: ["N-phenylacetamide", "N-methylbenzamide", "benzamide", "2-phenylacetamide"],
+        ans: 0,
+        sol: "In the Beckmann rearrangement, the group strictly anti to the leaving −OH migrates to nitrogen. Since phenyl is anti to −OH, phenyl migrates to give CH₃CONHPh (N-phenylacetamide)."
+      },
+      {
+        id: "CHM-24", subj: "Chemistry", type: "INT", source: "IChO Nuclear Chemistry", diff: "Advanced", topic: "Secular Radioactive Equilibrium",
+        q: "Parent nuclide <i>X</i> (<i>t</i><sub>1/2</sub> = 10<sup>4</sup> yr) decays into daughter <i>Y</i> (<i>t</i><sub>1/2</sub> = 50 yr). At secular equilibrium, if a sample contains 2 × 10<sup>12</sup> atoms of <i>X</i>, the number of atoms of <i>Y</i> is <i>N</i> × 10<sup>10</sup>. Find <i>N</i>.",
+        opts: [],
+        ans: 1,
+        sol: "At secular equilibrium, λ_X N_X = λ_Y N_Y ⇒ N_Y = N_X (T_Y / T_X) = (2 × 10¹²)(50 / 10⁴) = 1 × 10¹⁰ ⇒ N = 1."
+      },
+      {
+        id: "CHM-25", subj: "Chemistry", type: "SCQ", source: "INChO Electrochemistry", diff: "Advanced", topic: "Conductometric Titrations",
+        q: "During the conductometric titration of dilute acetic acid (CH<sub>3</sub>COOH) with strong base NaOH added from a burette, how does solution conductance change?",
+        opts: [
+          "Increases slightly up to the equivalence point, then rises sharply.",
+          "Decreases sharply up to the equivalence point, then rises sharply.",
+          "Remains constant throughout until equivalence, then drops.",
+          "Decreases monotonically before and after equivalence."
+        ],
+        ans: 0,
+        sol: "Weakly dissociated CH₃COOH converts into strongly dissociated CH₃COONa (slight gradual rise). Past equivalence, excess fast-moving OH⁻ ions cause a steep linear increase."
+      },
+      {
+        id: "CHM-26", subj: "Chemistry", type: "INT", source: "INChO Redox Stoichiometry", diff: "Advanced", topic: "Equivalent Concept & Redox",
+        q: "How many moles of acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> are needed to oxidize 3 moles of FeC<sub>2</sub>O<sub>4</sub> completely to Fe<sup>3+</sup> and CO<sub>2</sub>? Report 2 × (moles of K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>).",
+        opts: [],
+        ans: 3,
+        sol: "n-factor of FeC₂O₄ = 1 (Fe²⁺→Fe³⁺) + 2 (C₂O₄²⁻→2CO₂) = 3. n-factor of Cr₂O₇²⁻ = 6. Equivalents: 6 × n = 3 × 3 = 9 ⇒ n = 1.5 mol ⇒ 2n = 3."
+      },
+      {
+        id: "CHM-27", subj: "Chemistry", type: "MCQ", source: "MIT 5.12 Biomolecules", diff: "Advanced", topic: "Carbohydrates & Mutarotation",
+        q: "Which of the following carbohydrates undergo mutarotation in aqueous solution and give a positive Tollens' silver mirror test?",
+        opts: ["D-(+)-Glucose", "D-(+)-Maltose", "D-(+)-Lactose", "Sucrose"],
+        ans: [0, 1, 2],
+        sol: "Glucose, maltose, and lactose each retain a free hemiacetal anomeric hydroxyl group capable of ring-chain tautomerism (mutarotation) and reducing Tollens' reagent (A, B, C true). Sucrose is a non-reducing acetal/ketal glycoside (D false)."
+      },
+      {
+        id: "CHM-28", subj: "Chemistry", type: "SCQ", source: "IChO Surface Chemistry", diff: "Advanced", topic: "Langmuir Adsorption Isotherm",
+        q: "In the Langmuir isotherm θ = <i>KP</i> / (1 + <i>KP</i>), if <i>K</i> = 0.25 bar<sup>−1</sup>, at what pressure <i>P</i> is 80% of the surface covered?",
+        opts: ["16 bar", "4 bar", "8 bar", "20 bar"],
+        ans: 0,
+        sol: "0.80 = 0.25P / (1 + 0.25P) ⇒ 0.80 + 0.20P = 0.25P ⇒ 0.05P = 0.80 ⇒ P = 16 bar."
+      },
+      {
+        id: "CHM-29", subj: "Chemistry", type: "INT", source: "MIT 5.12 Structure", diff: "Advanced", topic: "Degree of Unsaturation",
+        q: "Calculate the Index of Hydrogen Deficiency (Degree of Unsaturation) for a molecule with formula C<sub>9</sub>H<sub>9</sub>NO<sub>2</sub>.",
+        opts: [],
+        ans: 6,
+        sol: "IHD = C + 1 − (H + X − N)/2 = 9 + 1 − (9 − 1)/2 = 10 − 4 = 6."
+      },
+      {
+        id: "CHM-30", subj: "Chemistry", type: "SCQ", source: "MIT 5.60 Phase Equilibria", diff: "Advanced", topic: "Clausius-Clapeyron Equation",
+        q: "For a pure liquid with molar enthalpy of vaporization Δ<i>H</i><sub>vap</sub>, a linear plot of ln <i>P</i><sub>vap</sub> versus 1/<i>T</i> has slope equal to:",
+        opts: ["−ΔH_vap / R", "+ΔH_vap / R", "−ΔH_vap / (2.303 R)", "−R / ΔH_vap"],
+        ans: 0,
+        sol: "From d(ln P)/dT = ΔH_vap / (RT²), integrating gives ln P = −(ΔH_vap / R)(1/T) + const, so the slope vs 1/T is −ΔH_vap / R."
+      },
+
+      // ==================== MATHEMATICS (30 QUESTIONS: MTH-01 to MTH-30) ====================
+      {
+        id: "MTH-01", subj: "Mathematics", type: "INT", source: "MIT Integration Bee", diff: "Advanced", topic: "Definite Integration Symmetry",
+        q: "Evaluate <i>I</i> = ∫<sub>0</sub><sup>π/2</sup> [sin<sup>3</sup><i>x</i> / (sin<sup>3</sup><i>x</i> + cos<sup>3</sup><i>x</i>)] d<i>x</i>. If <i>I</i> = π/<i>k</i>, find the positive integer <i>k</i>.",
+        opts: [],
+        ans: 4,
+        sol: "Using King's property ∫₀^a f(x) dx = ∫₀^a f(a − x) dx, I = ∫₀^(π/2) [cos³x / (cos³x + sin³x)] dx. Adding the two equations gives 2I = ∫₀^(π/2) 1 dx = π/2 ⇒ I = π/4 ⇒ k = 4."
+      },
+      {
+        id: "MTH-02", subj: "Mathematics", type: "INT", source: "Harvard HMMT", diff: "Olympiad", topic: "Combinatorics & Recurrences",
+        q: "How many subsets <i>S</i> ⊆ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10} contain no two consecutive integers?",
+        opts: [],
+        ans: 144,
+        sol: "Let a_n be valid subsets of {1..n}. Either n is excluded (a_{n−1} ways) or n is included and n−1 excluded (a_{n−2} ways). With a₁ = 2, a₂ = 3, Fibonacci recurrence gives a₁₀ = F₁₂ = 144."
+      },
+      {
+        id: "MTH-03", subj: "Mathematics", type: "SCQ", source: "Putnam Competition", diff: "Olympiad", topic: "Cauchy Functional Equation",
+        q: "Let <i>f</i> : ℝ → ℝ be a continuous function satisfying <i>f</i>(<i>x</i> + <i>y</i>) = <i>f</i>(<i>x</i>) + <i>f</i>(<i>y</i>) + 2<i>xy</i> for all <i>x</i>, <i>y</i> ∈ ℝ, with <i>f</i>(1) = 4. Find <i>f</i>(5).",
+        opts: ["35", "40", "45", "50"],
+        ans: 1,
+        sol: "Define g(x) = f(x) − x². Then g(x + y) = f(x + y) − (x + y)² = g(x) + g(y). Since g is continuous and additive, g(x) = cx ⇒ f(x) = x² + cx. f(1) = 1 + c = 4 ⇒ c = 3 ⇒ f(5) = 25 + 15 = 40."
+      },
+      {
+        id: "MTH-04", subj: "Mathematics", type: "INT", source: "IMO Shortlist", diff: "Olympiad", topic: "Roots of Unity & Cyclotomic Polynomials",
+        q: "Let ω = <i>e</i><sup>2π<i>i</i>/7</sup> be a primitive 7th root of unity. Evaluate the product <i>P</i> = ∏<sub><i>k</i>=1</sub><sup>6</sup> (2 − ω<sup><i>k</i></sup>).",
+        opts: [],
+        ans: 127,
+        sol: "Factor z⁷ − 1 = (z − 1) ∏_{k=1}^6 (z − ω^k). Setting z = 2 gives 2⁷ − 1 = (2 − 1)P ⇒ P = 128 − 1 = 127."
+      },
+      {
+        id: "MTH-05", subj: "Mathematics", type: "INT", source: "IOQM Number Theory", diff: "Advanced", topic: "Euler Totient & Modular Arithmetic",
+        q: "Find the remainder when 7<sup>2026</sup> is divided by 100.",
+        opts: [],
+        ans: 49,
+        sol: "Notice 7⁴ = 2401 ≡ 1 (mod 100). Since 2026 = 4 × 506 + 2, 7²⁰²⁶ ≡ (7⁴)⁵⁰⁶ · 7² ≡ 1 · 49 = 49 (mod 100)."
+      },
+      {
+        id: "MTH-06", subj: "Mathematics", type: "MCQ", source: "MIT 18.06 Linear Algebra", diff: "Advanced", topic: "Eigenvalues & Cayley-Hamilton",
+        q: "Let <i>A</i> be a 3 × 3 real matrix whose eigenvalues are 1, 2, and −1. Which statements are CORRECT?",
+        opts: [
+          "det(A) = −2 and tr(A) = 2.",
+          "A³ − 2A² − A + 2I = 0.",
+          "det(A² + I) = 20.",
+          "tr(A⁻¹) = 1/2."
+        ],
+        ans: [0, 1, 2, 3],
+        sol: "det(A) = 1·2·(−1) = −2 and tr(A) = 1 + 2 − 1 = 2 (A). Characteristic polynomial (λ−1)(λ−2)(λ+1) = λ³ − 2λ² − λ + 2 = 0 gives B by Cayley-Hamilton. Eigenvalues of A²+I are 2, 5, 2 ⇒ det = 20 (C). Eigenvalues of A⁻¹ are 1, 1/2, −1 ⇒ sum = 1/2 (D)."
+      },
+      {
+        id: "MTH-07", subj: "Mathematics", type: "INT", source: "Putnam Inequalities", diff: "Advanced", topic: "Cauchy-Schwarz / Titu's Lemma",
+        q: "For positive real numbers <i>x</i> + <i>y</i> + <i>z</i> = 12, find the minimum possible value of <i>S</i> = 9/<i>x</i> + 16/<i>y</i> + 25/<i>z</i>.",
+        opts: [],
+        ans: 12,
+        sol: "By Titu's Lemma (Cauchy-Schwarz), 3²/x + 4²/y + 5²/z ≥ (3 + 4 + 5)² / (x + y + z) = 144 / 12 = 12, achieved when x=3, y=4, z=5."
+      },
+      {
+        id: "MTH-08", subj: "Mathematics", type: "SCQ", source: "Harvard HMMT Geometry", diff: "Advanced", topic: "3D Vector Tetrahedron Volume",
+        q: "Vertices of a tetrahedron in ℝ³ are <i>O</i>(0,0,0), <i>A</i>(2,1,0), <i>B</i>(1,3,1), and <i>C</i>(1,1,4). What is its volume?",
+        opts: ["19 / 6", "19 / 3", "17 / 6", "7 / 2"],
+        ans: 0,
+        sol: "V = (1/6) |det([2,1,0; 1,3,1; 1,1,4])| = (1/6) |2(12 − 1) − 1(4 − 1) + 0| = (1/6)|22 − 3| = 19/6."
+      },
+      {
+        id: "MTH-09", subj: "Mathematics", type: "INT", source: "IMO Shortlist Series", diff: "Advanced", topic: "Telescoping Inverse Tangent Series",
+        q: "Evaluate <i>S</i> = ∑<sub><i>r</i>=1</sub><sup>99</sup> tan<sup>−1</sup>[1 / (1 + <i>r</i> + <i>r</i>²)]. If tan <i>S</i> = <i>p</i>/<i>q</i> in lowest positive integers, find <i>p</i> + <i>q</i>.",
+        opts: [],
+        ans: 200,
+        sol: "1 / [1 + r(r+1)] = [(r+1) − r] / [1 + r(r+1)], so the r-th term is tan⁻¹(r+1) − tan⁻¹(r). Telescoping from r = 1 to 99 gives S = tan⁻¹(100) − tan⁻¹(1) = tan⁻¹(99/101) ⇒ p + q = 99 + 101 = 200."
+      },
+      {
+        id: "MTH-10", subj: "Mathematics", type: "INT", source: "MIT Integration Bee Finals", diff: "Olympiad", topic: "Feynman's Parametric Integration",
+        q: "Evaluate the improper integral <i>I</i> = ∫<sub>0</sub><sup>∞</sup> [ln(1 + <i>x</i>²) / (1 + <i>x</i>²)] d<i>x</i>. If <i>I</i> = π ln <i>k</i>, find the integer <i>k</i>.",
+        opts: [],
+        ans: 2,
+        sol: "Let I(a) = ∫₀^∞ [ln(1 + a²x²) / (1 + x²)] dx. Differentiating wrt a and applying partial fractions yields I'(a) = π / (1 + a). Integrating from a = 0 to 1 gives I(1) = π ln 2 ⇒ k = 2."
+      },
+      {
+        id: "MTH-11", subj: "Mathematics", type: "SCQ", source: "MIT 18.01 Calculus", diff: "Advanced", topic: "Taylor Series & Indeterminate Limits",
+        q: "Evaluate the limit lim<sub><i>x</i>→0</sub> [(<i>x</i> − sin <i>x</i>) / (<i>x</i> − tan <i>x</i>)].",
+        opts: ["−1/2", "+1/2", "−1", "−1/3"],
+        ans: 0,
+        sol: "Using Maclaurin series: x − sin x = x³/6 + O(x⁵) and x − tan x = −x³/3 + O(x⁵). The ratio tends to (1/6) / (−1/3) = −1/2."
+      },
+      {
+        id: "MTH-12", subj: "Mathematics", type: "INT", source: "Harvard HMMT Algebra", diff: "Advanced", topic: "Newton's Sums & Vieta's Formulas",
+        q: "Let <i>P</i>(<i>x</i>) = <i>x</i><sup>4</sup> − 6<i>x</i><sup>3</sup> + 11<i>x</i><sup>2</sup> − 6<i>x</i> + 1 have roots <i>r</i><sub>1</sub>, <i>r</i><sub>2</sub>, <i>r</i><sub>3</sub>, <i>r</i><sub>4</sub>. Find <i>r</i><sub>1</sub>² + <i>r</i><sub>2</sub>² + <i>r</i><sub>3</sub>² + <i>r</i><sub>4</sub>².",
+        opts: [],
+        ans: 14,
+        sol: "By Vieta's formulas, ∑r_i = 6 and ∑_{i<j} r_i r_j = 11. Thus ∑r_i² = (∑r_i)² − 2∑r_i r_j = 36 − 22 = 14."
+      },
+      {
+        id: "MTH-13", subj: "Mathematics", type: "MCQ", source: "Putnam / Jensen's Inequality", diff: "Olympiad", topic: "Convexity & Triangle Inequalities",
+        q: "Let <i>A</i>, <i>B</i>, <i>C</i> be the interior angles of an acute-angled triangle. Which inequalities ALWAYS hold?",
+        opts: [
+          "sin A + sin B + sin C ≤ 3√3 / 2",
+          "cos A + cos B + cos C ≤ 3 / 2",
+          "tan A + tan B + tan C ≥ 3√3",
+          "sin A · sin B · sin C ≤ 3√3 / 8"
+        ],
+        ans: [0, 1, 2, 3],
+        sol: "On (0, π), sin x and ln(sin x) are concave, yielding (A) and (D) via Jensen's inequality. On (0, π/2), cos x is concave (B) and tan x is convex (C). Equality holds for an equilateral triangle."
+      },
+      {
+        id: "MTH-14", subj: "Mathematics", type: "INT", source: "IOQM Combinatorics", diff: "Advanced", topic: "Derangements",
+        q: "In how many ways can 5 distinct letters be placed into 5 addressed envelopes so that NO letter enters its matching envelope?",
+        opts: [],
+        ans: 44,
+        sol: "Subfactorial !5 = 5!(1 − 1/1! + 1/2! − 1/3! + 1/4! − 1/5!) = 60 − 20 + 5 − 1 = 44."
+      },
+      {
+        id: "MTH-15", subj: "Mathematics", type: "SCQ", source: "Harvard HMMT Conics", diff: "Advanced", topic: "Parabola Focal Chord & Tangents",
+        q: "If <i>P</i>(<i>at</i><sub>1</sub>², 2<i>at</i><sub>1</sub>) and <i>Q</i>(<i>at</i><sub>2</sub>², 2<i>at</i><sub>2</sub>) are endpoints of a focal chord of <i>y</i>² = 4<i>ax</i>, where do the tangents at <i>P</i> and <i>Q</i> intersect?",
+        opts: [
+          "Orthogonally on the directrix x = −a",
+          "At the focus (a, 0)",
+          "On the tangent at vertex x = 0",
+          "On the latus rectum x = a"
+        ],
+        ans: 0,
+        sol: "Tangents meet at (at₁t₂, a(t₁ + t₂)). For a focal chord, t₁t₂ = −1, placing the intersection on x = −a (directrix), and slope product (1/t₁)(1/t₂) = −1 (orthogonal)."
+      },
+      {
+        id: "MTH-16", subj: "Mathematics", type: "INT", source: "MIT Integration Bee", diff: "Advanced", topic: "Wallis' Trigonometric Integral",
+        q: "Evaluate <i>I</i> = ∫<sub>0</sub><sup>π/2</sup> sin<sup>4</sup><i>x</i> cos<sup>2</sup><i>x</i> d<i>x</i>. If <i>I</i> = π/<i>m</i>, find the integer <i>m</i>.",
+        opts: [],
+        ans: 32,
+        sol: "By Wallis' formula, I = [(3·1)(1) / (6·4·2)] · (π/2) = 3π / 96 = π / 32 ⇒ m = 32."
+      },
+      {
+        id: "MTH-17", subj: "Mathematics", type: "SCQ", source: "INMO Algebra", diff: "Advanced", topic: "Symmetric AM-GM Inequalities",
+        q: "For positive real numbers <i>a</i>, <i>b</i>, <i>c</i>, what is the minimum possible value of (<i>a</i> + <i>b</i> + <i>c</i>)(1/<i>a</i> + 1/<i>b</i> + 1/<i>c</i>)?",
+        opts: ["9", "6", "3", "12"],
+        ans: 0,
+        sol: "By AM-GM, a + b + c ≥ 3(abc)^(1/3) and 1/a + 1/b + 1/c ≥ 3(abc)^(−1/3), so their product is at least 9."
+      },
+      {
+        id: "MTH-18", subj: "Mathematics", type: "INT", source: "Harvard HMMT Probability", diff: "Advanced", topic: "Geometric Expectation",
+        q: "A fair six-sided die is rolled repeatedly until the face 6 appears. What is the expected number of rolls required?",
+        opts: [],
+        ans: 6,
+        sol: "For a geometric random variable with success probability p = 1/6, E[N] = 1/p = 6."
+      },
+      {
+        id: "MTH-19", subj: "Mathematics", type: "MCQ", source: "MIT 18.02 Vector Geometry", diff: "Advanced", topic: "3D Planes & Reflections",
+        q: "Consider the plane Π : 2<i>x</i> − <i>y</i> + 2<i>z</i> = 9 and point <i>P</i>(3, 1, 2). Which statements are CORRECT?",
+        opts: [
+          "Point P lies directly on the plane Π.",
+          "A unit normal vector to Π is (1/3)(2i − j + 2k).",
+          "The mirror image of origin O(0,0,0) in Π is (4, −2, 4).",
+          "The acute angle between Π and the xy-plane is cos⁻¹(2/3)."
+        ],
+        ans: [0, 1, 2, 3],
+        sol: "2(3) − 1 + 2(2) = 9 ⇒ P ∈ Π (A). |(2,−1,2)| = 3 (B). Image of O is 2(9/9)(2,−1,2) = (4,−2,4) (C). Angle with k̂ has cos θ = 2/3 (D)."
+      },
+      {
+        id: "MTH-20", subj: "Mathematics", type: "INT", source: "Putnam Calculus", diff: "Advanced", topic: "Linear Differential Equations",
+        q: "Let <i>y</i>(<i>x</i>) satisfy d<i>y</i>/d<i>x</i> + <i>y</i> tan <i>x</i> = sec <i>x</i> with <i>y</i>(0) = 0. Find 2 <i>y</i>(π/6).",
+        opts: [],
+        ans: 1,
+        sol: "Integrating factor IF = e^(∫tan x dx) = sec x. Then d(y sec x)/dx = sec²x ⇒ y sec x = tan x + C. y(0) = 0 ⇒ C = 0 ⇒ y(x) = sin x. Thus 2y(π/6) = 2(1/2) = 1."
+      },
+      {
+        id: "MTH-21", subj: "Mathematics", type: "SCQ", source: "IMO Shortlist Geometry", diff: "Advanced", topic: "Ellipse Focal Pedal Property",
+        q: "For the ellipse <i>x</i>²/25 + <i>y</i>²/16 = 1 with foci <i>S</i><sub>1</sub> and <i>S</i><sub>2</sub>, what is the product of perpendicular distances from <i>S</i><sub>1</sub> and <i>S</i><sub>2</sub> onto any tangent to the ellipse?",
+        opts: ["16", "25", "9", "20"],
+        ans: 0,
+        sol: "By the pedal property of central conics, the product of perpendiculars from the two foci onto any tangent equals b² = 16."
+      },
+      {
+        id: "MTH-22", subj: "Mathematics", type: "INT", source: "IOQM Number Theory", diff: "Advanced", topic: "Legendre's Formula",
+        q: "Find the number of trailing zeros in 100! (the exact exponent of 10 in 100!).",
+        opts: [],
+        ans: 24,
+        sol: "⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24."
+      },
+      {
+        id: "MTH-23", subj: "Mathematics", type: "MCQ", source: "MIT 18.01 / Leibnitz Rule", diff: "Olympiad", topic: "Differentiation Under Integral Sign",
+        q: "Define <i>F</i>(<i>x</i>) = ∫<sub><i>x</i></sub><sup><i>x</i>²</sup> (1 / ln <i>t</i>) d<i>t</i> for <i>x</i> &gt; 1. Which statements are CORRECT?",
+        opts: [
+          "F'(x) = (x − 1) / ln x.",
+          "F(x) is strictly increasing on (1, ∞).",
+          "lim_{x→1⁺} F(x) = ln 2.",
+          "F'(2) = 1 / ln 2."
+        ],
+        ans: [0, 1, 2, 3],
+        sol: "Leibnitz rule: F'(x) = 2x/ln(x²) − 1/ln x = (x − 1)/ln x > 0 for x > 1 (A, B, D). Near t = 1, 1/ln t ≈ 1/(t−1), giving ∫_x^{x²} dt/(t−1) = ln(x+1) → ln 2 as x → 1⁺ (C)."
+      },
+      {
+        id: "MTH-24", subj: "Mathematics", type: "INT", source: "Harvard HMMT Combinatorics", diff: "Advanced", topic: "Stars and Bars",
+        q: "Find the number of positive integer solutions (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>, <i>x</i><sub>4</sub>) to <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 12.",
+        opts: [],
+        ans: 165,
+        sol: "Number of positive integer tuples = C(12 − 1, 4 − 1) = C(11, 3) = (11 × 10 × 9) / 6 = 165."
+      },
+      {
+        id: "MTH-25", subj: "Mathematics", type: "SCQ", source: "Putnam Complex Geometry", diff: "Advanced", topic: "Apollonius Circle on Argand Plane",
+        q: "If complex number <i>z</i> satisfies |<i>z</i> − 2| = 2 |<i>z</i> − 5|, what is the radius of the circle traced by <i>z</i> in the Argand plane?",
+        opts: ["2", "3", "4", "1"],
+        ans: 0,
+        sol: "Apollonius circle with ratio k = 2 and distance d = |5 − 2| = 3 has radius R = kd / |k² − 1| = (2 × 3) / 3 = 2."
+      },
+      {
+        id: "MTH-26", subj: "Mathematics", type: "INT", source: "MIT 18.01 Area", diff: "Advanced", topic: "Area Bounded by Curves",
+        q: "Find the area enclosed between the parabola <i>y</i> = <i>x</i>² and the line <i>y</i> = 2<i>x</i> + 3. Report 3 × Area.",
+        opts: [],
+        ans: 32,
+        sol: "Intersections: x² − 2x − 3 = 0 ⇒ x = −1, 3. Area = ∫_{-1}^3 (2x + 3 − x²) dx = (3 − (−1))³ / 6 = 64 / 6 = 32 / 3 ⇒ 3 × Area = 32."
+      },
+      {
+        id: "MTH-27", subj: "Mathematics", type: "SCQ", source: "MIT 18.06 Determinants", diff: "Advanced", topic: "Adjoint & Determinant Identities",
+        q: "If <i>A</i> is a 3 × 3 invertible matrix with det(<i>A</i>) = 5, what is det(2 adj(<i>A</i>))?",
+        opts: ["200", "50", "100", "40"],
+        ans: 0,
+        sol: "det(2 adj(A)) = 2³ det(adj(A)) = 8 (det A)^(3−1) = 8 × 5² = 200."
+      },
+      {
+        id: "MTH-28", subj: "Mathematics", type: "INT", source: "IMO Shortlist Trigonometry", diff: "Advanced", topic: "Trigonometric Product Identities",
+        q: "Evaluate the exact numerical product <i>P</i> = 64 cos 20° cos 40° cos 60° cos 80°.",
+        opts: [],
+        ans: 4,
+        sol: "Using cos θ cos(60° − θ) cos(60° + θ) = ¼ cos 3θ with θ = 20° gives cos 20° cos 40° cos 80° = ¼ cos 60° = 1/8. Multiplying by cos 60° = 1/2 gives 1/16, so 64 × (1/16) = 4."
+      },
+      {
+        id: "MTH-29", subj: "Mathematics", type: "MCQ", source: "Putnam Sequences", diff: "Olympiad", topic: "Monotone Convergence & Recurrences",
+        q: "Define the sequence <i>a</i><sub>1</sub> = √2 and <i>a</i><sub><i>n</i>+1</sub> = √(2 + <i>a</i><sub><i>n</i></sub>) for <i>n</i> ≥ 1. Which statements are CORRECT?",
+        opts: [
+          "The sequence {a_n} is strictly increasing.",
+          "a_n < 2 for all n ≥ 1.",
+          "lim_{n→∞} a_n = 2.",
+          "a_n = 2 cos(π / 2^(n+1)) for all n ≥ 1."
+        ],
+        ans: [0, 1, 2, 3],
+        sol: "Using 2 cos(θ/2) = √(2 + 2 cos θ), induction proves a_n = 2 cos(π / 2^(n+1)) (D). Since π/2^(n+1) decreases to 0⁺, a_n increases strictly (A), stays below 2 (B), and converges to 2 (C)."
+      },
+      {
+        id: "MTH-30", subj: "Mathematics", type: "INT", source: "Harvard HMMT Probability", diff: "Advanced", topic: "Bayes' Theorem",
+        q: "Box 1 has 3 red and 2 blue balls; Box 2 has 1 red and 4 blue balls. A fair coin selects a box and one ball is drawn at random. Given the drawn ball is red, the probability it came from Box 1 is <i>p</i>/<i>q</i> (in lowest integers). Find 10<i>p</i> + <i>q</i>.",
+        opts: [],
+        ans: 34,
+        sol: "P(Box 1 | Red) = [(1/2)(3/5)] / [(1/2)(3/5) + (1/2)(1/5)] = 3 / 4 ⇒ 10(3) + 4 = 34."
+      }
+    ];
+
+    /* ========================================================================
+       2. STORAGE, LIVE FEED AUTO-SYNC & CURATED MOCK DEFINITIONS
+       ======================================================================== */
+    const STORAGE_KEY = "olympiad_jee_live_bank_v2";
+    const LOG_KEY = "olympiad_jee_sync_logs_v2";
+    let ALL_QUESTIONS = [];
+    let SYNC_LOGS = [];
+
+    function loadBankFromStorage() {
+      let extra = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) extra = JSON.parse(raw);
+        const rawLogs = localStorage.getItem(LOG_KEY);
+        if (rawLogs) SYNC_LOGS = JSON.parse(rawLogs);
+      } catch (e) {
+        console.warn("Storage read error:", e);
+      }
+      // Deduplicate by ID or normalized question prefix
+      const map = new Map();
+      BUILTIN_BANK.forEach(q => map.set(q.id, q));
+      extra.forEach(q => {
+        if (q && q.id && q.q) map.set(q.id, q);
+      });
+      ALL_QUESTIONS = Array.from(map.values());
+      updateLobbyStats();
+    }
+
+    function saveExtraQuestions(newItems) {
+      let currentExtra = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) currentExtra = JSON.parse(raw);
+      } catch (e) {}
+
+      const existingIds = new Set(ALL_QUESTIONS.map(q => q.id));
+      const existingPrefixes = new Set(ALL_QUESTIONS.map(q => q.q.replace(/<[^>]*>/g, "").slice(0, 65).toLowerCase()));
+
+      let addedCount = 0;
+      newItems.forEach(item => {
+        const prefix = (item.q || "").replace(/<[^>]*>/g, "").slice(0, 65).toLowerCase();
+        if (!existingIds.has(item.id) && !existingPrefixes.has(prefix)) {
+          currentExtra.push(item);
+          existingIds.add(item.id);
+          existingPrefixes.add(prefix);
+          addedCount++;
+        }
+      });
+
+      if (addedCount > 0) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentExtra));
+        loadBankFromStorage();
+      }
+      return addedCount;
+    }
+
+    function addSyncLog(msg, count) {
+      SYNC_LOGS.unshift({
+        time: new Date().toLocaleString(),
+        msg,
+        count
+      });
+      SYNC_LOGS = SYNC_LOGS.slice(0, 25);
+      try {
+        localStorage.setItem(LOG_KEY, JSON.stringify(SYNC_LOGS));
+      } catch (e) {}
+    }
+
+    async function syncLiveFeed(manual = false) {
+      const btn = document.getElementById("btnSyncFeed");
+      if (btn) btn.textContent = "⏳ Syncing...";
+      try {
+        const res = await fetch(`./questions_feed.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const feedData = await res.json();
+        if (!Array.isArray(feedData)) throw new Error("Feed is not a JSON array");
+
+        const validItems = feedData.filter(q => q && q.q && q.sol && ["Physics", "Chemistry", "Mathematics"].includes(q.subj)).map((q, idx) => ({
+          ...q,
+          id: q.id || `LIVE-${Date.now()}-${idx + 1}`,
+          isLive: true
+        }));
+
+        const added = saveExtraQuestions(validItems);
+        if (added > 0) {
+          addSyncLog(`Synced ${added} new question(s) from live cloud feed.`, added);
+          showToast(`✅ Synced ${added} new Olympiad questions!`);
+          renderCuratedMocks();
+          renderExplorer();
+        } else if (manual) {
+          addSyncLog(`Checked live feed (${validItems.length} total in feed, already up to date).`, 0);
+          showToast("ℹ️ Question bank is already up to date.");
+        }
+      } catch (err) {
+        if (manual) {
+          addSyncLog(`Sync skipped (${err.message} — works automatically once hosted on GitHub Pages).`, 0);
+          showToast("ℹ️ Remote questions_feed.json not found locally (works on GitHub Pages).");
+        }
+      } finally {
+        if (btn) btn.textContent = "🔄 Sync Live Feed";
+      }
+    }
+
+    function updateLobbyStats() {
+      const phy = ALL_QUESTIONS.filter(q => q.subj === "Physics").length;
+      const chm = ALL_QUESTIONS.filter(q => q.subj === "Chemistry").length;
+      const mth = ALL_QUESTIONS.filter(q => q.subj === "Mathematics").length;
+      const live = ALL_QUESTIONS.filter(q => q.isLive || String(q.id).startsWith("LIVE-")).length;
+
+      document.getElementById("bankCountBadge").textContent = `Total Bank: ${ALL_QUESTIONS.length} Qs`;
+      document.getElementById("headerSubtitle").textContent = `${BUILTIN_BANK.length} Built-In Elite Problems + ${ALL_QUESTIONS.length - BUILTIN_BANK.length} Live/Custom Synced`;
+      document.getElementById("statPhysics").textContent = phy;
+      document.getElementById("statChemistry").textContent = chm;
+      document.getElementById("statMath").textContent = mth;
+      document.getElementById("statLive").textContent = live;
+    }
+
+    const CURATED_MOCKS = [
+      {
+        id: "MOCK-54",
+        badge: "FULL PAPER • 180 MINS",
+        title: "Full 54-Q JEE Advanced Mock",
+        desc: "Balanced 18 Physics + 18 Chemistry + 18 Mathematics paper mixing Single, Multiple, and Integer formats.",
+        duration: 180,
+        select: () => [
+          ...ALL_QUESTIONS.filter(q => q.subj === "Physics").slice(0, 18),
+          ...ALL_QUESTIONS.filter(q => q.subj === "Chemistry").slice(0, 18),
+          ...ALL_QUESTIONS.filter(q => q.subj === "Mathematics").slice(0, 18)
+        ]
+      },
+      {
+        id: "MOCK-90",
+        badge: "ENDURANCE • 300 MINS",
+        title: "90-Q Mega Olympiad Marathon",
+        desc: "All 90 curated MIT, Harvard, IPhO, IChO, Putnam, IMO & Pathfinder problems in one comprehensive sitting.",
+        duration: 300,
+        select: () => [...ALL_QUESTIONS.slice(0, 90)]
+      },
+      {
+        id: "MOCK-MITHRV",
+        badge: "UNIVERSITY HONORS • 90 MINS",
+        title: "MIT & Harvard Honors Set",
+        desc: "Handpicked problems from MIT 8.012, 8.022, 5.111, 5.60, 18.01, Integration Bee, Harvard 15a & HMMT.",
+        duration: 90,
+        select: () => ALL_QUESTIONS.filter(q => /MIT|Harvard|HMMT/i.test(q.source)).slice(0, 27)
+      },
+      {
+        id: "MOCK-PHY30",
+        badge: "PHYSICS • 90 MINS",
+        title: "IPhO & Pathfinder Physics (30Q)",
+        desc: "Complete 30-question Physics gauntlet covering Variable Mass, Rolling, Dielectrics, EMI & Graded Optics.",
+        duration: 90,
+        select: () => ALL_QUESTIONS.filter(q => q.subj === "Physics").slice(0, 30)
+      },
+      {
+        id: "MOCK-CHM30",
+        badge: "CHEMISTRY • 90 MINS",
+        title: "IChO & MIT Chemistry (30Q)",
+        desc: "Complete 30-question Chemistry set covering Kinetics, Nernst-Ksp, CFT, Pericyclic & NGP Stereochemistry.",
+        duration: 90,
+        select: () => ALL_QUESTIONS.filter(q => q.subj === "Chemistry").slice(0, 30)
+      },
+      {
+        id: "MOCK-MTH30",
+        badge: "MATHEMATICS • 90 MINS",
+        title: "HMMT, Putnam & MIT Math (30Q)",
+        desc: "Complete 30-question Mathematics set covering Feynman Integrals, Functional Equations, Roots of Unity & Vectors.",
+        duration: 90,
+        select: () => ALL_QUESTIONS.filter(q => q.subj === "Mathematics").slice(0, 30)
+      }
+    ];
+
+    function renderCuratedMocks() {
+      const grid = document.getElementById("curatedMocksGrid");
+      grid.innerHTML = CURATED_MOCKS.map(m => {
+        const qs = m.select();
+        const maxMarks = qs.reduce((acc, q) => acc + (q.type === "SCQ" ? 3 : 4), 0);
+        return `
+          <div class="mock-card">
+            <div>
+              <span class="badge badge-blue">${m.badge}</span>
+              <h3>${m.title}</h3>
+              <p style="margin-top:6px;">${m.desc}</p>
+            </div>
+            <div>
+              <div class="mock-meta">
+                <span>📝 ${qs.length} Questions</span>
+                <span>🏆 ${maxMarks} Marks</span>
+                <span>⏱️ ${m.duration} Mins</span>
+              </div>
+              <button class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="startCuratedMock('${m.id}')">Start CBT Mock →</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderExplorer() {
+      const kw = document.getElementById("expSearch").value.trim().toLowerCase();
+      const subj = document.getElementById("expSubj").value;
+      const type = document.getElementById("expType").value;
+
+      const filtered = ALL_QUESTIONS.filter(q => {
+        if (subj !== "ALL" && q.subj !== subj) return false;
+        if (type !== "ALL" && q.type !== type) return false;
+        if (kw) {
+          const hay = `${q.id} ${q.source} ${q.topic} ${q.q}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("explorerCount").textContent = `Showing ${filtered.length} of ${ALL_QUESTIONS.length}`;
+      const list = document.getElementById("explorerList");
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted);">No matching problems found.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(q => `
+        <div class="exp-item">
+          <div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <strong style="font-size:0.82rem; color:var(--primary);">${q.id}</strong>
+              <span class="badge badge-slate">${q.subj}</span>
+              <span class="badge badge-blue">${q.source}</span>
+              <span class="badge badge-amber">${q.type}</span>
+              <span style="font-size:0.76rem; color:var(--text-muted);">${q.topic}</span>
+            </div>
+            <div class="exp-q">${q.q}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="practiceSingle('${q.id}')">Solve</button>
+        </div>
+      `).join("");
+    }
+
+    /* ========================================================================
+       3. CUSTOM MOCK LAUNCHER & PARSER / JSON TOOLS
+       ======================================================================== */
+    function startCuratedMock(mockId) {
+      const mock = CURATED_MOCKS.find(m => m.id === mockId);
+      if (!mock) return;
+      const qs = mock.select();
+      if (!qs.length) return showToast("⚠️ No questions available for this mock.");
+      initCBT(mock.title, qs, mock.duration);
+    }
+
+    function practiceSingle(qId) {
+      const q = ALL_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      initCBT(`Single Problem Practice: ${q.id} (${q.source})`, [q], 15);
+    }
+
+    function launchCustomMock() {
+      const subj = document.getElementById("buildSubject").value;
+      const src = document.getElementById("buildSource").value;
+      const diff = document.getElementById("buildDiff").value;
+      const type = document.getElementById("buildType").value;
+      const count = Math.max(1, Math.min(150, parseInt(document.getElementById("buildCount").value, 10) || 18));
+      const dur = Math.max(5, Math.min(360, parseInt(document.getElementById("buildDuration").value, 10) || 60));
+
+      let pool = ALL_QUESTIONS.filter(q => {
+        if (subj !== "ALL" && q.subj !== subj) return false;
+        if (diff !== "ALL" && q.diff !== diff) return false;
+        if (type !== "ALL" && q.type !== type) return false;
+        if (src !== "ALL") {
+          if (src === "LIVE" && !(q.isLive || String(q.id).startsWith("LIVE-"))) return false;
+          if (src === "MIT" && !/MIT/i.test(q.source)) return false;
+          if (src === "Harvard" && !/Harvard|HMMT/i.test(q.source)) return false;
+          if (src === "IPhO" && !/IPhO|INPhO/i.test(q.source)) return false;
+          if (src === "IChO" && !/IChO|INChO/i.test(q.source)) return false;
+          if (src === "Putnam" && !/Putnam|IMO|INMO|IOQM/i.test(q.source)) return false;
+          if (src === "Pathfinder" && !/Pathfinder|Irodov|Krotov|Kalda/i.test(q.source)) return false;
+        }
+        return true;
+      });
+
+      if (pool.length === 0) {
+        showToast("⚠️ No questions match those exact filters. Broaden your selection.");
+        return;
+      }
+
+      // Shuffle and sort by Subject (Physics -> Chemistry -> Mathematics)
+      pool = pool.sort(() => Math.random() - 0.5).slice(0, count);
+      const order = { Physics: 1, Chemistry: 2, Mathematics: 3 };
+      pool.sort((a, b) => (order[a.subj] || 9) - (order[b.subj] || 9));
+
+      initCBT(`Custom Mock (${pool.length} Qs • ${src === "ALL" ? "Mixed Sources" : src})`, pool, dur);
+    }
+
+    function openActivityLogModal() {
+      const modal = document.getElementById("appModal");
+      const logsHtml = SYNC_LOGS.length
+        ? SYNC_LOGS.map(l => `<div style="padding:8px 0; border-bottom:1px solid var(--border-light); font-size:0.84rem;"><strong>${l.time}</strong>: ${l.msg}</div>`).join("")
+        : `<p style="color:var(--text-muted); font-size:0.86rem;">No sync logs recorded yet. Click "Sync Live Feed" to fetch <code>./questions_feed.json</code>.</p>`;
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-hdr">
+          <h3>📡 Live Cloud Feed Activity Log</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+          When hosted on GitHub Pages with the 24/7 GitHub Actions harvester, new MIT/Harvard/Olympiad questions committed to <code>questions_feed.json</code> automatically merge into your browser bank.
+        </p>
+        <div style="max-height:280px; overflow-y:auto; margin-bottom:14px;">${logsHtml}</div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="closeModal(); syncLiveFeed(true);">🔄 Sync Now</button>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">Close</button>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function openParserModal() {
+      const sample = `Q1. [Physics | MIT 8.012 | Orbital Mechanics | Advanced]
+A particle of mass m moves in a circular orbit of radius R under an attractive central force F(r) = -k/r³. What is the total mechanical energy E of the particle?
+(A) 0
+(B) -k / (2R²)
+(C) +k / (2R²)
+(D) -k / R²
+Ans: A
+Sol: Circular motion requires mv²/r = k/r³ ⇒ KE = ½mv² = k/(2r²). Potential energy U(r) = −∫(k/r³)dr = −k/(2r²). Thus E = KE + U = 0.
+
+Q2. [Mathematics | HMMT | Algebra | Olympiad]
+If x + 1/x = 3, find the exact integer value of x⁴ + 1/x⁴.
+Ans: 47
+Sol: x² + 1/x² = 3² − 2 = 7. Squaring again gives x⁴ + 1/x⁴ = 7² − 2 = 47.`;
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-hdr">
+          <h3>📄 Raw Handout / PDF Text-to-CBT Parser</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
+          Paste questions formatted with <code>Q1. [Subject | Source | Topic | Difficulty]</code>, options <code>(A)..(D)</code> (omit options for Integer questions), <code>Ans:</code>, and <code>Sol:</code>.
+        </p>
+        <textarea id="parserTextarea" rows="11" style="font-family:var(--font-mono); font-size:0.8rem;">${sample}</textarea>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+          <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="parseAndSaveHandout()">Parse &amp; Add to Bank</button>
+        </div>
+      `;
+      document.getElementById("appModal").classList.add("open");
+    }
+
+    function parseAndSaveHandout() {
+      const raw = document.getElementById("parserTextarea").value;
+      const blocks = raw.split(/(?=Q\d+\.)/g).map(b => b.trim()).filter(Boolean);
+      const parsed = [];
+
+      blocks.forEach((blk, idx) => {
+        const headerMatch = blk.match(/^Q\d+\.\s*(?:\[(.*?)\])?\s*\n?([\s\S]*)/);
+        if (!headerMatch) return;
+        const metaParts = (headerMatch[1] || "").split("|").map(s => s.trim());
+        const subj = ["Physics", "Chemistry", "Mathematics"].includes(metaParts[0]) ? metaParts[0] : "Physics";
+        const source = metaParts[1] || "Custom Handout";
+        const topic = metaParts[2] || "General Concept";
+        const diff = metaParts[3] === "Olympiad" ? "Olympiad" : "Advanced";
+
+        const body = headerMatch[2];
+        const ansMatch = body.match(/Ans:\s*([^\n]+)/i);
+        const solMatch = body.match(/Sol:\s*([\s\S]*)$/i);
+        if (!ansMatch) return;
+
+        const ansStr = ansMatch[1].trim();
+        const solStr = solMatch ? solMatch[1].trim() : "Step-by-step derivation added by user.";
+        const beforeAns = body.slice(0, ansMatch.index).trim();
+
+        const optMatches = [...beforeAns.matchAll(/\(([A-D])\)\s*([^\n(]+)/g)];
+        let qText = beforeAns;
+        let opts = [];
+        let type = "INT";
+        let ans = 0;
+
+        if (optMatches.length === 4) {
+          qText = beforeAns.slice(0, optMatches[0].index).trim();
+          opts = optMatches.map(m => m[2].trim());
+          const letters = ansStr.toUpperCase().replace(/[^A-D]/g, "").split("");
+          if (letters.length > 1) {
+            type = "MCQ";
+            ans = [...new Set(letters.map(ch => ch.charCodeAt(0) - 65))].sort();
+          } else {
+            type = "SCQ";
+            ans = Math.max(0, (letters[0] || "A").charCodeAt(0) - 65);
+          }
+        } else {
+          type = "INT";
+          ans = parseInt(ansStr.replace(/[^0-9]/g, ""), 10) || 0;
+        }
+
+        parsed.push({
+          id: `USR-${Date.now()}-${idx + 1}`,
+          subj, type, source, diff, topic,
+          q: qText, opts, ans, sol: solStr
+        });
+      });
+
+      if (parsed.length === 0) {
+        showToast("⚠️ Could not parse any valid questions. Check formatting.");
+        return;
+      }
+
+      const added = saveExtraQuestions(parsed);
+      renderCuratedMocks();
+      renderExplorer();
+      closeModal();
+      showToast(`✅ Parsed and saved ${added} new question(s)!`);
+    }
+
+    function exportBankJSON() {
+      const blob = new Blob([JSON.stringify(ALL_QUESTIONS, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "olympiad_jee_adv_bank_v2.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openJsonImportModal() {
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-hdr">
+          <h3>⬆️ Import JSON Question Bank</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">Paste a JSON array of question objects matching the exported schema:</p>
+        <textarea id="jsonImportArea" rows="10" placeholder='[{"id":"CUSTOM-1","subj":"Physics","type":"INT","source":"MIT","diff":"Advanced","topic":"Mechanics","q":"...","opts":[],"ans":5,"sol":"..."}]'></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+          <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="importBankJSON()">Import Questions</button>
+        </div>
+      `;
+      document.getElementById("appModal").classList.add("open");
+    }
+
+    function importBankJSON() {
+      try {
+        const arr = JSON.parse(document.getElementById("jsonImportArea").value);
+        if (!Array.isArray(arr)) throw new Error("Must be a JSON array");
+        const added = saveExtraQuestions(arr);
+        renderCuratedMocks();
+        renderExplorer();
+        closeModal();
+        showToast(`✅ Imported ${added} new question(s) into bank!`);
+      } catch (e) {
+        showToast("⚠️ Invalid JSON format: " + e.message);
+      }
+    }
+
+    function clearCustomStorage() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LOG_KEY);
+      SYNC_LOGS = [];
+      loadBankFromStorage();
+      renderCuratedMocks();
+      renderExplorer();
+      showToast("🗑️ Cleared custom/cached questions. Restored 90 built-in items.");
+    }
+
+    /* ========================================================================
+       4. CBT ENGINE STATE & RENDERING
+       ======================================================================== */
+    let CBT = {
+      title: "",
+      questions: [],
+      responses: [], // { ans: null | number | number[], visited: bool, marked: bool, timeSpent: number }
+      currentIdx: 0,
+      remainingSec: 0,
+      totalSec: 0,
+      timerHandle: null
+    };
+
+    function initCBT(title, questions, durationMins) {
+      if (CBT.timerHandle) clearInterval(CBT.timerHandle);
+      CBT = {
+        title,
+        questions,
+        responses: questions.map(() => ({ ans: null, visited: false, marked: false, timeSpent: 0 })),
+        currentIdx: 0,
+        remainingSec: durationMins * 60,
+        totalSec: durationMins * 60,
+        timerHandle: null
+      };
+      CBT.responses[0].visited = true;
+
+      switchView("viewCBT");
+      document.getElementById("btnHomeNav").style.display = "inline-flex";
+      document.getElementById("cbtExamTitle").textContent = title;
+
+      renderSubjectTabs();
+      renderCurrentQuestion();
+      renderPalette();
+
+      CBT.timerHandle = setInterval(() => {
+        CBT.remainingSec--;
+        CBT.responses[CBT.currentIdx].timeSpent++;
+        updateTimerUI();
+        if (CBT.remainingSec <= 0) {
+          clearInterval(CBT.timerHandle);
+          submitCBT();
+        }
+      }, 1000);
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const sec = Math.max(0, CBT.remainingSec);
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      const box = document.getElementById("cbtTimer");
+      box.textContent = `${h}:${m}:${s}`;
+      if (sec <= 300) box.classList.add("urgent");
+      else box.classList.remove("urgent");
+    }
+
+    function renderSubjectTabs() {
+      const subjects = [...new Set(CBT.questions.map(q => q.subj))];
+      const currSubj = CBT.questions[CBT.currentIdx].subj;
+      document.getElementById("cbtSubjectTabs").innerHTML = subjects.map(s => {
+        const total = CBT.questions.filter(q => q.subj === s).length;
+        const ansCount = CBT.questions.reduce((acc, q, idx) => (q.subj === s && isAnswered(CBT.responses[idx]) ? acc + 1 : acc), 0);
+        return `<button class="subj-tab ${s === currSubj ? "active" : ""}" onclick="jumpToSubject('${s}')">${s} (${ansCount}/${total})</button>`;
+      }).join("");
+    }
+
+    function jumpToSubject(subj) {
+      const idx = CBT.questions.findIndex(q => q.subj === subj);
+      if (idx !== -1) goToQuestion(idx);
+    }
+
+    function isAnswered(r) {
+      if (r.ans === null || r.ans === "") return false;
+      if (Array.isArray(r.ans)) return r.ans.length > 0;
+      return true;
+    }
+
+    function renderCurrentQuestion() {
+      const idx = CBT.currentIdx;
+      const q = CBT.questions[idx];
+      const r = CBT.responses[idx];
+      r.visited = true;
+
+      document.getElementById("qNumLabel").textContent = `Question No. ${idx + 1} of ${CBT.questions.length}`;
+      document.getElementById("qSourceBadge").textContent = q.source;
+      document.getElementById("qTopicBadge").textContent = `${q.subj} • ${q.topic}`;
+
+      if (q.type === "SCQ") {
+        document.getElementById("qTypeBadge").textContent = "Single Correct (SCQ)";
+        document.getElementById("qMarksBadge").textContent = "+3 / -1";
+      } else if (q.type === "MCQ") {
+        document.getElementById("qTypeBadge").textContent = "One or More Than One Correct (MCQ)";
+        document.getElementById("qMarksBadge").textContent = "+4 (Partial +3/+2/+1) / -2";
+      } else {
+        document.getElementById("qTypeBadge").textContent = "Non-Negative Integer (INT)";
+        document.getElementById("qMarksBadge").textContent = "+4 / 0";
+      }
+
+      document.getElementById("qStem").innerHTML = q.q;
+      const svgWrap = document.getElementById("qSvgContainer");
+      svgWrap.innerHTML = q.svg ? `<div class="q-svg-wrap">${q.svg}</div>` : "";
+
+      const inter = document.getElementById("qInteraction");
+      const letters = ["A", "B", "C", "D"];
+
+      if (q.type === "SCQ" || q.type === "MCQ") {
+        const selectedArr = Array.isArray(r.ans) ? r.ans : (typeof r.ans === "number" ? [r.ans] : []);
+        inter.innerHTML = `<div class="options-list">
+          ${q.opts.map((opt, i) => {
+            const isSel = selectedArr.includes(i);
+            return `
+              <div class="opt-card ${q.type === "MCQ" ? "mcq" : ""} ${isSel ? "selected" : ""}" onclick="selectOption(${i})">
+                <div class="opt-marker">${letters[i]}</div>
+                <div style="flex:1;">${opt}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>`;
+      } else {
+        const val = r.ans !== null ? String(r.ans) : "";
+        inter.innerHTML = `
+          <div class="num-pad-box">
+            <input type="text" class="num-display" id="intInput" value="${val}" placeholder="Enter Integer" oninput="onIntInput(this.value)" />
+            <div class="keypad-grid">
+              ${[1,2,3,4,5,6,7,8,9].map(d => `<button class="key-btn" onclick="pressDigit('${d}')">${d}</button>`).join("")}
+              <button class="key-btn" onclick="clearResponse()">Clear</button>
+              <button class="key-btn" onclick="pressDigit('0')">0</button>
+              <button class="key-btn" onclick="backspaceDigit()">⌫</button>
+            </div>
+          </div>
+        `;
+      }
+      renderSubjectTabs();
+    }
+
+    function selectOption(optIdx) {
+      const idx = CBT.currentIdx;
+      const q = CBT.questions[idx];
+      const r = CBT.responses[idx];
+      if (q.type === "SCQ") {
+        r.ans = optIdx;
+      } else {
+        let arr = Array.isArray(r.ans) ? [...r.ans] : [];
+        if (arr.includes(optIdx)) arr = arr.filter(x => x !== optIdx);
+        else arr.push(optIdx);
+        arr.sort((a, b) => a - b);
+        r.ans = arr.length ? arr : null;
+      }
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function pressDigit(d) {
+      const r = CBT.responses[CBT.currentIdx];
+      const curr = r.ans !== null ? String(r.ans) : "";
+      if (curr.length >= 6) return;
+      const next = curr === "0" ? d : curr + d;
+      r.ans = parseInt(next, 10);
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function backspaceDigit() {
+      const r = CBT.responses[CBT.currentIdx];
+      if (r.ans === null) return;
+      const s = String(r.ans).slice(0, -1);
+      r.ans = s === "" ? null : parseInt(s, 10);
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function onIntInput(val) {
+      const clean = val.replace(/[^0-9]/g, "").slice(0, 6);
+      CBT.responses[CBT.currentIdx].ans = clean === "" ? null : parseInt(clean, 10);
+      renderSubjectTabs();
+      renderPalette();
+    }
+
+    function clearResponse() {
+      CBT.responses[CBT.currentIdx].ans = null;
+      CBT.responses[CBT.currentIdx].marked = false;
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function saveAndNext() {
+      CBT.responses[CBT.currentIdx].marked = false;
+      if (CBT.currentIdx < CBT.questions.length - 1) goToQuestion(CBT.currentIdx + 1);
+      else {
+        renderCurrentQuestion();
+        renderPalette();
+      }
+    }
+
+    function markForReviewAndNext() {
+      CBT.responses[CBT.currentIdx].marked = true;
+      if (CBT.currentIdx < CBT.questions.length - 1) goToQuestion(CBT.currentIdx + 1);
+      else {
+        renderCurrentQuestion();
+        renderPalette();
+      }
+    }
+
+    function prevQuestion() {
+      if (CBT.currentIdx > 0) goToQuestion(CBT.currentIdx - 1);
+    }
+
+    function goToQuestion(idx) {
+      CBT.currentIdx = idx;
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      let ans = 0, notAns = 0, notVis = 0, marked = 0, ansMarked = 0;
+      CBT.responses.forEach(r => {
+        const hasA = isAnswered(r);
+        if (!r.visited) notVis++;
+        else if (hasA && r.marked) ansMarked++;
+        else if (r.marked) marked++;
+        else if (hasA) ans++;
+        else notAns++;
+      });
+
+      document.getElementById("legAns").textContent = ans;
+      document.getElementById("legNotAns").textContent = notAns;
+      document.getElementById("legNotVis").textContent = notVis;
+      document.getElementById("legMarked").textContent = marked;
+      document.getElementById("legAnsMarked").textContent = ansMarked;
+
+      const currSubj = CBT.questions[CBT.currentIdx].subj;
+      document.getElementById("paletteHeader").textContent = `${currSubj} — Question Palette`;
+
+      document.getElementById("paletteGrid").innerHTML = CBT.questions.map((q, i) => {
+        if (q.subj !== currSubj) return "";
+        const r = CBT.responses[i];
+        const hasA = isAnswered(r);
+        let cls = "st-not-visited";
+        if (r.visited) {
+          if (hasA && r.marked) cls = "st-ans-marked";
+          else if (r.marked) cls = "st-marked";
+          else if (hasA) cls = "st-answered";
+          else cls = "st-not-answered";
+        }
+        return `<button class="pal-btn ${cls} ${i === CBT.currentIdx ? "current" : ""}" onclick="goToQuestion(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function openPaperModal() {
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-hdr">
+          <h3>📋 Complete Question Paper (${CBT.questions.length} Qs)</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <div style="max-height:65vh; overflow-y:auto;">
+          ${CBT.questions.map((q, i) => `
+            <div style="padding:10px 0; border-bottom:1px solid var(--border-light);">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--primary);">Q${i + 1}. [${q.subj} | ${q.source} | ${q.type}]</div>
+              <div style="font-size:0.88rem; margin-top:4px;">${q.q}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      document.getElementById("appModal").classList.add("open");
+    }
+
+    function openSubmitModal() {
+      const answeredCount = CBT.responses.filter(isAnswered).length;
+      const unattempted = CBT.questions.length - answeredCount;
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-hdr">
+          <h3>⚠️ Confirm CBT Submission</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.9rem; margin-bottom:14px;">Are you ready to submit <strong>${CBT.title}</strong>?</p>
+        <div style="background:var(--surface-alt); padding:12px; border-radius:6px; font-size:0.86rem; margin-bottom:16px;">
+          <div>✅ Answered: <strong>${answeredCount}</strong></div>
+          <div>⬜ Unattempted: <strong>${unattempted}</strong></div>
+          <div>⏱️ Time Remaining: <strong>${document.getElementById("cbtTimer").textContent}</strong></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="btn btn-outline" onclick="closeModal()">Resume Exam</button>
+          <button class="btn btn-success" onclick="closeModal(); submitCBT();">Submit &amp; Evaluate</button>
+        </div>
+      `;
+      document.getElementById("appModal").classList.add("open");
+    }
+
+    /* ========================================================================
+       5. OFFICIAL JEE ADVANCED PARTIAL MARKING EVALUATION & ANALYTICS
+       ======================================================================== */
+    let LAST_RESULTS = [];
+
+    function gradeQuestion(q, userAns) {
+      const maxMarks = q.type === "SCQ" ? 3 : 4;
+      if (userAns === null || userAns === "" || (Array.isArray(userAns) && userAns.length === 0)) {
+        return { marks: 0, maxMarks, status: "UNATTEMPTED" };
+      }
+
+      if (q.type === "SCQ") {
+        if (userAns === q.ans) return { marks: 3, maxMarks: 3, status: "CORRECT" };
+        return { marks: -1, maxMarks: 3, status: "INCORRECT" };
+      }
+
+      if (q.type === "MCQ") {
+        const correctSet = new Set(q.ans);
+        const chosenArr = Array.isArray(userAns) ? userAns : [userAns];
+        for (const c of chosenArr) {
+          if (!correctSet.has(c)) {
+            return { marks: -2, maxMarks: 4, status: "INCORRECT" };
+          }
+        }
+        if (chosenArr.length === correctSet.size) {
+          return { marks: 4, maxMarks: 4, status: "CORRECT" };
+        }
+        // Official JEE Advanced Partial Marking Rules
+        if (correctSet.size === 4 && chosenArr.length === 3) return { marks: 3, maxMarks: 4, status: "PARTIAL" };
+        if (correctSet.size >= 3 && chosenArr.length === 2) return { marks: 2, maxMarks: 4, status: "PARTIAL" };
+        if (correctSet.size >= 2 && chosenArr.length === 1) return { marks: 1, maxMarks: 4, status: "PARTIAL" };
+        return { marks: chosenArr.length, maxMarks: 4, status: "PARTIAL" };
+      }
+
+      // INT
+      if (Number(userAns) === Number(q.ans)) {
+        return { marks: 4, maxMarks: 4, status: "CORRECT" };
+      }
+      return { marks: 0, maxMarks: 4, status: "INCORRECT" };
+    }
+
+    function submitCBT() {
+      if (CBT.timerHandle) clearInterval(CBT.timerHandle);
+      document.getElementById("calcWidget").classList.remove("open");
+
+      let totalScore = 0, totalMax = 0, correctCnt = 0, partialCnt = 0, incorrectCnt = 0, unattemptedCnt = 0;
+
+      LAST_RESULTS = CBT.questions.map((q, idx) => {
+        const r = CBT.responses[idx];
+        const g = gradeQuestion(q, r.ans);
+        totalScore += g.marks;
+        totalMax += g.maxMarks;
+        if (g.status === "CORRECT") correctCnt++;
+        else if (g.status === "PARTIAL") partialCnt++;
+        else if (g.status === "INCORRECT") incorrectCnt++;
+        else unattemptedCnt++;
+
+        return {
+          idx: idx + 1,
+          q,
+          userAns: r.ans,
+          timeSpent: r.timeSpent,
+          ...g
+        };
+      });
+
+      const attempted = correctCnt + partialCnt + incorrectCnt;
+      const accuracy = attempted > 0 ? Math.round(((correctCnt + partialCnt) / attempted) * 100) : 0;
+      const pct = totalMax > 0 ? Math.round((totalScore / totalMax) * 100) : 0;
+
+      document.getElementById("resTitle").textContent = `${CBT.title} — Diagnostic Scorecard`;
+      document.getElementById("resSub").textContent = `Time Taken: ${Math.floor((CBT.totalSec - CBT.remainingSec) / 60)}m ${(CBT.totalSec - CBT.remainingSec) % 60}s • JEE Advanced Partial Marking Applied`;
+
+      document.getElementById("resKpis").innerHTML = `
+        <div class="kpi-card"><div class="kpi-val">${totalScore} / ${totalMax}</div><div class="kpi-lbl">Net Score (${pct}%)</div></div>
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--success);">${accuracy}%</div><div class="kpi-lbl">Accuracy</div></div>
+        <div class="kpi-card"><div class="kpi-val" style="color:#16a34a;">${correctCnt} / ${partialCnt}</div><div class="kpi-lbl">Full / Partial Correct</div></div>
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--danger);">${incorrectCnt} / ${unattemptedCnt}</div><div class="kpi-lbl">Incorrect / Unattempted</div></div>
+      `;
+
+      // Subject-wise table
+      const subjects = [...new Set(CBT.questions.map(q => q.subj))];
+      document.getElementById("resSubjTable").innerHTML = `
+        <thead>
+          <tr><th>Subject</th><th>Score</th><th>Max Marks</th><th>Correct / Partial</th><th>Incorrect</th><th>Avg Time / Q</th></tr>
+        </thead>
+        <tbody>
+          ${subjects.map(s => {
+            const items = LAST_RESULTS.filter(x => x.q.subj === s);
+            const sc = items.reduce((a, b) => a + b.marks, 0);
+            const mx = items.reduce((a, b) => a + b.maxMarks, 0);
+            const c = items.filter(x => x.status === "CORRECT").length;
+            const p = items.filter(x => x.status === "PARTIAL").length;
+            const inc = items.filter(x => x.status === "INCORRECT").length;
+            const avgT = Math.round(items.reduce((a, b) => a + b.timeSpent, 0) / items.length);
+            return `<tr><td><strong>${s}</strong></td><td><strong>${sc}</strong></td><td>${mx}</td><td>${c} / ${p}</td><td>${inc}</td><td>${avgT}s</td></tr>`;
+          }).join("")}
+        </tbody>
+      `;
+
+      filterReview("ALL");
+      switchView("viewResults");
+    }
+
+    function formatAnswerDisplay(q, ans) {
+      if (ans === null || ans === "" || (Array.isArray(ans) && ans.length === 0)) return "Unattempted";
+      const letters = ["A", "B", "C", "D"];
+      if (q.type === "SCQ") return `(${letters[ans]}) ${q.opts[ans]}`;
+      if (q.type === "MCQ") {
+        const arr = Array.isArray(ans) ? ans : [ans];
+        return arr.map(i => `(${letters[i]})`).join(", ");
+      }
+      return String(ans);
+    }
+
+    function filterReview(statusFilter) {
+      const items = statusFilter === "ALL" ? LAST_RESULTS : LAST_RESULTS.filter(x => x.status === statusFilter);
+      const container = document.getElementById("reviewContainer");
+      if (items.length === 0) {
+        container.innerHTML = `<div class="panel" style="text-align:center; color:var(--text-muted);">No questions in this filter category.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const { idx, q, userAns, marks, maxMarks, status, timeSpent } = item;
+        const stBadge = status === "CORRECT" ? "badge-green"
+          : status === "PARTIAL" ? "badge-amber"
+          : status === "INCORRECT" ? "badge-red" : "badge-slate";
+
+        return `
+          <div class="sol-card ${status.toLowerCase()}">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <div>
+                <strong>Q${idx}. [${q.id}]</strong>
+                <span class="badge badge-blue">${q.source}</span>
+                <span class="badge badge-slate">${q.subj} • ${q.topic}</span>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span style="font-size:0.78rem; color:var(--text-muted);">⏱️ ${timeSpent}s</span>
+                <span class="badge ${stBadge}">${status} (${marks > 0 ? "+" + marks : marks} / ${maxMarks})</span>
+              </div>
+            </div>
+            <div style="font-size:0.96rem; margin-bottom:10px;">${q.q}</div>
+            ${q.svg ? `<div class="q-svg-wrap">${q.svg}</div>` : ""}
+            ${q.opts && q.opts.length ? `<div style="font-size:0.88rem; margin-bottom:10px; color:#334155;">${q.opts.map((o, i) => `<div><strong>(${["A","B","C","D"][i]})</strong> ${o}</div>`).join("")}</div>` : ""}
+            <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:0.86rem; padding:8px 12px; background:var(--surface-alt); border-radius:6px;">
+              <div><strong>Your Response:</strong> ${formatAnswerDisplay(q, userAns)}</div>
+              <div style="color:var(--success);"><strong>Official Key:</strong> ${formatAnswerDisplay(q, q.ans)}</div>
+            </div>
+            <div class="sol-box">
+              <strong>Step-by-Step Derivation:</strong><br/>${q.sol}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ========================================================================
+       6. SCIENTIFIC CALCULATOR & NAVIGATION HELPERS
+       ======================================================================== */
+    let calcExpr = "";
+    let calcLastAns = 0;
+
+    function toggleCalc() {
+      document.getElementById("calcWidget").classList.toggle("open");
+    }
+    function calcAdd(token) {
+      calcExpr += token;
+      document.getElementById("calcDisplay").value = calcExpr;
+    }
+    function calcUseAns() {
+      calcExpr += String(calcLastAns);
+      document.getElementById("calcDisplay").value = calcExpr;
+    }
+    function calcClear() {
+      calcExpr = "";
+      document.getElementById("calcDisplay").value = "0";
+    }
+    function calcBack() {
+      calcExpr = calcExpr.slice(0, -1);
+      document.getElementById("calcDisplay").value = calcExpr || "0";
+    }
+    function calcFn(fn) {
+      calcExpr += `Math.${fn}(`;
+      document.getElementById("calcDisplay").value = calcExpr;
+    }
+    function calcEval() {
+      try {
+        const sanitized = calcExpr.replace(/Math\.ln\(/g, "Math.log(").replace(/Math\.log\(/g, "Math.log10(");
+        const val = Function(`"use strict"; return (${sanitized})`)();
+        if (typeof val === "number" && isFinite(val)) {
+          calcLastAns = Number(val.toFixed(8));
+          calcExpr = String(calcLastAns);
+          document.getElementById("calcDisplay").value = calcExpr;
+        } else {
+          document.getElementById("calcDisplay").value = "Error";
+          calcExpr = "";
+        }
+      } catch (e) {
+        document.getElementById("calcDisplay").value = "Syntax Error";
+        calcExpr = "";
+      }
+    }
+
+    function switchView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function confirmReturnHome() {
+      if (document.getElementById("viewCBT").classList.contains("active")) {
+        document.getElementById("modalContent").innerHTML = `
+          <div class="modal-hdr">
+            <h3>Exit Active CBT Exam?</h3>
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+          </div>
+          <p style="font-size:0.9rem; margin-bottom:16px;">Your ongoing exam progress will be lost if you exit without submitting.</p>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button class="btn btn-outline" onclick="closeModal()">Stay in Exam</button>
+            <button class="btn btn-danger" onclick="closeModal(); returnHome();">Exit to Lobby</button>
+          </div>
+        `;
+        document.getElementById("appModal").classList.add("open");
+      } else {
+        returnHome();
+      }
+    }
+
+    function returnHome() {
+      if (CBT.timerHandle) clearInterval(CBT.timerHandle);
+      document.getElementById("calcWidget").classList.remove("open");
+      document.getElementById("btnHomeNav").style.display = "none";
+      switchView("viewLobby");
+    }
+
+    function closeModal() {
+      document.getElementById("appModal").classList.remove("open");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 3600);
+    }
+
+    // Boot Application
+    window.onload = function () {
+      loadBankFromStorage();
+      renderCuratedMocks();
+      renderExplorer();
+      // Silently check for live cloud questions on startup
+      syncLiveFeed(false);
+    };
+  </script>
+</body>
+</html>
