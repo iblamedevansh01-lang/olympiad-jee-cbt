@@ -1,1 +1,55 @@
-[]
+[
+  {
+    "id": "LIVE-1795897550071-1",
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Complex Numbers",
+    "q": "Let P = ∏<sub>k=1</sub><sup>5</sup> (1 + 4 sin²(kπ/11)). Find the value of P.",
+    "opts": [],
+    "ans": 199,
+    "sol": "Using the identity 2 sin²(θ) = 1 - cos(2θ), each factor can be rewritten as:<br>1 + 4 sin²(kπ/11) = 1 + 2(1 - cos(2kπ/11)) = 3 - 2 cos(2kπ/11).<br><br>Since cos(2(11 - k)π/11) = cos(2kπ/11), the product of all 10 non-trivial 11th roots of unity gives:<br>P² = ∏<sub>k=1</sub><sup>10</sup> (3 - 2 cos(2kπ/11)).<br><br>Let ω<sub>k</sub> = e<sup>i 2kπ/11</sup> for k = 1, 2, ..., 10. Then:<br>3 - 2 cos(2kπ/11) = 3 - (ω<sub>k</sub> + ω<sub>k</sub><sup>-1</sup>) = -ω<sub>k</sub><sup>-1</sup> (ω<sub>k</sub>² - 3ω<sub>k</sub> + 1).<br><br>The roots of x² - 3x + 1 = 0 are φ² and φ<sup>-2</sup>, where φ = (1 + √5)/2.<br>Thus, x² - 3x + 1 = (x - φ²)(x - φ<sup>-2</sup>).<br>Since ∏<sub>k=1</sub><sup>10</sup> (-ω<sub>k</sub><sup>-1</sup>) = 1, taking the product over all k gives:<br>P² = ∏<sub>k=1</sub><sup>10</sup> (φ² - ω<sub>k</sub>) · ∏<sub>k=1</sub><sup>10</sup> (φ<sup>-2</sup> - ω<sub>k</sub>).<br><br>Using the cyclotomic polynomial identity ∏<sub>k=1</sub><sup>10</sup> (z - ω<sub>k</sub>) = (z<sup>11</sup> - 1)/(z - 1):<br>P² = [ (φ<sup>22</sup> - 1)/(φ² - 1) ] · [ (φ<sup>-22</sup> - 1)/(φ<sup>-2</sup> - 1) ] = (φ<sup>22</sup> + φ<sup>-22</sup> - 2) / (φ² + φ<sup>-2</sup> - 2).<br><br>Recall that φ² + φ<sup>-2</sup> = 3, so the denominator is 3 - 2 = 1.<br>For the numerator, for any odd integer m, (φ<sup>m</sup> - φ<sup>-m</sup>)² = φ<sup>2m</sup> + φ<sup>-2m</sup> - 2 = L<sub>m</sub>², where L<sub>m</sub> is the m-th Lucas number (with L<sub>1</sub> = 1, L<sub>2</sub> = 3, L<sub>n</sub> = L<sub>n-1</sub> + L<sub>n-2</sub>).<br>Computing Lucas numbers up to m = 11:<br>L<sub>1</sub> = 1, L<sub>2</sub> = 3, L<sub>3</sub> = 4, L<sub>4</sub> = 7, L<sub>5</sub> = 11, L<sub>6</sub> = 18, L<sub>7</sub> = 29, L<sub>8</sub> = 47, L<sub>9</sub> = 76, L<sub>10</sub> = 123, L<sub>11</sub> = 199.<br><br>Thus, P² = L<sub>11</sub>² = 199².<br>Since each factor 1 + 4 sin²(kπ/11) > 0, P = 199.",
+    "harvestedAt": "2026-11-28T20:25:50.071Z"
+  },
+  {
+    "id": "LIVE-1795897550072-2",
+    "subj": "Mathematics",
+    "type": "MCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices and Determinants",
+    "q": "Let A = [ [0, 1, 0], [0, 0, 1], [-1, 3, 0] ] and let I be the 3 × 3 identity matrix. Which of the following statements is/are TRUE?",
+    "opts": [
+      "det(A + I) = -3",
+      "tr(A<sup>4</sup>) = 18",
+      "A<sup>-1</sup> = 3I - A²",
+      "tr(A<sup>5</sup>) = 15"
+    ],
+    "ans": [
+      0,
+      1,
+      2
+    ],
+    "sol": "First, find the characteristic polynomial of A:<br>det(λI - A) = det [ [λ, -1, 0], [0, λ, -1], [1, -3, λ] ] = λ(λ² - 3) + 1(1) = λ³ - 3λ + 1.<br><br>By the Cayley-Hamilton Theorem:<br>A³ - 3A + I = O.<br><br>Evaluating the options:<br>(A) det(A + I) = (-1)³ det(-I - A). Evaluating the characteristic polynomial at λ = -1:<br>det(-I - A) = (-1)³ - 3(-1) + 1 = -1 + 3 + 1 = 3.<br>Therefore, det(A + I) = (-1)³ · 3 = -3. Thus, (A) is TRUE.<br><br>(B) Let S<sub>k</sub> = tr(A<sup>k</sup>) = λ<sub>1</sub><sup>k</sup> + λ<sub>2</sub><sup>k</sup> + λ<sub>3</sub><sup>k</sup>.<br>S<sub>0</sub> = 3, S<sub>1</sub> = tr(A) = 0.<br>S<sub>2</sub> = (tr A)² - 2(λ<sub>1</sub>λ<sub>2</sub> + λ<sub>2</sub>λ<sub>3</sub> + λ<sub>3</sub>λ<sub>1</sub>) = 0 - 2(-3) = 6.<br>Since A³ = 3A - I, taking traces gives:<br>S<sub>3</sub> = 3S<sub>1</sub> - S<sub>0</sub> = 3(0) - 3 = -3.<br>A<sup>4</sup> = 3A² - A ⇒ S<sub>4</sub> = 3S<sub>2</sub> - S<sub>1</sub> = 3(6) - 0 = 18. Thus, (B) is TRUE.<br><br>(C) From A³ - 3A + I = O, multiplying by A<sup>-1</sup> gives:<br>A² - 3I + A<sup>-1</sup> = O ⇒ A<sup>-1</sup> = 3I - A². Thus, (C) is TRUE.<br><br>(D) A<sup>5</sup> = 3A³ - A² = 3(3A - I) - A² = 9A - A² - 3I.<br>Taking traces:<br>tr(A<sup>5</sup>) = 9S<sub>1</sub> - S<sub>2</sub> - 3S<sub>0</sub> = 9(0) - 6 - 3(3) = -15 ≠ 15. Thus, (D) is FALSE.<br><br>Hence, the correct options are A, B, and C.",
+    "harvestedAt": "2026-11-28T20:25:50.072Z"
+  },
+  {
+    "id": "LIVE-1795897550072-3",
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Olympiad",
+    "topic": "Functions",
+    "q": "Let f: (0, ∞) → (0, ∞) be a continuous function satisfying<br><center>f(x · f(y)) = y · f(x)</center>for all x, y > 0, and lim<sub>x → ∞</sub> f(x) = 0. If I = ∫<sub>1</sub><sup>2</sup> [ (f(x))² / (1 + f(x)) ] dx, then I is equal to:",
+    "opts": [
+      "ln(4/3)",
+      "ln(3/2)",
+      "ln(9/8)",
+      "ln(5/4)"
+    ],
+    "ans": 0,
+    "sol": "Step 1: Injectivity of f.<br>Suppose f(y<sub>1</sub>) = f(y<sub>2</sub>). Then for any x > 0:<br>y<sub>1</sub> f(x) = f(x · f(y<sub>1</sub>)) = f(x · f(y<sub>2</sub>)) = y<sub>2</sub> f(x).<br>Since f(x) > 0, this implies y<sub>1</sub> = y<sub>2</sub>. Thus, f is strictly injective.<br><br>Step 2: Determine f(1).<br>Setting y = 1 gives f(x · f(1)) = 1 · f(x) = f(x).<br>Since f is injective, x · f(1) = x for all x > 0, which yields f(1) = 1.<br><br>Step 3: Involution property.<br>Setting x = 1 gives f(f(y)) = y · f(1) = y for all y > 0.<br><br>Step 4: Cauchy multiplicative equation.<br>Substitute y with f(y) in the given equation:<br>f(x · y) = f(x · f(f(y))) = f(y) · f(x).<br>Since f is continuous and strictly positive, the unique solutions to f(xy) = f(x)f(y) are of the form f(x) = x<sup>k</sup> for some constant k ∈ ℝ.<br>From f(f(x)) = x, we get (x<sup>k</sup>)<sup>k</sup> = x<sup>k²</sup> = x ⇒ k² = 1, so k = 1 or k = -1.<br>Since lim<sub>x → ∞</sub> f(x) = 0, we must have k = -1.<br>Hence, f(x) = 1/x for all x > 0.<br><br>Step 5: Compute the integral I.<br>Substitute f(x) = 1/x into the integrand:<br>(f(x))² / (1 + f(x)) = (1/x²) / (1 + 1/x) = 1 / (x(x + 1)).<br><br>Integrating from 1 to 2 using partial fractions:<br>I = ∫<sub>1</sub><sup>2</sup> (1/x - 1/(x + 1)) dx = [ ln(x / (x + 1)) ]<sub>1</sub><sup>2</sup> = ln(2/3) - ln(1/2) = ln(4/3).",
+    "harvestedAt": "2026-11-28T20:25:50.072Z"
+  }
+]
