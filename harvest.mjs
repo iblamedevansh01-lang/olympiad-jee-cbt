@@ -20,6 +20,9 @@ const SOURCES = [
   { subj: 'Mathematics', source: 'Harvard HMMT / Putnam / INMO', focus: 'Cauchy functional equations, cyclotomic roots of unity products, Cayley-Hamilton matrix powers, or Euler totient congruences' }
 ];
 
+const MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 const pick = SOURCES[Math.floor(Math.random() * SOURCES.length)];
 
 const prompt = `You are an elite JEE Advanced & Olympiad problem setter. Generate 3 original, rigorous, multi-concept JEE Advanced (AIR < 500 caliber) problems inspired by ${pick.source} focusing on ${pick.focus}.
@@ -42,24 +45,37 @@ Rules:
 ]
 Note: For type "INT", set "opts" to [] and "ans" to a non-negative integer. For type "SCQ", set "ans" to 0, 1, 2, or 3. For type "MCQ", set "ans" to a sorted array of correct option indices like [0, 2].`;
 
-async function run() {
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${API_KEY}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.7 }
-      })
+async function callGeminiWithRetry() {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const model = MODELS[attempt % MODELS.length];
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.7 }
+        })
+      }
+    );
+
+    if (res.ok) return res.json();
+
+    const errText = await res.text();
+    if ((res.status === 503 || res.status === 429) && attempt < 3) {
+      const waitMs = 5000 * (attempt + 1);
+      console.warn(`${model} returned HTTP ${res.status}. Retrying in ${waitMs / 1000}s...`);
+      await sleep(waitMs);
+      continue;
     }
-  );
 
-  if (!res.ok) {
-    throw new Error(`Gemini API HTTP ${res.status}: ${await res.text()}`);
+    throw new Error(`Gemini API HTTP ${res.status} (${model}): ${errText}`);
   }
+}
 
-  const data = await res.json();
+async function run() {
+  const data = await callGeminiWithRetry();
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
   const parsed = JSON.parse(rawText);
 
