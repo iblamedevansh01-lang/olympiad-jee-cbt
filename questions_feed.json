@@ -51,5 +51,57 @@
     "ans": 0,
     "sol": "Step 1: Injectivity of f.<br>Suppose f(y<sub>1</sub>) = f(y<sub>2</sub>). Then for any x > 0:<br>y<sub>1</sub> f(x) = f(x · f(y<sub>1</sub>)) = f(x · f(y<sub>2</sub>)) = y<sub>2</sub> f(x).<br>Since f(x) > 0, this implies y<sub>1</sub> = y<sub>2</sub>. Thus, f is strictly injective.<br><br>Step 2: Determine f(1).<br>Setting y = 1 gives f(x · f(1)) = 1 · f(x) = f(x).<br>Since f is injective, x · f(1) = x for all x > 0, which yields f(1) = 1.<br><br>Step 3: Involution property.<br>Setting x = 1 gives f(f(y)) = y · f(1) = y for all y > 0.<br><br>Step 4: Cauchy multiplicative equation.<br>Substitute y with f(y) in the given equation:<br>f(x · y) = f(x · f(f(y))) = f(y) · f(x).<br>Since f is continuous and strictly positive, the unique solutions to f(xy) = f(x)f(y) are of the form f(x) = x<sup>k</sup> for some constant k ∈ ℝ.<br>From f(f(x)) = x, we get (x<sup>k</sup>)<sup>k</sup> = x<sup>k²</sup> = x ⇒ k² = 1, so k = 1 or k = -1.<br>Since lim<sub>x → ∞</sub> f(x) = 0, we must have k = -1.<br>Hence, f(x) = 1/x for all x > 0.<br><br>Step 5: Compute the integral I.<br>Substitute f(x) = 1/x into the integrand:<br>(f(x))² / (1 + f(x)) = (1/x²) / (1 + 1/x) = 1 / (x(x + 1)).<br><br>Integrating from 1 to 2 using partial fractions:<br>I = ∫<sub>1</sub><sup>2</sup> (1/x - 1/(x + 1)) dx = [ ln(x / (x + 1)) ]<sub>1</sub><sup>2</sup> = ln(2/3) - ln(1/2) = ln(4/3).",
     "harvestedAt": "2026-11-28T20:25:50.072Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Mechanics - Variable Mass Systems",
+    "q": "A rocket of initial total mass M₀ is launched vertically upwards from rest. It ejects fuel at a constant relative velocity v<sub>rel</sub> downwards with respect to the rocket. The mass flow rate is given by dm/dt = -αt, where α is a positive constant. Ignoring air resistance and gravitational acceleration g, what is the velocity of the rocket at time t, assuming it started ejecting fuel at t=0?",
+    "opts": [
+      "v<sub>rel</sub> ln(M₀ / (M₀ - αt²/2))",
+      "v<sub>rel</sub> ln(M₀ / (M₀ - αt))",
+      "v<sub>rel</sub> (M₀ - αt²) / (M₀ - αt²/2)",
+      "v<sub>rel</sub> ln(M₀ / (M₀ - αt²/2)) - gt"
+    ],
+    "ans": 0,
+    "sol": "The thrust force F = v<sub>rel</sub> |dm/dt| = v<sub>rel</sub> αt. Applying Newton's second law for variable mass, M(dv/dt) = F. Here M = M₀ - ∫(αt)dt = M₀ - αt²/2. So, (M₀ - αt²/2) (dv/dt) = v<sub>rel</sub> αt. Integrating dv = v<sub>rel</sub> (αt / (M₀ - αt²/2)) dt. Let u = M₀ - αt²/2, then du = -αt dt. So dv = -v<sub>rel</sub> (du/u). Integrating from v=0 to v and t=0 to t, we get v = -v<sub>rel</sub> [ln(u)] from M₀ to M₀ - αt²/2. Thus, v = -v<sub>rel</sub> [ln(M₀ - αt²/2) - ln(M₀)] = v<sub>rel</sub> ln(M₀ / (M₀ - αt²/2)).",
+    "id": "LIVE-1796022582122-1",
+    "harvestedAt": "2026-11-30T07:09:42.122Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "MCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Rotational Motion - Rolling with Slipping",
+    "q": "A solid cylinder of mass M and radius R is given an initial angular velocity ω₀ about its axis and simultaneously projected horizontally with a linear velocity v₀ = Rω₀/2 on a rough horizontal surface. The coefficient of kinetic friction is μ<sub>k</sub>. Which of the following statements are correct regarding its motion until pure rolling is achieved?",
+    "opts": [
+      "The cylinder will initially slip forward.",
+      "The cylinder will eventually achieve pure rolling with a velocity greater than v₀.",
+      "The work done by friction is positive.",
+      "The total mechanical energy of the cylinder decreases."
+    ],
+    "ans": [
+      1,
+      3
+    ],
+    "sol": "Initial conditions: v₀ = Rω₀/2, so Rω₀ = 2v₀. Since v₀ < Rω₀, the point of contact has a forward velocity relative to the ground (v₀ - Rω₀ = v₀ - 2v₀ = -v₀). Thus, friction acts forward, opposing backward slipping. So, statement A is incorrect. Friction increases linear velocity and decreases angular velocity. Let v<sub>f</sub> be final velocity. v<sub>f</sub> = v₀ + μ<sub>k</sub>gt and Iα = τ = μ<sub>k</sub>MgR. So, (MR²/2) (dω/dt) = -μ<sub>k</sub>MgR, dω/dt = -2μ<sub>k</sub>g/R. ω<sub>f</sub> = ω₀ - (2μ<sub>k</sub>g/R)t. For pure rolling, v<sub>f</sub> = Rω<sub>f</sub>. v₀ + μ<sub>k</sub>gt = R(ω₀ - (2μ<sub>k</sub>g/R)t) = Rω₀ - 2μ<sub>k</sub>gt. 3μ<sub>k</sub>gt = Rω₀ - v₀ = 2v₀ - v₀ = v₀. So t = v₀/(3μ<sub>k</sub>g). v<sub>f</sub> = v₀ + μ<sub>k</sub>g(v₀/(3μ<sub>k</sub>g)) = v₀ + v₀/3 = 4v₀/3. Since 4v₀/3 > v₀, statement B is correct. Friction does positive work on the center of mass (increasing kinetic energy) but negative work on rotational kinetic energy. The net work done by kinetic friction is generally negative as it dissipates energy. So, total mechanical energy decreases. Statement C is incorrect. Statement D is correct.",
+    "id": "LIVE-1796022582122-2",
+    "harvestedAt": "2026-11-30T07:09:42.122Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "INT",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Electrostatics - Method of Images",
+    "q": "A point charge +q is placed at a distance 'a' from the center of a grounded conducting sphere of radius R (where a > R). Using the method of images, a fictitious image charge q' is located at a distance b from the center along the line joining the point charge and the center of the sphere. If R = 2 cm and a = 4 cm, what is the magnitude of the image charge q' in units of q/2?",
+    "opts": [],
+    "ans": 1,
+    "sol": "For a point charge +q at distance 'a' from the center of a grounded conducting sphere of radius R, the image charge q' is located at b = R²/a from the center, and its magnitude is q' = -q(R/a). Given R = 2 cm and a = 4 cm. The magnitude of the image charge is |q'| = q(R/a) = q(2/4) = q/2. The question asks for the magnitude in units of q/2. So, |q'| / (q/2) = (q/2) / (q/2) = 1. The image charge is -q/2 and it is located at b = (2 cm)² / (4 cm) = 1 cm from the center towards the point charge.",
+    "id": "LIVE-1796022582122-3",
+    "harvestedAt": "2026-11-30T07:09:42.122Z"
   }
 ]
