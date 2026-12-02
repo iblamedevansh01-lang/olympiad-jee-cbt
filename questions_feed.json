@@ -103,5 +103,58 @@
     "sol": "For a point charge +q at distance 'a' from the center of a grounded conducting sphere of radius R, the image charge q' is located at b = R²/a from the center, and its magnitude is q' = -q(R/a). Given R = 2 cm and a = 4 cm. The magnitude of the image charge is |q'| = q(R/a) = q(2/4) = q/2. The question asks for the magnitude in units of q/2. So, |q'| / (q/2) = (q/2) / (q/2) = 1. The image charge is -q/2 and it is located at b = (2 cm)² / (4 cm) = 1 cm from the center towards the point charge.",
     "id": "LIVE-1796022582122-3",
     "harvestedAt": "2026-11-30T07:09:42.122Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP and Bromonium Ring Opening",
+    "q": "Treatment of trans-2-phenylcyclohexanol with PBr<sub>3</sub> yields predominantly which of the following due to neighboring group participation (NGP)?",
+    "opts": [
+      "cis-1-bromo-2-phenylcyclohexane via inversion",
+      "trans-1-bromo-2-phenylcyclohexane via net retention",
+      "racemic 1-bromo-2-phenylcyclohexane via carbocation intermediate",
+      "cis-1-bromo-2-phenylcyclohexane via free radical mechanism"
+    ],
+    "ans": 1,
+    "sol": "The phenyl group participates via a phenonium ion intermediate (NGP). Attack of Br<sup>-</sup> on this bridged intermediate occurs with inversion at the reaction center, leading to overall net retention of configuration relative to the starting alcohol, producing trans-1-bromo-2-phenylcyclohexane.",
+    "id": "LIVE-1796198477809-1",
+    "harvestedAt": "2026-12-02T08:01:17.809Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "MCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Which of the following statements are correct regarding the acid-catalyzed Pinacol-Pinacolone rearrangement of 2,3-dimethylbutane-2,3-diol (pinacol)?",
+    "opts": [
+      "Protonation of one hydroxyl group occurs followed by loss of water to form a tertiary carbocation.",
+      "The driving force includes formation of a resonance-stabilized oxonium ion in the product.",
+      "A 1,2-methyl shift occurs stereospecifically.",
+      "The reaction rate is independent of the acid catalyst concentration."
+    ],
+    "ans": [
+      0,
+      1,
+      2
+    ],
+    "sol": "Protonation and water loss generate a tertiary carbocation. A 1,2-methyl shift occurs to form pinacolone, driven by formation of a stable C=O bond (oxonium resonance). The reaction rate depends directly on [H<sup>+</sup>]. Thus A, B, and C are correct.",
+    "id": "LIVE-1796198477809-2",
+    "harvestedAt": "2026-12-02T08:01:17.809Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Woodward-Hoffmann Electrocyclizations",
+    "q": "Consider the thermal (Δ) electrocyclization of (2E,4Z,6E)-octatetraene to a dimethylcyclohexadiene derivative. According to Woodward-Hoffmann rules for an 8π electron system, the thermal ring closure proceeds via a conrotatory or disrotatory pathway. Enter the number of π electrons involved in this specific electrocyclic ring closure.",
+    "opts": [],
+    "ans": 8,
+    "sol": "Octatetraene contains an 8π electron system. Thermal electrocyclic ring closure of an (4n) system like 8π proceeds via conrotatory motion. The number of π electrons undergoing reorganization is 8.",
+    "id": "LIVE-1796198477809-3",
+    "harvestedAt": "2026-12-02T08:01:17.809Z"
   }
 ]
