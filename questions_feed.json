@@ -351,5 +351,36 @@
     "sol": "By Cayley-Hamilton, the characteristic equation is λ<sup>2</sup> - 4λ + 5 = 0. Thus trace(A) = 4 and det(A) = 5. A is invertible because det(A) = 5 ≠ 0. Also A<sup>2</sup> = 4A - 5I, so A<sup>3</sup> = 4A<sup>2</sup> - 5A = 4(4A - 5I) - 5A = 11A - 20I.",
     "id": "LIVE-1796285115347-3",
     "harvestedAt": "2026-12-03T08:05:15.347Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereochemistry and NGP",
+    "q": "Treatment of trans-2-bromocyclohexanol with aqueous NaOH gives cyclohexene oxide with inversion of configuration at C1 and retention at C2 via neighboring group participation. What is the stereochemical outcome of the epoxide formed?",
+    "opts": [
+      "cis-1,2-epoxycyclohexane (meso)",
+      "trans-1,2-epoxycyclohexane (chiral pair)",
+      "optically inactive racemic mixture",
+      "achiral cyclohexene oxide"
+    ],
+    "ans": 0,
+    "sol": "Trans-2-bromocyclohexanol reacts via intramolecular nucleophilic substitution where the oxygen attacks the adjacent carbon bearing bromine with inversion. Since the starting material is trans, the resulting epoxide must be cis-1,2-epoxycyclohexane, which possesses a plane of symmetry and is thus meso.",
+    "id": "LIVE-1796326715498-1",
+    "harvestedAt": "2026-12-03T19:38:35.498Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pericyclic Reactions",
+    "q": "Consider the thermal electrocyclization of (3E,5Z)-octa-1,3,5-triene to a substituted cyclohexadiene. According to Woodward-Hoffmann rules, a 6π-electron thermal electrocyclization proceeds via a conrotatory or disrotatory pathway? Enter 0 for conrotatory and 1 for disrotatory.",
+    "opts": [],
+    "ans": 1,
+    "sol": "Thermal 6π-electron electrocyclic reactions involve the overlap of the HOMO of the hexatriene system. Under thermal conditions, a 6π system undergoes cyclization via a disrotatory pathway to maintain orbital symmetry and form a cis-configured ring junction.",
+    "id": "LIVE-1796326715499-2",
+    "harvestedAt": "2026-12-03T19:38:35.499Z"
   }
 ]
