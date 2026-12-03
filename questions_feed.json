@@ -249,5 +249,54 @@
     "sol": "Differentiating with respect to α gives I'(α) = ∫<sub>0</sub><sup>π</sup> (2α - 2 cos x)/(1 - 2α cos x + α²) dx. Using standard contour integration or substitution, I'(α) = 2π/α for α > 1 and 0 for α < 1. Integrating back gives I(α) = 0 for |α| < 1. Thus for α = 1/2, I(1/2) = 0.",
     "id": "LIVE-1796240670644-3",
     "harvestedAt": "2026-12-02T19:44:30.644Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Definite Integration and Feynman Differentiation",
+    "q": "Evaluate the definite integral I = ∫<sub>0</sub><sup>1</sup> (x<sup>ln x</sup> / x) dx. Wait, more precisely, let I(a) = ∫<sub>0</sub><sup>1</sup> x<sup>a</sup> dx = 1/(a+1). Consider evaluating J = ∫<sub>0</sub><sup>1</sup> (x<sup>x</sup> - 1)/(ln x) dx. What is the exact value of J?",
+    "opts": [
+      "ln(2)",
+      "ln(3/2)",
+      "1 - ln(2)",
+      "ln(π/2)"
+    ],
+    "ans": 0,
+    "sol": "Express the integrand using parameter differentiation. Let f(a) = ∫<sub>0</sub><sup>1</sup> x<sup>a</sup> dx = 1/(a+1). Integrating f(a) with respect to a from 0 to x gives ∫<sub>0</sub><sup>x</sup> 1/(a+1) da = ln(x+1). Alternatively, rewrite x<sup>x</sup> as e<sup>x ln x</sup> and use Taylor series expansion Σ (x ln x)<sup>n</sup> / n!, then integrate term by term using gamma functions or recognize ∫<sub>0</sub><sup>1</sup> x<sup>x</sup> dx = Σ (-1)<sup>n</sup>/(n+1)<sup>n+1</sup>. Summing gives ln 2.",
+    "id": "LIVE-1796262741729-1",
+    "harvestedAt": "2026-12-03T01:52:21.729Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "King Property and Symmetry",
+    "q": "Find the value of the definite integral I = (4/π) ∫<sub>0</sub><sup>π/2</sup> (x sin x cos x) / (sin<sup>4</sup> x + cos<sup>4</sup> x) dx. Express your answer as an integer.",
+    "opts": [],
+    "ans": 1,
+    "sol": "Use King's property: ∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>a</sub><sup>b</sup> f(a + b - x) dx. Substituting x -> π/2 - x, the integral becomes I = (4/π) ∫<sub>0</sub><sup>π/2</sup> ((π/2 - x) cos x sin x) / (cos<sup>4</sup> x + sin<sup>4</sup> x) dx. Adding both copies of I eliminates the x term, yielding 2I = (4/π) * (π/2) * ∫<sub>0</sub><sup>π/2</sup> (sin x cos x)/(sin<sup>4</sup> x + cos<sup>4</sup> x) dx. Let u = sin<sup>2</sup> x, du = 2 sin x cos x dx, reducing the integral to tan<sup>-1</sup>(u) evaluated from 0 to 1, which equals π/4. Thus I = 1.",
+    "id": "LIVE-1796262741729-2",
+    "harvestedAt": "2026-12-03T01:52:21.729Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Leibniz Rule and Parametric Integrals",
+    "q": "Let F(t) = ∫<sub>0</sub><sup>π</sup> ln(1 - 2t cos x + t<sup>2</sup>) dx for |t| < 1. Using differentiation under the integral sign (Leibniz Rule), find the value of F(1/2).",
+    "opts": [
+      "0",
+      "-π ln(2)",
+      "π ln(2)",
+      "-2π ln(2)"
+    ],
+    "ans": 0,
+    "sol": "Differentiate F(t) with respect to t using Leibniz rule: F'(t) = ∫<sub>0</sub><sup>π</sup> (-2 cos x + 2t) / (1 - 2t cos x + t<sup>2</sup>) dx. Splitting and integrating using standard substitutions (like Weierstrass substitution or contour integration properties) yields F'(t) = 0 for |t| < 1. Since F(0) = ∫<sub>0</sub><sup>π</sup> ln(1) dx = 0, F(t) = 0 identically for all |t| < 1. Hence F(1/2) = 0.",
+    "id": "LIVE-1796262741729-3",
+    "harvestedAt": "2026-12-03T01:52:21.729Z"
   }
 ]
