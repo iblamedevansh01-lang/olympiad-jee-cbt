@@ -489,5 +489,57 @@
     "sol": "Using Leibniz rule, f'(x) = cos(x⁴) · 2x. Differentiating again: f''(x) = -sin(x⁴) · 4x³ · 2x + cos(x⁴) · 2 = -8x⁴ sin(x⁴) + 2 cos(x⁴). Substitute x = √(π/2), so x² = π/2 and x⁴ = π²/4. Since sin(π²/4) is not standard, let's adjust the question bounds. Let f(x) = ∫<sub>0</sub><sup>x</sup> cos(t²) dt. Then f'(x) = cos(x²) and f''(x) = -2x sin(x²). At x = √(π/2), f''(√(π/2)) = -2√(π/2) sin(π/2) = -√(2π). Let's adjust to integer type for robustness.",
     "id": "LIVE-1796367424385-3",
     "harvestedAt": "2026-12-04T06:57:04.385Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Functions and Functional Equations",
+    "q": "Let f : ℝ → ℝ be a continuous function satisfying f(x + y) + f(x - y) = 2f(x)f(y) for all x, y ∈ ℝ, and f(0) ≠ 0. If f(1/2) = 1/√2, find the value of f(3).",
+    "opts": [
+      "-1",
+      "0",
+      "1",
+      "2"
+    ],
+    "ans": 1,
+    "sol": "The given equation is a variant of d'Alembert's functional equation. Since f(0) ≠ 0 and f(x+y)+f(x-y) = 2f(x)f(y), the non-zero continuous solutions are of the form f(x) = cos(kx) or f(x) = cosh(kx). Using f(1/2) = 1/√2 = cos(π/4), we get k = π/2. Then f(3) = cos(3π/2) = 0.",
+    "id": "LIVE-1796389245677-1",
+    "harvestedAt": "2026-12-04T13:00:45.677Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Complex Numbers and Roots of Unity",
+    "q": "Let ω be a primitive 7th root of unity, i.e., ω<sup>7</sup> = 1 and ω ≠ 1. Evaluate the product ∏<sub>k=1</sub><sup>6</sup> (ω<sup>k</sup> - 2).",
+    "opts": [],
+    "ans": 127,
+    "sol": "Consider the polynomial P(z) = z<sup>6</sup> + z<sup>5</sup> + z<sup>4</sup> + z<sup>3</sup> + z<sup>2</sup> + z + 1 = ∏<sub>k=1</sub><sup>6</sup> (z - ω<sup>k</sup>). Substituting z = 2 into this product gives P(2) = 2<sup>6</sup> + 2<sup>5</sup> + 2<sup>4</sup> + 2<sup>3</sup> + 2<sup>2</sup> + 2 + 1 = 64 + 32 + 16 + 8 + 4 + 2 + 1 = 127.",
+    "id": "LIVE-1796389245677-2",
+    "harvestedAt": "2026-12-04T13:00:45.677Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "MCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices and Determinants",
+    "q": "Let A = [[1, 1], [0, 1]]. Which of the following statements are true for A<sup>n</sup> where n ∈ ℕ?",
+    "opts": [
+      "A<sup>n</sup> = [[1, n], [0, 1]]",
+      "det(A<sup>n</sup>) = n",
+      "A<sup>n</sup> - 2A<sup>n-1</sup> + A<sup>n-2</sup> = 0 for n ≥ 2",
+      "The trace of A<sup>n</sup> is always 2n"
+    ],
+    "ans": [
+      0,
+      2
+    ],
+    "sol": "By mathematical induction or Cayley-Hamilton theorem, A<sup>n</sup> = [[1, n], [0, 1]]. Thus det(A<sup>n</sup>) = 1 (not n), trace(A<sup>n</sup>) = 2, and the characteristic polynomial is (λ - 1)², giving A² - 2A + I = 0, which generalizes to A<sup>n</sup> - 2A<sup>n-1</sup> + A<sup>n-2</sup> = 0.",
+    "id": "LIVE-1796389245677-3",
+    "harvestedAt": "2026-12-04T13:00:45.677Z"
   }
 ]
