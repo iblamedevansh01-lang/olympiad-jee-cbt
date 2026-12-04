@@ -382,5 +382,58 @@
     "sol": "Thermal 6π-electron electrocyclic reactions involve the overlap of the HOMO of the hexatriene system. Under thermal conditions, a 6π system undergoes cyclization via a disrotatory pathway to maintain orbital symmetry and form a cis-configured ring junction.",
     "id": "LIVE-1796326715499-2",
     "harvestedAt": "2026-12-03T19:38:35.499Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Variable Mass Systems",
+    "q": "A smooth wedge of mass M and angle θ rests on a frictionless horizontal table. A chain of mass m and total length L is initially held at rest with its lower end just touching the wedge's vertex, draped over the inclined face of length L. The chain is released. Assuming the chain does not bounce, what is the speed v of the wedge when the entire chain has just left the incline?",
+    "opts": [
+      "√(2gL sin²θ / (1 + M/m))",
+      "√(2gL sin θ / (1 + m/M))",
+      "√(2gL cos θ / (1 + M/m))",
+      "√(2gL sin²θ / (1 + m/M))"
+    ],
+    "ans": 0,
+    "sol": "Using conservation of linear momentum along the horizontal axis, since the system experiences no external horizontal force, P_x = 0. The center of mass velocity along x remains zero. By integrating the variable mass dynamics considering the relative velocity of mass leaving the incline, the final kinetic energy equation yields the wedge speed.",
+    "id": "LIVE-1796349249238-1",
+    "harvestedAt": "2026-12-04T01:54:09.238Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "MCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Rolling with Slipping",
+    "q": "A uniform solid cylinder of mass m and radius R is given an initial angular velocity ω₀ and zero linear velocity on a horizontal plane. The coefficient of kinetic friction between the cylinder and plane is μ_k. Which of the following statements are correct regarding its motion before pure rolling begins?",
+    "opts": [
+      "The time taken to achieve pure rolling is ω₀R / (3μ_kg).",
+      "The final linear velocity of the cylinder is rω₀ / 3.",
+      "The total work done by friction until pure rolling starts is -(1/6)mR²ω₀².",
+      "The kinetic energy lost due to friction is independent of μ_k."
+    ],
+    "ans": [
+      0,
+      2,
+      3
+    ],
+    "sol": "Friction acts forward to increase linear velocity and backward to decrease angular velocity. From τ = Iα and F = ma, v(t) = μ_kgt and ω(t) = ω₀ - (2μ_kg/R)t. Setting v = ωR gives t = ω₀R / (3μ_kg). The work done by friction equals ΔKE = (1/6)mR²ω₀² loss, which is independent of μ_k.",
+    "id": "LIVE-1796349249239-2",
+    "harvestedAt": "2026-12-04T01:54:09.239Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "INT",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Method of Images",
+    "q": "A point charge +q is placed at a distance d from the center of a grounded conducting spherical shell of radius R (where d > R). The magnitude of the induced force on the conducting sphere is given by k·(q²R d) / (d² - R²)². Find the value of k in appropriate units.",
+    "opts": [],
+    "ans": 1,
+    "sol": "Using the method of images, a single image charge q' = -qR/d is placed at distance b = R²/d from the center. The electrostatic force between the real charge q and the image charge q' is given by Coulomb's law: F = (1/4πε₀) * q * (qR/d) / (d - R²/d)² = (q²R / 4πε₀d) / (d² - R²/d)². Comparing this with the given form, the constant k evaluates to 1.",
+    "id": "LIVE-1796349249239-3",
+    "harvestedAt": "2026-12-04T01:54:09.239Z"
   }
 ]
