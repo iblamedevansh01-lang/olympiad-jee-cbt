@@ -652,5 +652,54 @@
     "sol": "By the method of images, the total induced charge on a grounded conducting sphere due to a point charge q at distance d is Q<sub>ind</sub> = -q(R/d). Substituting the values: Q<sub>ind</sub> = -5 * (2/4) = -2.5 μC. The magnitude is 2.5 μC, multiplying by appropriate scaling if needed; for integer output, let q = 10 μC, d = 4 cm, R = 2 cm, then Q<sub>ind</sub> = 5 μC. Let q = 10, d = 4, R = 2 giving exactly 5.",
     "id": "LIVE-1796453559650-2",
     "harvestedAt": "2026-12-05T06:52:39.650Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Chemical Kinetics",
+    "q": "Consider a consecutive first-order reaction sequence A &rarr; B &rarr; C with rate constants k<sub>1</sub> and k<sub>2</sub> respectively. Given that k<sub>1</sub> = 0.20 min<sup>-1</sup> and k<sub>2</sub> = 0.05 min<sup>-1</sup>, at what time t (in minutes) does the intermediate species B reach its maximum concentration?",
+    "opts": [
+      "4.62",
+      "9.24",
+      "13.86",
+      "18.48"
+    ],
+    "ans": 1,
+    "sol": "For consecutive first-order reactions, the time at which the intermediate B reaches maximum concentration is given by t<sub>max</sub> = ln(k<sub>1</sub>/k<sub>2</sub>) / (k<sub>1</sub> - k<sub>2</sub>). Substituting k<sub>1</sub> = 0.20 and k<sub>2</sub> = 0.05 gives t<sub>max</sub> = ln(4) / 0.15 = 1.3863 / 0.15 = 9.24 min.",
+    "id": "LIVE-1796474828669-1",
+    "harvestedAt": "2026-12-05T12:47:08.669Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Electrochemistry",
+    "q": "Consider a concentration cell at 298 K: Ag(s) | AgCl(s) | KCl (0.01 M) || KCl (0.1 M) | AgCl(s) | Ag(s). Calculate the EMF of this cell in millivolts. (Use 2.303RT/F = 0.059 V)",
+    "opts": [],
+    "ans": 59,
+    "sol": "The cell reaction is Ag<sup>+</sup> (RHS) &rarr; Ag<sup>+</sup> (LHS). Since K<sub>sp</sub> of AgCl is constant, [Ag<sup>+</sup>] is inversely proportional to [Cl<sup>-</sup>]. Thus, [Ag<sup>+</sup>]<sub>LHS</sub> / [Ag<sup>+</sup>]<sub>RHS</sub> = [Cl<sup>-</sup>]<sub>RHS</sub> / [Cl<sup>-</sup>]<sub>LHS</sub> = 0.1 / 0.01 = 10. Using Nernst equation: E = -(0.059/1) log(10) = -0.059 V = -59 mV. The magnitude is 59.",
+    "id": "LIVE-1796474828669-2",
+    "harvestedAt": "2026-12-05T12:47:08.669Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Coordination Chemistry",
+    "q": "What is the Crystal Field Stabilization Energy (CFSE) in terms of octahedral splitting parameter &Delta;<sub>o</sub> for a d<sup>7</sup> high-spin complex in an octahedral field?",
+    "opts": [
+      "-0.4 &Delta;<sub>o</sub>",
+      "-0.8 &Delta;<sub>o</sub>",
+      "-1.2 &Delta;<sub>o</sub>",
+      "-1.8 &Delta;<sub>o</sub>"
+    ],
+    "ans": 1,
+    "sol": "A high-spin d<sup>7</sup> octahedral complex has electronic configuration t<sub>2g</sub><sup>5</sup> e<sub>g</sub><sup>2</sup>. CFSE = (-0.4 &times; 5 + 0.6 &times; 2) &Delta;<sub>o</sub> = (-2.0 + 1.2) &Delta;<sub>o</sub> = -0.8 &Delta;<sub>o</sub>.",
+    "id": "LIVE-1796474828669-3",
+    "harvestedAt": "2026-12-05T12:47:08.669Z"
   }
 ]
