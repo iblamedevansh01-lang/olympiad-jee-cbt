@@ -794,5 +794,59 @@
     "sol": "Thermal electrocyclic ring-opening of a conjugated triene or diene: a system with 6 pi electrons (4n+2, n=1) undergoes a thermal disrotatory ring-opening. The total number of pi electrons involved in this electrocyclic system is 6.",
     "id": "LIVE-1796517653846-3",
     "harvestedAt": "2026-12-06T00:40:53.846Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP and Bromonium Ring Opening",
+    "q": "Treatment of trans-2-phenylcyclohexanol with PBr₃ followed by aqueous workup yields 1-phenylcyclohexene as the major product via an internal neighboring group participation (NGP) mechanism. What is the stereochemical outcome of the intermediate phenyl-anchored bridged ion formed?",
+    "opts": [
+      "Inversion of configuration at both chiral centers with retention of overall cis-geometry",
+      "Retention of configuration at C1 and inversion at C2 leading to a trans-fused bicycliconium ion",
+      "Racemic mixture of bridged phenonium ions via radical intermediate steps",
+      "Retention of configuration at both centers due to double inversion"
+    ],
+    "ans": 1,
+    "sol": "The neighboring phenyl group participates by trapping the incipient carbocation at C1 with inversion, forming a bridged phenonium ion. Subsequent nucleophilic attack by bromide or water results in overall net retention of configuration at C1 and inversion at C2, or vice versa, characteristic of NGP pathways.",
+    "id": "LIVE-1796539924282-1",
+    "harvestedAt": "2026-12-06T06:52:04.282Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Consider the acid-catalyzed pinacol rearrangement of 2,3-dimethylbutane-2,3-diol. Which migrating group exhibits higher migratory aptitude under thermodynamic control, and what is the structure of the resulting ketone?",
+    "opts": [
+      "Methyl group migrates to yield 3,3-dimethylbutan-2-one",
+      "Hydride migrates to yield 2,3-dimethylbutanal",
+      "Hydroxyl group migrates to yield an aldehyde",
+      "No migration occurs due to steric hindrance"
+    ],
+    "ans": 0,
+    "sol": "Symmetrical 2,3-dimethylbutane-2,3-diol undergoes protonation and water loss to form a tertiary carbocation. A methyl group migrates because both migrating groups are identical (methyls), yielding 3,3-dimethylbutan-2-one (pinacolone).",
+    "id": "LIVE-1796539924282-2",
+    "harvestedAt": "2026-12-06T06:52:04.282Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Beckmann Rearrangement and Stereoelectronic Effects",
+    "q": "In the acid-catalyzed Beckmann rearrangement of (E)-acetophenone oxime, the group anti to the hydroxyl group migrates with retention of configuration to the electron-deficient nitrogen. Identify the major amide product formed.",
+    "opts": [
+      "N-methylbenzamide",
+      "Acetanilide",
+      "N,N-dimethylaniline",
+      "Benzamide"
+    ],
+    "ans": 1,
+    "sol": "In (E)-acetophenone oxime, the phenyl group is anti to the hydroxyl group. During the rearrangement, the anti phenyl group migrates to the nitrogen with retention of configuration as the water leaving group departs, yielding N-phenylacetamide (acetanilide).",
+    "id": "LIVE-1796539924282-3",
+    "harvestedAt": "2026-12-06T06:52:04.282Z"
   }
 ]
