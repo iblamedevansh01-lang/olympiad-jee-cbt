@@ -848,5 +848,59 @@
     "sol": "In (E)-acetophenone oxime, the phenyl group is anti to the hydroxyl group. During the rearrangement, the anti phenyl group migrates to the nitrogen with retention of configuration as the water leaving group departs, yielding N-phenylacetamide (acetanilide).",
     "id": "LIVE-1796539924282-3",
     "harvestedAt": "2026-12-06T06:52:04.282Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP and Halogenation",
+    "q": "Treatment of trans-1-phenylpropene with Br<sub>2</sub> in CCl<sub>4</sub> gives a racemic intermediate. Subsequent nucleophilic attack by bromide ion yields which stereoisomer exclusively?",
+    "opts": [
+      "meso-1,2-dibromo-1-phenylpropane",
+      "d,l-1,2-dibromo-1-phenylpropane",
+      "erythro-1,2-dibromo-1-phenylpropane",
+      "threo-1,2-dibromo-1-phenylpropane"
+    ],
+    "ans": 1,
+    "sol": "Addition of Br<sub>2</sub> to trans-alkene forms a cyclic bromonium ion via anti-addition. Subsequent backside attack by Br<sup>-</sup> on the unsymmetrical three-membered ring occurs with ring opening at the more substituted benzylic carbon with inversion of configuration, yielding the d,l (racemic) pair.",
+    "id": "LIVE-1796561067551-1",
+    "harvestedAt": "2026-12-06T12:44:27.551Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Which of the following pinacol substrates undergoes acid-catalyzed rearrangement at the fastest rate to yield the corresponding ketone?",
+    "opts": [
+      "2,3-dimethylbutane-2,3-diol",
+      "1,1,2-triphenylethane-1,2-diol",
+      "1,2-diphenylpropane-1,2-diol",
+      "propane-1,2-diol"
+    ],
+    "ans": 1,
+    "sol": "The rate-determining step of the pinacol rearrangement is the carbocation formation followed by migratory aptitude. 1,1,2-triphenylethane-1,2-diol forms a highly stabilized tertiary, bis-benzylic carbocation with exceptional migratory aptitude of the phenyl group, vastly accelerating the rearrangement.",
+    "id": "LIVE-1796561067552-2",
+    "harvestedAt": "2026-12-06T12:44:27.552Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Beckmann Rearrangement and Stereochemistry",
+    "q": "In the acid-catalyzed Beckmann rearrangement of (E)-acetophenone oxime, which group migrates preferentially to yield the primary product?",
+    "opts": [
+      "The phenyl group (anti to the hydroxyl group)",
+      "The methyl group (anti to the hydroxyl group)",
+      "The phenyl group (syn to the hydroxyl group)",
+      "The hydroxyl group itself"
+    ],
+    "ans": 0,
+    "sol": "The Beckmann rearrangement is stereospecific and proceeds with retention of configuration of the migrating group. The group that is strictly anti to the departing hydroxyl group migrates to the electron-deficient nitrogen atom. In (E)-acetophenone oxime, the phenyl group is anti to the OH.",
+    "id": "LIVE-1796561067552-3",
+    "harvestedAt": "2026-12-06T12:44:27.552Z"
   }
 ]
