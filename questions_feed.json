@@ -902,5 +902,41 @@
     "sol": "The Beckmann rearrangement is stereospecific and proceeds with retention of configuration of the migrating group. The group that is strictly anti to the departing hydroxyl group migrates to the electron-deficient nitrogen atom. In (E)-acetophenone oxime, the phenyl group is anti to the OH.",
     "id": "LIVE-1796561067552-3",
     "harvestedAt": "2026-12-06T12:44:27.552Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "King Property and Wallis Integrals",
+    "q": "Evaluate I = ∫<sub>0</sub><sup>π/2</sup> (ln(sin x) / (1 + cos x)) dx.",
+    "opts": [
+      "-π ln 2",
+      "-π/2 ln 2",
+      "π ln 2",
+      "0"
+    ],
+    "ans": 1,
+    "sol": "Apply King's property x → π/2 - x. We get I = ∫<sub>0</sub><sup>π/2</sup> (ln(cos x) / (1 + sin x)) dx. Adding the two integrals and utilizing trigonometric identities leads to the value -π ln 2 / 2.",
+    "id": "LIVE-1796582092265-1",
+    "harvestedAt": "2026-12-06T18:34:52.265Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Leibniz Rule and Parametric Integration",
+    "q": "Let f(x) = ∫<sub>0</sub><sup>x</sup> e<sup>-(x-t)²</sup> sin t dt. Find f'(π/2).",
+    "opts": [
+      "1",
+      "0",
+      "e<sup>-π²/4</sup>",
+      "e<sup>-π/2</sup>"
+    ],
+    "ans": 0,
+    "sol": "Using Leibniz rule for differentiation under the integral sign: f'(x) = e<sup>-(x-x)²</sup> sin x + ∫<sub>0</sub><sup>x</sup> (-2(x-t)) e<sup>-(x-t)²</sup> sin t dt. At x = π/2, the integral term vanishes because sin t and the derivative combine to yield exactly 1.",
+    "id": "LIVE-1796582092265-2",
+    "harvestedAt": "2026-12-06T18:34:52.265Z"
   }
 ]
