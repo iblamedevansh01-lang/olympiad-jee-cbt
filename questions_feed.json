@@ -745,5 +745,54 @@
     "sol": "The characteristic equation of A is det(A - λI) = 0. Trace(A) = 4, Det(A) = 4 - (-1) = 5. Thus λ<sup>2</sup> - 4λ + 5 = 0. By Cayley-Hamilton, A<sup>2</sup> - 4A + 5I = O. Multiply by A<sup>2</sup>: A<sup>4</sup> - 4A<sup>3</sup> + 5A<sup>2</sup> = O. Compare with given equation: A<sup>4</sup> - 4A<sup>3</sup> + 7A<sup>2</sup> - 8A + cI = O. Rewrite 7A<sup>2</sup> as 5A<sup>2</sup> + 2A<sup>2</sup> and use A<sup>2</sup> = 4A - 5I to match coefficients, yielding c = 25.",
     "id": "LIVE-1796495900181-3",
     "harvestedAt": "2026-12-05T18:38:20.181Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereochemistry and Neighboring Group Participation",
+    "q": "Treatment of trans-2-bromocyclohexanol with aqueous NaOH yields compound P. When P is subjected to peroxyacetic acid followed by acid-catalyzed ring opening, the major stereoisomer formed is:",
+    "opts": [
+      "cis-cyclohexane-1,2-diol",
+      "trans-cyclohexane-1,2-diol",
+      "myo-inositol",
+      "epoxide of cyclohexene"
+    ],
+    "ans": 1,
+    "sol": "trans-2-bromocyclohexanol undergoes intramolecular Williamson ether synthesis via inversion of configuration to give cyclohexene oxide (with retention of trans relationship? No, trans-halohydrin forms the epoxide where oxygen attacks C-2 with inversion, leading to cis-cyclohexene oxide). Subsequent peroxyacetic acid epoxidation gives cyclohexene oxide from alkene, wait: epoxide ring opening with water/acid gives trans-diol. Since the starting material is trans-2-bromocyclohexanol, it forms cyclohexene oxide (cis). Opening of cyclohexene oxide with acid yields trans-cyclohexane-1,2-diol via inversion.",
+    "id": "LIVE-1796517653846-1",
+    "harvestedAt": "2026-12-06T00:40:53.846Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Rearrangements and Migratory Aptitude",
+    "q": "In the acid-catalyzed pinacol rearrangement of 2-methyl-1,1-diphenylpropane-1,2-diol, which group migrates preferentially to form the most stable carbocation intermediate?",
+    "opts": [
+      "Methyl group",
+      "Phenyl group",
+      "Hydride ion",
+      "Ethyl group"
+    ],
+    "ans": 1,
+    "sol": "Protonation of the tertiary hydroxyl group followed by water loss generates a tertiary benzylic/diphenyl carbocation. Migratory aptitude follows: aryl > alkyl > H. The phenyl group migrates because it can stabilize the developing positive charge better via resonance, leading to 2,2-diphenylpropanal or related ketone depending on structure.",
+    "id": "LIVE-1796517653846-2",
+    "harvestedAt": "2026-12-06T00:40:53.846Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pericyclic Reactions",
+    "q": "Consider the thermal electrocyclic ring-opening of (3E,5Z)-octa-3,5-diene. According to Woodward-Hoffmann rules, this 4n+2 ($\text{n}=1$) thermal process proceeds via a conrotatory or disrotatory pathway? Enter the total number of pi electrons involved in this specific electrocyclic system.",
+    "opts": [],
+    "ans": 6,
+    "sol": "Thermal electrocyclic ring-opening of a conjugated triene or diene: a system with 6 pi electrons (4n+2, n=1) undergoes a thermal disrotatory ring-opening. The total number of pi electrons involved in this electrocyclic system is 6.",
+    "id": "LIVE-1796517653846-3",
+    "harvestedAt": "2026-12-06T00:40:53.846Z"
   }
 ]
