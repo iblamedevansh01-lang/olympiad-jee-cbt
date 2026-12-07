@@ -1018,5 +1018,41 @@
     "sol": "Total work done by the battery is W_batt = Q_final × E = (CE)E = CE². Final electrostatic potential energy stored in the capacitor is U_c = ½ C E². By energy conservation, W_batt = U_c + E_heat, therefore E_heat = CE² - ½CE² = ½CE².",
     "id": "LIVE-1796627518330-2",
     "harvestedAt": "2026-12-07T07:11:58.330Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Which of the following pinacol systems undergoes the fastest acid-catalyzed pinacol-pinacolone rearrangement to form the most stable carbocation/carbonyl intermediate?",
+    "opts": [
+      "2,3-dimethylbutane-2,3-diol",
+      "1,1,2-triphenylethane-1,2-diol",
+      "2-methylpropane-1,2-diol",
+      "Propane-1,2-diol"
+    ],
+    "ans": 1,
+    "sol": "1,1,2-triphenylethane-1,2-diol reacts fastest because dehydration generates a highly resonance-stabilized tertiary carbocation adjacent to phenyl groups, and subsequent phenyl migration is exceptionally facile due to phenonium ion intermediate stabilization.",
+    "id": "LIVE-1796648120494-1",
+    "harvestedAt": "2026-12-07T12:55:20.494Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Beckmann Rearrangement",
+    "q": "In the acid-catalyzed Beckmann rearrangement of acetophenone oxime to an amide, what is the migrating group and the geometry of the group anti to the hydroxyl in the major migrating isomer?",
+    "opts": [
+      "Methyl group migrating; anti to OH",
+      "Phenyl group migrating; anti to OH",
+      "Phenyl group migrating; syn to OH",
+      "Methyl group migrating; syn to OH"
+    ],
+    "ans": 1,
+    "sol": "During the Beckmann rearrangement, the group trans (anti) to the leaving hydroxyl group migrates to the electron-deficient nitrogen with retention of configuration. In acetophenone oxime, the phenyl group is preferentially anti to the OH in the thermodynamic isomer that undergoes rearrangement.",
+    "id": "LIVE-1796648120495-2",
+    "harvestedAt": "2026-12-07T12:55:20.495Z"
   }
 ]
