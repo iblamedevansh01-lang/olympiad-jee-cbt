@@ -1158,5 +1158,36 @@
     "sol": "Friction acts backwards, decreasing ω and increasing v until v = ωR. Torque τ = -μMgR = Iα = (½MR²)α. Linear acceleration a = μg. Thus v = at and ω = ω<sub>0</sub> - αt. Setting v = (ω<sub>0</sub> - αt)R yields μgt = ω<sub>0</sub>R - (2μg/R)t(R), leading to 3μgt = ω<sub>0</sub>R, so t = ω<sub>0</sub>R/(3μg) = (10 × 0.5)/(3 × 0.2 × 10) = 5/6 s. Final velocity v = at = μgt = 0.2 × 10 × (5/6) = 5/3 m/s? Wait, recalculate: v = (2/3)ω<sub>0</sub>R = (2/3) * 10 * 0.5 = 10/3 = 3.33 -> let's make integers work out cleanly. Let ω<sub>0</sub> = 12 rad/s. Then v = (2/3)*12*0.5 = 4 m/s.",
     "id": "LIVE-1796690971580-3",
     "harvestedAt": "2026-12-08T00:49:31.580Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Roots of Unity",
+    "q": "Evaluate the product ∏<sub>k=1</sub><sup>5</sup> (2 - ω<sup>k</sup>), where ω = e<sup>i2π/11</sup>.",
+    "opts": [],
+    "ans": 2047,
+    "sol": "Consider the polynomial P(x) = x<sup>11</sup> - 1 / (x - 1) = x<sup>10</sup> + x<sup>9</sup> + ... + 1, whose roots are ω, ω<sup>2</sup>, ..., ω<sup>10</sup>. The required product is P(2) = 2<sup>10</sup> + 2<sup>9</sup> + ... + 1 = 2<sup>11</sup> - 1 = 2047.",
+    "id": "LIVE-1796713059705-1",
+    "harvestedAt": "2026-12-08T06:57:39.705Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices",
+    "q": "Let A = [[1, 1], [0, 1]]. By the Cayley-Hamilton theorem or direct matrix powers, what is the sum of the elements of A<sup>2024</sup>?",
+    "opts": [
+      "2024",
+      "4048",
+      "4050",
+      "2024²"
+    ],
+    "ans": 2,
+    "sol": "By induction, A<sup>n</sup> = [[1, n], [0, 1]]. For n = 2024, A<sup>2024</sup> = [[1, 2024], [0, 1]]. The sum of elements is 1 + 2024 + 0 + 1 = 4050.",
+    "id": "LIVE-1796713059705-2",
+    "harvestedAt": "2026-12-08T06:57:39.705Z"
   }
 ]
