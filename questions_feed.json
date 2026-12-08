@@ -1189,5 +1189,59 @@
     "sol": "By induction, A<sup>n</sup> = [[1, n], [0, 1]]. For n = 2024, A<sup>2024</sup> = [[1, 2024], [0, 1]]. The sum of elements is 1 + 2024 + 0 + 1 = 4050.",
     "id": "LIVE-1796713059705-2",
     "harvestedAt": "2026-12-08T06:57:39.705Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP and Bromonium Ring Opening",
+    "q": "Consider the stereospecific anti-addition of Br<sub>2</sub> to (E)-but-2-ene followed by stereospecific solvolysis using excess CH<sub>3</sub>OH with inversion of configuration. What is the stereochemical relationship between the two major carbon stereocenters in the resulting 2-methoxy-3-bromobutane product?",
+    "opts": [
+      "(2R, 3S) and (2S, 3R) as a racemic mixture",
+      "(2R, 3R) and (2S, 3S) as a racemic mixture",
+      "Meso compound",
+      "Diastereomeric mixture of unequal amounts"
+    ],
+    "ans": 1,
+    "sol": "Addition of Br<sub>2</sub> to (E)-but-2-ene gives the meso-dibromide via a cyclic bromonium ion. Subsequent S<sub>N</sub>2 solvolysis by CH<sub>3</sub>OH with inversion at one carbon yields the (2R, 3R) and (2S, 3S) enantiomeric pair (racemic mixture).",
+    "id": "LIVE-1796755625556-1",
+    "harvestedAt": "2026-12-08T18:47:05.556Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "When 2,3-dimethylbutane-2,3-diol is treated with concentrated sulfuric acid, a pinacol rearrangement occurs. Which migrating group preference and stereoelectronic alignment dictates the major product formation?",
+    "opts": [
+      "Methyl migration with anti-periplanar geometry relative to the departing water molecule",
+      "Hydride migration with syn-coplanar geometry",
+      "Methyl migration with syn-coplanar geometry",
+      "Hydroxyl migration with anti-periplanar geometry"
+    ],
+    "ans": 0,
+    "sol": "The pinacol rearrangement proceeds via protonation of an OH group, loss of water to form a tertiary carbocation, and a 1,2-methyl shift. The migrating group must be anti-periplanar to the leaving group (or departing water molecule) to facilitate orbital overlap.",
+    "id": "LIVE-1796755625556-2",
+    "harvestedAt": "2026-12-08T18:47:05.556Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Beckmann Rearrangement and Electrocyclizations",
+    "q": "Cyclohexanone oxime is subjected to Beckmann rearrangement conditions (e.g., SOCl<sub>2</sub>). The migrating group is strictly anti to the departing protonated hydroxyl group. What is the final lactam product?",
+    "opts": [
+      "2-piperidone",
+      "Caprolactam (ε-caprolactam)",
+      "Pyrrolidin-2-one",
+      "Valerolactam"
+    ],
+    "ans": 1,
+    "sol": "Beckmann rearrangement of cyclohexanone oxime involves anti-migration of the alkyl chain to the electron-deficient nitrogen with expulsion of water, forming an intermediate nitrilium ion. Hydrolysis yields azepan-2-one, commonly known as caprolactam.",
+    "id": "LIVE-1796755625556-3",
+    "harvestedAt": "2026-12-08T18:47:05.556Z"
   }
 ]
