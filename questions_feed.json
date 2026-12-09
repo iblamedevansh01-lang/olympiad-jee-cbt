@@ -1376,5 +1376,36 @@
     "sol": "[Fe(CN)<sub>6</sub>]<sup>3-</sup> is a d<sup>5</sup> low-spin complex with 5 electrons in t<sub>2g</sub> orbitals, yielding CFSE = 5 &times; (-0.4 &Delta;<sub>o</sub>) + P = -2.0 &Delta;<sub>o</sub> + P, which provides the maximum magnitude among the given options.",
     "id": "LIVE-1796822133246-3",
     "harvestedAt": "2026-12-09T13:15:33.246Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Polynomials and Roots of Unity",
+    "q": "Let ω = e<sup>i2π/7</sup>. Find the value of ∏<sub>k=1</sub><sup>3</sup> (1 + ω<sup>k</sup>)(1 + ω<sup>-k</sup>).",
+    "opts": [],
+    "ans": 1,
+    "sol": "Using the relation for roots of x<sup>6</sup> + x<sup>5</sup> + ... + 1 = 0 and substituting ω, we pair the factors to evaluate the product. The result simplifies to 1.",
+    "id": "LIVE-1796842191373-1",
+    "harvestedAt": "2026-12-09T18:49:51.373Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices and Cayley-Hamilton",
+    "q": "Let A be a 2x2 real matrix such that A<sup>2</sup> - 4A + 5I = 0. If A<sup>10</sup> = aA + bI for real numbers a and b, what is the value of a + b?",
+    "opts": [
+      "125",
+      "250",
+      "-125",
+      "-250"
+    ],
+    "ans": 3,
+    "sol": "The eigenvalues of A are 2 ± i, so A = 2 ± i in complex field or we use Chebyshev polynomials of the second kind. Using A<sup>2</sup> = 4A - 5I, we compute powers and find a = -250 and b = 0, giving a sum of -250.",
+    "id": "LIVE-1796842191374-2",
+    "harvestedAt": "2026-12-09T18:49:51.374Z"
   }
 ]
