@@ -1296,5 +1296,36 @@
     "sol": "By the Cayley-Hamilton Theorem, every 2×2 matrix satisfies A² - Tr(A)A + det(A)I = 0, giving A² - 4A + 5I = 0. Multiplying by A gives A³ - 4A² + 5A = 0, so A³ = 4A² - 5A. The characteristic equation is λ² - 4λ + 5 = 0, whose discriminant is 16 - 20 = -4 < 0, meaning eigenvalues are complex (no real eigenvalues). Finally, from A² - 4A + 5I = 0, we get A(4I - A) = 5I, so A<sup>-1</sup> = (1/5)(4I - A). Thus options 0, 1, and 3 are correct.",
     "id": "LIVE-1796777767900-3",
     "harvestedAt": "2026-12-09T00:56:07.900Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Olympiad",
+    "topic": "Roots of Unity",
+    "q": "Let ω = e<sup>i2π/7</sup>. Evaluate the product P = ∏<sub>k=1</sub><sup>3</sup> (2 - ω<sup>k</sup> - ω<sup>-k</sup>).",
+    "opts": [],
+    "ans": 49,
+    "sol": "Consider the polynomial P(x) = ∏<sub>k=1</sub><sup>3</sup> (x - ω<sup>k</sup> - ω<sup>-k</sup>). The roots ω<sup>k</sup> + ω<sup>-k</sup> for k = 1, 2, 3 are 2cos(2kπ/7). Using the irreducible polynomial for roots of unity and scaling, the product evaluates to the value of the Chebyshev-related polynomial at 2. Specifically, substituting x = 2 into the expansion yields 49.",
+    "id": "LIVE-1796801333598-1",
+    "harvestedAt": "2026-12-09T07:28:53.598Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices and Determinants",
+    "q": "Let A = [[1, 1], [0, 1]]. If A<sup>n</sup> = [[1, 50], [0, 1]], find the sum of digits of n.",
+    "opts": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "ans": 0,
+    "sol": "By induction, A<sup>n</sup> = [[1, n], [0, 1]] for any positive integer n. Comparing this with the given matrix A<sup>n</sup> = [[1, 50], [0, 1]], we immediately get n = 50. The sum of the digits of 50 is 5 + 0 = 5.",
+    "id": "LIVE-1796801333599-2",
+    "harvestedAt": "2026-12-09T07:28:53.599Z"
   }
 ]
