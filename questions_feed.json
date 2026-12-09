@@ -1327,5 +1327,54 @@
     "sol": "By induction, A<sup>n</sup> = [[1, n], [0, 1]] for any positive integer n. Comparing this with the given matrix A<sup>n</sup> = [[1, 50], [0, 1]], we immediately get n = 50. The sum of the digits of 50 is 5 + 0 = 5.",
     "id": "LIVE-1796801333599-2",
     "harvestedAt": "2026-12-09T07:28:53.599Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Consecutive first-order kinetics",
+    "q": "For a consecutive first-order reaction sequence A &rarr;<sup>k<sub>1</sub></sup> B &rarr;<sup>k<sub>2</sub></sup> C where k<sub>1</sub> = 2.0 &times; 10<sup>-2</sup> s<sup>-1</sup> and k<sub>2</sub> = 1.0 &times; 10<sup>-2</sup> s<sup>-1</sup>, at what time t<sub>max</sub> (in seconds) does the concentration of intermediate B reach its maximum value?",
+    "opts": [
+      "t = 25 ln(2)",
+      "t = 50 ln(2)",
+      "t = 100 ln(2)",
+      "t = 200 ln(2)"
+    ],
+    "ans": 2,
+    "sol": "The time of maximum concentration of intermediate B is given by t<sub>max</sub> = [ln(k<sub>1</sub>/k<sub>2</sub>)] / (k<sub>1</sub> - k<sub>2</sub>). Substituting the values, t<sub>max</sub> = [ln(2)] / (1.0 &times; 10<sup>-2</sup>) = 100 ln(2) s.",
+    "id": "LIVE-1796822133245-1",
+    "harvestedAt": "2026-12-09T13:15:33.245Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Latimer diagrams",
+    "q": "Consider the acidic Latimer diagram for manganese: MnO<sub>4</sub><sup>-</sup> &rarr;<sup>+1.51 V</sup> MnO<sub>2</sub> &rarr;<sup>+0.95 V</sup> Mn<sup>3+</sup> &rarr;<sup>+1.51 V</sup> Mn<sup>2+</sup>. Calculate the standard reduction potential (in volts, multiplied by 10 and rounded to the nearest integer) for the overall six-electron reduction of MnO<sub>4</sub><sup>-</sup> to Mn<sup>2+</sup>.",
+    "opts": [],
+    "ans": 8,
+    "sol": "Using &Delta;G&deg; = -nFE&deg;, the sum of &Delta;G&deg; values for the steps are &Delta;G<sub>1</sub>&deg; = -1(1.51), &Delta;G<sub>2</sub>&deg; = -1(0.95), and &Delta;G<sub>3</sub>&deg; = -1(1.51). Total &Delta;G&deg; = -F(1.51 + 0.95 + 1.51) = -F(3.97). For the 5-electron reduction from MnO<sub>4</sub><sup>-</sup> to Mn<sup>2+</sup>, E&deg; = 3.97 / 5 = 0.794 V. Multiplying by 10 gives 7.94, which rounds to 8.",
+    "id": "LIVE-1796822133246-2",
+    "harvestedAt": "2026-12-09T13:15:33.246Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Crystal Field Theory",
+    "q": "Which of the following octahedral complexes exhibits the highest Crystal Field Stabilization Energy (CFSE) in terms of |&Delta;<sub>o</sub>|, assuming high-spin to low-spin transitions do not apply unexpectedly unless dictated by 3d electron counting for strong field ligands?",
+    "opts": [
+      "[Co(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup> (low-spin)",
+      "[Fe(CN)<sub>6</sub>]<sup>3-</sup> (low-spin)",
+      "[Cr(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup>",
+      "[Ni(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup>"
+    ],
+    "ans": 1,
+    "sol": "[Fe(CN)<sub>6</sub>]<sup>3-</sup> is a d<sup>5</sup> low-spin complex with 5 electrons in t<sub>2g</sub> orbitals, yielding CFSE = 5 &times; (-0.4 &Delta;<sub>o</sub>) + P = -2.0 &Delta;<sub>o</sub> + P, which provides the maximum magnitude among the given options.",
+    "id": "LIVE-1796822133246-3",
+    "harvestedAt": "2026-12-09T13:15:33.246Z"
   }
 ]
