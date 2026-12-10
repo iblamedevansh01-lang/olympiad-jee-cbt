@@ -1527,5 +1527,54 @@
     "sol": "Octatetraene possesses 8 π-electrons (4n system where n=2). Under thermal conditions, 4n electron systems undergo electrocyclic ring closure via a conrotatory pathway. For an 8π system, conrotatory motion of the terminal p-orbitals results in a trans-relationship between the substituents on the newly formed sp³ carbons in the cyclooctatriene (or cyclohexadiene equivalent framework).",
     "id": "LIVE-1796909066103-3",
     "harvestedAt": "2026-12-10T13:24:26.103Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP and Bromonium Ring Opening",
+    "q": "Consider the anti-addition of Br<sub>2</sub> to (E)-hex-3-ene followed by stereospecific hydrolysis with aqueous NaOH. What is the optical activity and absolute configuration of the major stereoisomer formed?",
+    "opts": [
+      "Optically active, (2R, 3R)",
+      "Optically inactive (meso), (3R, 4S)",
+      "Optically active, (2S, 3R)",
+      "Optically inactive (racemic mixture)"
+    ],
+    "ans": 1,
+    "sol": "Anti-addition of Br<sub>2</sub> to (E)-hex-3-ene yields the (3R, 4S)-meso dibromide due to anti-periplanar attack on the cyclic bromonium intermediate. Subsequent stereospecific S<sub>N</sub>2 hydrolysis by OH<sup>-</sup> with inversion at one chiral center and retention at the other yields the meso-hexane-3,4-diol, which contains a plane of symmetry, making it optically inactive (meso).",
+    "id": "LIVE-1796929341044-1",
+    "harvestedAt": "2026-12-10T19:02:21.044Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "In the acid-catalyzed Pinacol-Pinacolone rearrangement of 1,2-diphenylpropane-1,2-diol, which migrating group has the higher migratory aptitude and what is the major product?",
+    "opts": [
+      "Phenyl group migrates due to greater electron density and phenonium ion stabilization, yielding 1,1-diphenylpropan-2-one",
+      "Methyl group migrates due to less steric hindrance, yielding 3,3-diphenylpropan-2-one",
+      "Hydride migrates due to thermodynamic stability",
+      "Phenyl group migrates, yielding 1,2-diphenylpropan-1-one"
+    ],
+    "ans": 0,
+    "sol": "Protonation of the tertiary alcohol followed by loss of water generates a more stable tertiary carbocation adjacent to a phenyl ring. Phenyl group migrates via a bridged phenonium ion intermediate faster than a methyl group because of enhanced stabilization of the positive charge by the aromatic ring, giving 1,1-diphenylpropan-2-one as the major product.",
+    "id": "LIVE-1796929341044-2",
+    "harvestedAt": "2026-12-10T19:02:21.044Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Beckmann Rearrangement and Electrocyclization",
+    "q": "Cyclohexanone oxime is subjected to Beckmann rearrangement using concentrated H<sub>2</sub>SO<sub>4</sub>. The resulting lactam product is hydrolyzed under acidic conditions to give an amino acid. Determine the total number of carbon atoms present in the carbon skeleton of this amino acid.",
+    "opts": [],
+    "ans": 6,
+    "sol": "Cyclohexanone oxime undergoes Beckmann rearrangement to form caprolactam, a 7-membered cyclic amide containing 6 carbon atoms in the ring and 1 carbonyl carbon. Acidic hydrolysis of caprolactam cleaves the amide bond to yield 6-aminohexanoic acid. The total number of carbon atoms in 6-aminohexanoic acid is 6.",
+    "id": "LIVE-1796929341044-3",
+    "harvestedAt": "2026-12-10T19:02:21.044Z"
   }
 ]
