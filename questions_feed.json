@@ -1473,5 +1473,59 @@
     "sol": "An octatetraene possesses 8 π-electrons. Under thermal conditions, 4n electrons undergo conrotatory ring closure while 4n+2 electrons undergo disrotatory ring closure. Since 8 = 4(2), it is 4n, hence the thermal electrocyclic ring closure is conrotatory. The code assigned is 4.",
     "id": "LIVE-1796887968237-2",
     "harvestedAt": "2026-12-10T07:32:48.237Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP and Bromonium Ring Opening",
+    "q": "Treatment of trans-2-phenylcyclohexyl p-bromobenzenesulfonate with anhydrous acetic acid gives predominantly the cis-acetate via neighboring group participation (NGP). What is the stereochemical outcome of the intermediate phenonium ion opening?",
+    "opts": [
+      "Inversion of configuration at both stereocenters",
+      "Retention of configuration at the migration terminus",
+      "Racemic mixture due to symmetrical intermediate formation",
+      "Net retention at both carbons via double inversion"
+    ],
+    "ans": 1,
+    "sol": "NGP by the phenyl ring forms a bridged phenonium ion intermediate. Attack of acetate nucleophile at the benzylic carbon occurs with complete inversion of configuration. Since the initial displacement to form the bridged ion also inverted the carbon, the net stereochemical result is overall retention of configuration at the reacting center.",
+    "id": "LIVE-1796909066103-1",
+    "harvestedAt": "2026-12-10T13:24:26.103Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Which of the following migratory aptitudes correctly dictates the major product in the acid-catalyzed pinacol rearrangement of 3-methyl-2-phenylbutane-2,3-diol?",
+    "opts": [
+      "Methyl group migrates preferentially due to lower steric hindrance",
+      "Phenyl group migrates preferentially due to resonance stabilization of the phenonium transition state",
+      "Hydroxyl group migrates preferentially to form a more stable aldehyde",
+      "Both groups migrate at identical rates giving a 1:1 mixture"
+    ],
+    "ans": 1,
+    "sol": "During the pinacol rearrangement, the carbocation formed by loss of water undergoes alkyl or aryl migration. Phenyl groups possess a significantly higher migratory aptitude than alkyl groups because the migrating group passes through a bridged phenonium ion transition state that is exceptionally well-stabilized by electron delocalization into the aromatic ring.",
+    "id": "LIVE-1796909066103-2",
+    "harvestedAt": "2026-12-10T13:24:26.103Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Woodward-Hoffmann Electrocyclizations",
+    "q": "Thermal electrocyclic ring closure of (2E,4Z,6E)-octatetraene proceeds via which stereochemical pathway according to Woodward-Hoffmann rules?",
+    "opts": [
+      "Conrotatory, yielding a cis-disubstituted cyclohexadiene derivative",
+      "Disrotatory, yielding a trans-disubstituted cyclohexadiene derivative",
+      "Conrotatory, yielding a trans-disubstituted cyclohexadiene derivative",
+      "Disrotatory, yielding a cis-disubstituted cyclohexadiene derivative"
+    ],
+    "ans": 2,
+    "sol": "Octatetraene possesses 8 π-electrons (4n system where n=2). Under thermal conditions, 4n electron systems undergo electrocyclic ring closure via a conrotatory pathway. For an 8π system, conrotatory motion of the terminal p-orbitals results in a trans-relationship between the substituents on the newly formed sp³ carbons in the cyclooctatriene (or cyclohexadiene equivalent framework).",
+    "id": "LIVE-1796909066103-3",
+    "harvestedAt": "2026-12-10T13:24:26.103Z"
   }
 ]
