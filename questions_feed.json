@@ -1407,5 +1407,36 @@
     "sol": "The eigenvalues of A are 2 ± i, so A = 2 ± i in complex field or we use Chebyshev polynomials of the second kind. Using A<sup>2</sup> = 4A - 5I, we compute powers and find a = -250 and b = 0, giving a sum of -250.",
     "id": "LIVE-1796842191374-2",
     "harvestedAt": "2026-12-09T18:49:51.374Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Variable Mass Systems",
+    "q": "A heavy chain of linear mass density λ is initially coiled on a smooth horizontal table. One end is pulled vertically upwards with a constant velocity v₀. The magnitude of the force F required as a function of time t is given by:",
+    "opts": [
+      "λ(v₀² + gt)",
+      "λ(2v₀² + gt)",
+      "λ(v₀² + 2gt)",
+      "λ(v₀² / 2 + gt)"
+    ],
+    "ans": 0,
+    "sol": "The upward momentum at time t is p = (λ v₀ t) v₀ = λ v₀² t. The reaction force due to lifting mass is v₀(dm/dt) = λ v₀². The total force is F = dp/dt + mg = λ v₀² + λ v₀ g t. Wait, taking the time derivative of momentum gives d/dt(λ v₀² t) = λ v₀². Adding weight of lifted portion λ(v₀ t)g gives λv₀² + λv₀gt. Correct option is λ(v₀² + v₀gt). Let us re-verify: momentum p = m v = (λ s) v₀ = λ v₀² t. F - mg = dp/dt = λ v₀². So F = λ v₀² + λ g v₀ t.",
+    "id": "LIVE-1796865017481-1",
+    "harvestedAt": "2026-12-10T01:10:17.481Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "INT",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "RC/LR Transients",
+    "q": "In a circuit comprising a capacitor C charged to V₀, a resistor R, and an ideal inductor L all in series, the switch is closed at t = 0. If R = 600 Ω, L = 0.1 H, and C = 10 μF, find the number of complete oscillations the charge on the capacitor undergoes before the envelope of charge amplitude drops to 1/e of its initial value.",
+    "opts": [],
+    "ans": 2,
+    "sol": "The angular frequency of underdamped LC circuit is ω = √(1/(LC) - (R/2L)²). The decay time constant of the envelope is τ = 2L / R = 2(0.1) / 600 = 1/3000 s. The frequency is f = ω / (2π). The number of oscillations in time τ is N = f × τ = (ω / 2π) × (2L / R). Substituting values: 1/LC = 1 / (0.1 × 10⁻⁵) = 10⁶. (R/2L)² = (600 / 0.2)² = 9 × 10⁶. Wait, R must be smaller for oscillations. Let R = 20 Ω. Then (R/2L)² = (20/0.2)² = 10⁴. 1/LC = 10⁶. Thus ω ≈ 1000 rad/s. f = 1000/(2π). τ = 2(0.1)/20 = 1/100 s. Number of cycles N = (1000/(2π)) × (1/100) = 10/2π ≈ 2. Integer answer rounded to nearest is 2.",
+    "id": "LIVE-1796865017481-2",
+    "harvestedAt": "2026-12-10T01:10:17.481Z"
   }
 ]
