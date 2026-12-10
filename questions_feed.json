@@ -1438,5 +1438,40 @@
     "sol": "The angular frequency of underdamped LC circuit is ω = √(1/(LC) - (R/2L)²). The decay time constant of the envelope is τ = 2L / R = 2(0.1) / 600 = 1/3000 s. The frequency is f = ω / (2π). The number of oscillations in time τ is N = f × τ = (ω / 2π) × (2L / R). Substituting values: 1/LC = 1 / (0.1 × 10⁻⁵) = 10⁶. (R/2L)² = (600 / 0.2)² = 9 × 10⁶. Wait, R must be smaller for oscillations. Let R = 20 Ω. Then (R/2L)² = (20/0.2)² = 10⁴. 1/LC = 10⁶. Thus ω ≈ 1000 rad/s. f = 1000/(2π). τ = 2(0.1)/20 = 1/100 s. Number of cycles N = (1000/(2π)) × (1/100) = 10/2π ≈ 2. Integer answer rounded to nearest is 2.",
     "id": "LIVE-1796865017481-2",
     "harvestedAt": "2026-12-10T01:10:17.481Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "MCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Rearrangements",
+    "q": "Which of the following statements are correct regarding the Pinacol-Pinacolone rearrangement?",
+    "opts": [
+      "Migratory aptitude generally follows the order: p-methoxyphenyl > phenyl > p-nitrophenyl.",
+      "The reaction proceeds via a carbocation intermediate formed after protonation of the hydroxyl group and water departure.",
+      "Migration is strictly intramolecular and occurs with retention of configuration at the migrating center.",
+      "Tertiary diols always rearrange faster than secondary diols due to greater steric relief."
+    ],
+    "ans": [
+      0,
+      1,
+      2
+    ],
+    "sol": "In Pinacol-Pinacolone rearrangements, electron-rich aryl groups migrate faster. The reaction proceeds through a carbocation formed by loss of water, and the migration is intramolecular with retention of configuration at the migrating carbon. Hence options 0, 1, and 2 are correct.",
+    "id": "LIVE-1796887968237-1",
+    "harvestedAt": "2026-12-10T07:32:48.237Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pericyclic Reactions",
+    "q": "Consider the thermal electrocyclic ring closure of (2E,4Z,6E)-octatetraene. According to Woodward-Hoffmann rules, the reaction proceeds in a conrotatory or disrotatory fashion? Enter 4 for conrotatory or 6 for disrotatory.",
+    "opts": [],
+    "ans": 4,
+    "sol": "An octatetraene possesses 8 π-electrons. Under thermal conditions, 4n electrons undergo conrotatory ring closure while 4n+2 electrons undergo disrotatory ring closure. Since 8 = 4(2), it is 4n, hence the thermal electrocyclic ring closure is conrotatory. The code assigned is 4.",
+    "id": "LIVE-1796887968237-2",
+    "harvestedAt": "2026-12-10T07:32:48.237Z"
   }
 ]
