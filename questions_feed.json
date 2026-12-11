@@ -1576,5 +1576,59 @@
     "sol": "Cyclohexanone oxime undergoes Beckmann rearrangement to form caprolactam, a 7-membered cyclic amide containing 6 carbon atoms in the ring and 1 carbonyl carbon. Acidic hydrolysis of caprolactam cleaves the amide bond to yield 6-aminohexanoic acid. The total number of carbon atoms in 6-aminohexanoic acid is 6.",
     "id": "LIVE-1796929341044-3",
     "harvestedAt": "2026-12-10T19:02:21.044Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereochemistry and Neighboring Group Participation",
+    "q": "Consider the stereospecific bromination of (E)-but-2-ene using Br<sub>2</sub> in CCl<sub>4</sub>. The intermediate bromonium ion undergoes subsequent ring opening by bromide ion. What is the stereochemical identity of the major product?",
+    "opts": [
+      "meso-2,3-dibromobutane",
+      "(2R,3R)-2,3-dibromobutane",
+      "(2S,3S)-2,3-dibromobutane",
+      "A racemic mixture of (2R,3R) and (2S,3S)-2,3-dibromobutane"
+    ],
+    "ans": 0,
+    "sol": "Addition of Br<sub>2</sub> to an (E)-alkene proceeds via anti-addition through a cyclic bromonium ion intermediate. For (E)-but-2-ene, anti-addition of two identical groups yields the meso stereoisomer because the internal plane of symmetry is generated.",
+    "id": "LIVE-1796950917744-1",
+    "harvestedAt": "2026-12-11T01:01:57.744Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Rearrangements",
+    "q": "Which of the following migrating groups exhibits the highest migratory aptitude in the acid-catalyzed Pinacol-Pinacolone rearrangement due to enhanced stabilization of the developing positive charge in the transition state?",
+    "opts": [
+      "p-Methoxyphenyl",
+      "p-Nitrophenyl",
+      "Methyl",
+      "Hydrogen"
+    ],
+    "ans": 0,
+    "sol": "Migratory aptitude in pinacol rearrangements depends on the ability of the migrating group to stabilize the positive charge developing in the transition state. Electron-donating groups like p-methoxyphenyl dramatically accelerate migration through resonance stabilization of the phenonium-like transition state.",
+    "id": "LIVE-1796950917745-2",
+    "harvestedAt": "2026-12-11T01:01:57.745Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pericyclic Reactions",
+    "q": "According to Woodward-Hoffmann rules, the thermal electrocyclic ring opening of (3Z)-hexa-1,3,5-triene to cyclohexa-1,3-diene proceeds via which stereochemical pathway?",
+    "opts": [
+      "Conrotatory",
+      "Disrotatory",
+      "Neither conrotatory nor disrotatory",
+      "Both conrotatory and disrotatory equally"
+    ],
+    "ans": 1,
+    "sol": "Hexatriene has 6π electrons (4n+2 system where n=1). Under thermal conditions, (4n+2) electron systems undergo electrocyclic ring opening/closure via a disrotatory pathway to maintain conservation of orbital symmetry.",
+    "id": "LIVE-1796950917745-3",
+    "harvestedAt": "2026-12-11T01:01:57.745Z"
   }
 ]
