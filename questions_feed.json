@@ -1713,5 +1713,23 @@
     "sol": "Use Leibniz rule for differentiation under the integral sign: F'(t) = e<sup>-t²(t²)</sup> * (2t) + ∫<sub>0</sub><sup>t²</sup> (-2t x) e<sup>-t² x</sup> dx. Taking the limit as t→0, the first term goes to 0 and the integral term vanishes because the upper limit goes to 0 while the integrand remains bounded.",
     "id": "LIVE-1796994676324-3",
     "harvestedAt": "2026-12-11T13:11:16.324Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "RC/LR Transients",
+    "q": "In a circuit consisting of a capacitor C charged to voltage V<sub>0</sub>, a resistor R, and an ideal inductor L connected in series, the switch is closed at t = 0. If R = 2√(L/C), the charge q(t) on the capacitor as a function of time t is given by (where q<sub>0</sub> = CV<sub>0</sub>):",
+    "opts": [
+      "q<sub>0</sub>(1 + t√(1/LC)) e<sup>-t√(1/LC)</sup>",
+      "q<sub>0</sub> e<sup>-t√(1/LC)</sup> cos(t√(1/LC))",
+      "q<sub>0</sub>(1 - t√(1/LC)) e<sup>-t√(1/LC)</sup>",
+      "q<sub>0</sub> e<sup>-2t√(1/LC)</sup>"
+    ],
+    "ans": 0,
+    "sol": "The characteristic equation is Ls² + Rs + (1/C) = 0. With R = 2√(L/C), discriminant Δ = R² - 4(L/C) = 0, giving critical damping with equal roots s = -R/(2L) = -√(1/LC). The general solution for critically damped harmonic oscillator is q(t) = (A + Bt)e<sup>-st</sup>. Using initial conditions q(0) = q<sub>0</sub> and q'(0) = 0 yields q(t) = q<sub>0</sub>(1 + t√(1/LC)) e<sup>-t√(1/LC)</sup>.",
+    "id": "LIVE-1797015571874-1",
+    "harvestedAt": "2026-12-11T18:59:31.874Z"
   }
 ]
