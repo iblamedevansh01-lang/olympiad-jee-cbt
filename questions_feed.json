@@ -1664,5 +1664,54 @@
     "sol": "Ti<sup>3+</sup> is d<sup>1</sup> (CFSE = -0.4 &Delta;<sub>o</sub>). High spin Mn<sup>2+</sup> is d<sup>5</sup> with symmetrical t<sub>2g</sub><sup>3</sup>e<sub>g</sub><sup>2</sup>, giving CFSE = 0. Zn<sup>2+</sup> is d<sup>10</sup> (CFSE = 0). Low spin Co<sup>3+</sup> is d<sup>6</sup> with t<sub>2g</sub><sup>6</sup> (CFSE = -2.4 &Delta;<sub>o</sub>).",
     "id": "LIVE-1796974040549-2",
     "harvestedAt": "2026-12-11T07:27:20.549Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Definite Integration and Feynman Technique",
+    "q": "Evaluate the definite integral I = ∫<sub>0</sub><sup>1</sup> (x<sup>ln(2)</sup> - 1) / ln(x) dx.",
+    "opts": [
+      "ln(2)",
+      "ln(3) - ln(2)",
+      "ln(1 + ln(2))",
+      "0"
+    ],
+    "ans": 2,
+    "sol": "Rewrite the integrand as a parameter-dependent integral using f(α) = ∫<sub>0</sub><sup>1</sup> x<sup>α</sup> dx = 1/(α+1). Then I = ∫<sub>0</sub><sup>ln(2)</sup> (∂/∂α [x<sup>α</sup>]) dα integrated with respect to α from 0 to ln(2), which yields ∫<sub>0</sub><sup>ln(2)</sup> (1/(α+1)) dα = ln(1+ln(2)). Wait, recall the identity ∫<sub>0</sub><sup>1</sup> (x<sup>b</sup> - x<sup>a</sup>)/ln(x) dx = ln((b+1)/(a+1)). Here a=0 and b=ln(2), so I = ln(ln(2) + 1).",
+    "id": "LIVE-1796994676324-1",
+    "harvestedAt": "2026-12-11T13:11:16.324Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "King Property and Wallis Integrals",
+    "q": "Evaluate the exact value of I = ∫<sub>0</sub><sup>π/2</sup> (sin(x)ln(sin(x))) / (sin(x) + cos(x)) dx.",
+    "opts": [
+      "- (π/4) ln(2)",
+      "- (π/8) ln(2)",
+      "(π/4) ln(2)",
+      "0"
+    ],
+    "ans": 0,
+    "sol": "Apply King property f(a+b-x): substitute x = π/2 - t. The integral becomes J = ∫<sub>0</sub><sup>π/2</sup> (cos(t)ln(cos(t))) / (sin(t) + cos(t)) dt. Adding I and J gives I + J = ∫<sub>0</sub><sup>π/2</sup> ln(sin(x)cos(x)) / 2 dx = ∫<sub>0</sub><sup>π/2</sup> (ln(sin(2x)) - ln(2)) dx. Using symmetry and substitution, I = - (π/4) ln(2).",
+    "id": "LIVE-1796994676324-2",
+    "harvestedAt": "2026-12-11T13:11:16.324Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Leibniz Integral Rule",
+    "q": "Let F(t) = ∫<sub>0</sub><sup>t²</sup> e<sup>-t² x</sup> dx. Find the value of lim<sub>t→0</sub> F'(t).",
+    "opts": [],
+    "ans": 0,
+    "sol": "Use Leibniz rule for differentiation under the integral sign: F'(t) = e<sup>-t²(t²)</sup> * (2t) + ∫<sub>0</sub><sup>t²</sup> (-2t x) e<sup>-t² x</sup> dx. Taking the limit as t→0, the first term goes to 0 and the integral term vanishes because the upper limit goes to 0 while the integrand remains bounded.",
+    "id": "LIVE-1796994676324-3",
+    "harvestedAt": "2026-12-11T13:11:16.324Z"
   }
 ]
