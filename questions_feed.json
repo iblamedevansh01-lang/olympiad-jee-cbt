@@ -1630,5 +1630,39 @@
     "sol": "Hexatriene has 6π electrons (4n+2 system where n=1). Under thermal conditions, (4n+2) electron systems undergo electrocyclic ring opening/closure via a disrotatory pathway to maintain conservation of orbital symmetry.",
     "id": "LIVE-1796950917745-3",
     "harvestedAt": "2026-12-11T01:01:57.745Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Electrochemistry",
+    "q": "A concentration cell is constructed using two silver electrodes: Ag(s) | Ag<sup>+</sup> (0.001 M) || Ag<sup>+</sup> (x M) | Ag(s). If the measured cell potential is 0.177 V at 298 K, calculate the integer value of x given that 2.303 RT / F = 0.059.",
+    "opts": [],
+    "ans": 1,
+    "sol": "Using the Nernst equation for concentration cells, E = (0.059 / n) log([Ag<sup>+</sup>]<sub>cathode</sub> / [Ag<sup>+</sup>]<sub>anode</sub>). Here n = 1, E = 0.177 V. Thus 0.177 = 0.059 log(x / 0.001), which gives log(x / 0.001) = 3. Therefore, x / 0.001 = 1000, yielding x = 1 M.",
+    "id": "LIVE-1796974040549-1",
+    "harvestedAt": "2026-12-11T07:27:20.549Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "MCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Coordination Chemistry",
+    "q": "Which of the following octahedral coordination complexes are expected to exhibit a non-zero Crystal Field Stabilization Energy (CFSE) in terms of &Delta;<sub>o</sub>, ignoring pairing energy?",
+    "opts": [
+      "[Ti(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup>",
+      "[Mn(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> (high spin)",
+      "[Zn(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup>",
+      "[Co(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup> (low spin)"
+    ],
+    "ans": [
+      0,
+      3
+    ],
+    "sol": "Ti<sup>3+</sup> is d<sup>1</sup> (CFSE = -0.4 &Delta;<sub>o</sub>). High spin Mn<sup>2+</sup> is d<sup>5</sup> with symmetrical t<sub>2g</sub><sup>3</sup>e<sub>g</sub><sup>2</sup>, giving CFSE = 0. Zn<sup>2+</sup> is d<sup>10</sup> (CFSE = 0). Low spin Co<sup>3+</sup> is d<sup>6</sup> with t<sub>2g</sub><sup>6</sup> (CFSE = -2.4 &Delta;<sub>o</sub>).",
+    "id": "LIVE-1796974040549-2",
+    "harvestedAt": "2026-12-11T07:27:20.549Z"
   }
 ]
