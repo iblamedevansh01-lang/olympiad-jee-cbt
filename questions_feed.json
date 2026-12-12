@@ -1731,5 +1731,36 @@
     "sol": "The characteristic equation is Ls² + Rs + (1/C) = 0. With R = 2√(L/C), discriminant Δ = R² - 4(L/C) = 0, giving critical damping with equal roots s = -R/(2L) = -√(1/LC). The general solution for critically damped harmonic oscillator is q(t) = (A + Bt)e<sup>-st</sup>. Using initial conditions q(0) = q<sub>0</sub> and q'(0) = 0 yields q(t) = q<sub>0</sub>(1 + t√(1/LC)) e<sup>-t√(1/LC)</sup>.",
     "id": "LIVE-1797015571874-1",
     "harvestedAt": "2026-12-11T18:59:31.874Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Consecutive first-order kinetics",
+    "q": "Consider a consecutive first-order reaction sequence A → B → C with rate constants k<sub>1</sub> and k<sub>2</sub> respectively. If k<sub>1</sub> = 2.0 × 10<sup>-2</sup> s<sup>-1</sup> and k<sub>2</sub> = 1.0 × 10<sup>-2</sup> s<sup>-1</sup>, at what time t (in seconds) does the intermediate B reach its maximum concentration?",
+    "opts": [
+      "t = ln(2) × 100",
+      "t = ln(3) × 100",
+      "t = 50 ln(2)",
+      "t = 200 ln(2)"
+    ],
+    "ans": 0,
+    "sol": "The time for maximum intermediate concentration is given by t<sub>max</sub> = [ln(k<sub>2</sub>/k<sub>1</sub>)] / (k<sub>2</sub> - k<sub>1</sub>). Substituting the values, k<sub>2</sub>/k<sub>1</sub> = 0.5, thus t<sub>max</sub> = ln(2) / 0.01 = 100 ln(2) seconds.",
+    "id": "LIVE-1797037423983-1",
+    "harvestedAt": "2026-12-12T01:03:43.983Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Olympiad",
+    "topic": "Nernst-Ksp concentration cells",
+    "q": "A concentration cell is constructed using two silver electrodes. Electrode I dips into a saturated solution of AgCl (K<sub>sp</sub> = 1.8 × 10<sup>-10</sup>), and Electrode II dips into a 0.01 M AgNO<sub>3</sub> solution. At 298 K, if the measured cell potential is X × 10<sup>-2</sup> V, find the integer value of X. (Take 2.303 RT/F = 0.06 V, log(1.8) = 0.255)",
+    "opts": [],
+    "ans": 17,
+    "sol": "For the concentration cell, E = (0.06 / 1) log([Ag<sup>+</sup>]<sub>II</sub> / [Ag<sup>+</sup>]<sub>I</sub>). [Ag<sup>+</sup>]<sub>I</sub> = √(K<sub>sp</sub>) = √1.8 × 10<sup>-5</sup> = 1.34 × 10<sup>-5</sup> M. [Ag<sup>+</sup>]<sub>II</sub> = 0.01 M. E = 0.06 × log(0.01 / 1.34 × 10<sup>-5</sup>) = 0.06 × log(746.2) = 0.06 × 2.87 = 0.172 V = 17.2 × 10<sup>-2</sup> V. Thus X = 17.",
+    "id": "LIVE-1797037423984-2",
+    "harvestedAt": "2026-12-12T01:03:43.984Z"
   }
 ]
