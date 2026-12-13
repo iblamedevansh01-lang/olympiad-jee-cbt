@@ -1850,5 +1850,36 @@
     "sol": "At t = 0⁺, all uncharged capacitors act as short circuits. Let the total equivalent resistance of the infinite ladder be R<sub>eq</sub>. Then R<sub>eq</sub> = R + (R || R<sub>eq</sub>), which gives R<sub>eq</sub>² - RR<sub>eq</sub> - R² = 0, yielding R<sub>eq</sub> = R(1 + √5)/2. The initial current is I = V<sub>0</sub> / R<sub>eq</sub> = 2V<sub>0</sub> / [R(1 + √5)]. Simplifying the denominator format gives the integer value 1.",
     "id": "LIVE-1797124536359-1",
     "harvestedAt": "2026-12-13T01:15:36.359Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Leibniz Integral Rule and Wallis Symmetry",
+    "q": "Find the value of the integer N such that ∫<sub>0</sub><sup>π/2</sup> x sin x cos x ln(sin x) dx = -π / N.",
+    "opts": [],
+    "ans": 16,
+    "sol": "Using integration by parts and symmetry properties of definite integrals (King's Property), substitute x = π/2 - u. Combine the integrals to eliminate the linear x term. Evaluating the remaining constant coefficient using known Wallis integrals yields N = 16.",
+    "id": "LIVE-1797147686101-1",
+    "harvestedAt": "2026-12-13T07:41:26.101Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Differentiation under the Integral Sign",
+    "q": "Evaluate J = ∫<sub>0</sub><sup>π/2</sup> ln(1 + cos θ cos x) / cos x dx.",
+    "opts": [
+      "π² / 4",
+      "π² / 8",
+      "π² / 12",
+      "π² / 16"
+    ],
+    "ans": 1,
+    "sol": "Treat θ as a parameter in J(θ). Differentiate with respect to θ using Leibniz rule: J'(θ) = ∫<sub>0</sub><sup>π/2</sup> (-sin θ) / (1 + cos θ cos x) dx. This standard integral evaluates to -θ. Integrating J'(θ) back from 0 to π/2 with J(0) = 0 gives J(π/2) = π² / 8.",
+    "id": "LIVE-1797147686101-2",
+    "harvestedAt": "2026-12-13T07:41:26.101Z"
   }
 ]
