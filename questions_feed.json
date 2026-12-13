@@ -1916,5 +1916,36 @@
     "sol": "The cell potential is given by E = (0.059 / n) log([Cl<sup>-</sup>]<sub>left</sub> / [Cl<sup>-</sup>]<sub>right</sub>) because [Ag<sup>+</sup>] = K<sub>sp</sub> / [Cl<sup>-</sup>]. Here [Cl<sup>-</sup>]<sub>left</sub> = 0.01 M and [Cl<sup>-</sup>]<sub>right</sub> = 10<sup>-4</sup> M. Thus E = 0.059 log(0.01 / 10<sup>-4</sup>) = 0.059 log(100) = 0.118 V = 118 mV.",
     "id": "LIVE-1797166514394-2",
     "harvestedAt": "2026-12-13T12:55:14.394Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Wallis and King Property Integration",
+    "q": "Evaluate the exact value of 100 × (2/π) ∫<sub>0</sub><sup>π/2</sup> (sin<sup>4</sup> x)/(sin<sup>4</sup> x + cos<sup>4</sup> x) dx.",
+    "opts": [],
+    "ans": 50,
+    "sol": "Using King's property ∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>a</sub><sup>b</sup> f(a+b-x) dx, let I = ∫<sub>0</sub><sup>π/2</sup> (sin<sup>4</sup> x)/(sin<sup>4</sup> x + cos<sup>4</sup> x) dx. Replacing x with π/2 - x gives I = ∫<sub>0</sub><sup>π/2</sup> (cos<sup>4</sup> x)/(cos<sup>4</sup> x + sin<sup>4</sup> x) dx. Adding both expressions yields 2I = ∫<sub>0</sub><sup>π/2</sup> 1 dx = π/2, so I = π/4. Thus (2/π)I = 1/2. Multiplying by 100 gives 50.",
+    "id": "LIVE-1797188109591-1",
+    "harvestedAt": "2026-12-13T18:55:09.591Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Parametric Integration",
+    "q": "Let I(α) = ∫<sub>0</sub><sup>π</sup> ln(1 - 2α cos x + α<sup>2</sup>) dx for |α| < 1. The value of I(α) is equal to:",
+    "opts": [
+      "0",
+      "π ln(|α|)",
+      "2π ln(|α|)",
+      "π ln(1 + α²)"
+    ],
+    "ans": 0,
+    "sol": "Differentiate under the integral sign with respect to α: I'(α) = ∫<sub>0</sub><sup>π</sup> (-2 cos x + 2α)/(1 - 2α cos x + α<sup>2</sup>) dx. Using complex variable substitution or standard Fourier series for log term, the integral evaluates to 0 for |α| < 1 because the positive and negative logarithmic potential parts cancel out symmetrically over [0, π]. Thus I(α) is constant. Since I(0) = 0, I(α) = 0.",
+    "id": "LIVE-1797188109592-2",
+    "harvestedAt": "2026-12-13T18:55:09.592Z"
   }
 ]
