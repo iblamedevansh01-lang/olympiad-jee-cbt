@@ -2089,5 +2089,36 @@
     "sol": "For d<sup>6</sup> low-spin, CFSE = 6(-0.4)&Delta;<sub>o</sub> = -2.4&Delta;<sub>o</sub> (diamagnetic). For d<sup>4</sup> high-spin, CFSE = 3(-0.4)&Delta;<sub>o</sub> + 1(0.6)&Delta;<sub>o</sub> = -0.6&Delta;<sub>o</sub>. d<sup>9</sup> has e<sub>g</sub><sup>3</sup> configuration, causing strong Jahn-Teller distortion.",
     "id": "LIVE-1797255255837-2",
     "harvestedAt": "2026-12-14T13:34:15.837Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP and Bromonium Ring Opening",
+    "q": "Treatment of trans-2-phenylcyclohexyl p-toluenesulfonate with NaBr in acetone yields a single, optically active bromo compound via neighboring group participation (NGP). Which of the following best describes the stereochemical outcome and regiochemistry of the major product?",
+    "opts": [
+      "1-bromo-2-phenylcyclohexane formed with inversion of configuration at both stereocenters via a phenyl-bridged intermediate.",
+      "cis-1-bromo-2-phenylcyclohexane formed with retention of configuration at C1 and inversion at C2 via a cyclic phenonium ion intermediate.",
+      "trans-1-bromo-2-phenylcyclohexane formed via direct SN2 displacement with complete inversion.",
+      "A racemic mixture of cis-1-bromo-2-phenylcyclohexane formed via an open carbocation intermediate."
+    ],
+    "ans": 1,
+    "sol": "The phenyl group participates via NGP (phenonium ion intermediate), followed by backside attack of Br<sup>-</sup> at the benzylic carbon, resulting in overall net retention of configuration at C1 and inversion at C2, yielding cis-1-bromo-2-phenylcyclohexane enantioselectively.",
+    "id": "LIVE-1797275425803-1",
+    "harvestedAt": "2026-12-14T19:10:25.803Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Woodward-Hoffmann Electrocyclizations",
+    "q": "A conjugated tetraene undergoes a thermal electrocyclic ring closure to form a cyclooctatriene derivative. According to Woodward-Hoffmann rules, what is the total number of π-electrons involved in this thermally induced pericyclic reaction?",
+    "opts": [],
+    "ans": 8,
+    "sol": "Thermal electrocyclization of a tetraene involves 8 π-electrons. For a 4n system thermally (n=2, 4n=8), the reaction proceeds via conrotatory stereochemistry involving 8 π-electrons.",
+    "id": "LIVE-1797275425803-2",
+    "harvestedAt": "2026-12-14T19:10:25.803Z"
   }
 ]
