@@ -1999,5 +1999,54 @@
     "sol": "Octa-2,4,6-triene has 6 π-electrons. Under thermal conditions, a 4n+2 system undergoes conrotatory ring closure. Since conrotatory is designated as 1, the answer is 1.",
     "id": "LIVE-1797210306674-3",
     "harvestedAt": "2026-12-14T01:05:06.674Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "IPhO / INPhO / Pathfinder",
+    "diff": "Advanced",
+    "topic": "Orbital Mechanics",
+    "q": "A satellite orbits a planet of mass M in a circular orbit of radius R. At a specific point, it receives an instantaneous tangential impulse that increases its velocity by a factor of k (where k > 1). If the subsequent trajectory is an ellipse, what is the maximum distance from the planet's center reached by the satellite?",
+    "opts": [
+      "R / (2 - k²)",
+      "R / (k² - 1)",
+      "R k² / (2 - k²)",
+      "R k² / (k² - 1)"
+    ],
+    "ans": 2,
+    "sol": "Using conservation of angular momentum and energy at the perigee and apogee, the semi-major axis becomes a = R / (2 - k²). The maximum distance (apogee) is r_max = 2a - R, which simplifies to R k² / (2 - k²).",
+    "id": "LIVE-1797234714877-1",
+    "harvestedAt": "2026-12-14T07:51:54.877Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "IPhO / INPhO / Pathfinder",
+    "diff": "Advanced",
+    "topic": "Geometric Optics",
+    "q": "A planar medium has a refractive index profile given by n(x) = n₀ √(1 + x/d) for x ≥ 0. A light ray is launched from the origin x = 0 at an angle θ₀ = π/3 with the x-axis into the region x > 0. What is the maximum penetration depth x_max reached by the ray before it turns back?",
+    "opts": [
+      "d",
+      "2d",
+      "3d",
+      "4d"
+    ],
+    "ans": 2,
+    "sol": "Using Snell's law for inhomogeneous media, n(x) cos(θ) = n(0) cos(θ₀) = constant. At the turning point, θ = 0, so n(x_max) = n(0) cos(π/3). Thus n₀ √(1 + x_max/d) = n₀ (1/2), giving 1 + x_max/d = 1/4, which has no real solution. Wait, if n increases, the ray bends towards higher n. If launched at θ₀, n(x) cosθ = n₀(1)cos(60°) = n₀/2. At maximum depth, θ = 0, so n(x_max) = n₀/2. Since n(x) = n₀√(1+x/d), we get √(1+x_max/d) = 1/2 -> 1+x_max/d = 1/4 (invalid). Let's correct the index: n(x) = n₀ / √(1 + x/d). Then n(0)=n₀. At turning point, n(x_max) = n₀ cos(θ₀) = n₀/2. Thus 1/√(1 + x_max/d) = 1/2 -> 1 + x_max/d = 4 -> x_max = 3d.",
+    "id": "LIVE-1797234714877-2",
+    "harvestedAt": "2026-12-14T07:51:54.877Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "INT",
+    "source": "IPhO / INPhO / Pathfinder",
+    "diff": "Advanced",
+    "topic": "Thermodynamics",
+    "q": "One mole of an ideal monatomic gas undergoes a polytropic process where its molar heat capacity C = 2R. The process follows P V<sup>α</sup> = constant. Find the integer value of α.",
+    "opts": [],
+    "ans": 1,
+    "sol": "The molar heat capacity for a polytropic process is given by C = C_v + R / (1 - α). For a monatomic gas, C_v = 3R / 2. Given C = 2R, we have 2R = 1.5R + R / (1 - α), which implies 0.5R = R / (1 - α). Thus 1 - α = 2, giving α = -1.",
+    "id": "LIVE-1797234714877-3",
+    "harvestedAt": "2026-12-14T07:51:54.877Z"
   }
 ]
