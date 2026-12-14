@@ -2048,5 +2048,46 @@
     "sol": "The molar heat capacity for a polytropic process is given by C = C_v + R / (1 - α). For a monatomic gas, C_v = 3R / 2. Given C = 2R, we have 2R = 1.5R + R / (1 - α), which implies 0.5R = R / (1 - α). Thus 1 - α = 2, giving α = -1.",
     "id": "LIVE-1797234714877-3",
     "harvestedAt": "2026-12-14T07:51:54.877Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Chemical Kinetics",
+    "q": "Consider a consecutive irreversible first-order reaction sequence A &rarr; B &rarr; C with rate constants k<sub>1</sub> and k<sub>2</sub> respectively, where k<sub>1</sub> = 2.0 &times; 10<sup>-3</sup> s<sup>-1</sup> and k<sub>2</sub> = 1.0 &times; 10<sup>-3</sup> s<sup>-1</sup>. If pure A is initially introduced at concentration A<sub>0</sub>, at what time t (in seconds) does the concentration of intermediate B reach its absolute maximum?",
+    "opts": [
+      "t = 693 s",
+      "t = 450 s",
+      "t = 1000 s",
+      "t = 300 s"
+    ],
+    "ans": 0,
+    "sol": "The time for maximum concentration of intermediate B in consecutive first-order reactions is given by t<sub>max</sub> = ln(k<sub>1</sub>/k<sub>2</sub>) / (k<sub>1</sub> - k<sub>2</sub>). Substituting the values: ln(2) / (1.0 &times; 10<sup>-3</sup>) = 0.693 / 1.0 &times; 10<sup>-3</sup> = 693 s.",
+    "id": "LIVE-1797255255837-1",
+    "harvestedAt": "2026-12-14T13:34:15.837Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "MCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Coordination Compounds",
+    "q": "Which of the following statements are correct regarding the Crystal Field Stabilization Energy (CFSE) and magnetic properties of high-spin and low-spin octahedral d-transition metal complexes?",
+    "opts": [
+      "A d<sup>6</sup> metal ion in a strong ligand field forms a diamagnetic low-spin complex with CFSE = -2.4 &Delta;<sub>o</sub>.",
+      "A d<sup>4</sup> metal ion in a weak ligand field forms a paramagnetic high-spin complex with CFSE = -0.6 &Delta;<sub>o</sub>.",
+      "CFSE depends directly on the pairing energy P and crystal field splitting parameter &Delta;<sub>o</sub>.",
+      "A d<sup>9</sup> octahedral complex always exhibits significant Jahn-Teller distortion."
+    ],
+    "ans": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sol": "For d<sup>6</sup> low-spin, CFSE = 6(-0.4)&Delta;<sub>o</sub> = -2.4&Delta;<sub>o</sub> (diamagnetic). For d<sup>4</sup> high-spin, CFSE = 3(-0.4)&Delta;<sub>o</sub> + 1(0.6)&Delta;<sub>o</sub> = -0.6&Delta;<sub>o</sub>. d<sup>9</sup> has e<sub>g</sub><sup>3</sup> configuration, causing strong Jahn-Teller distortion.",
+    "id": "LIVE-1797255255837-2",
+    "harvestedAt": "2026-12-14T13:34:15.837Z"
   }
 ]
