@@ -1947,5 +1947,57 @@
     "sol": "Differentiate under the integral sign with respect to α: I'(α) = ∫<sub>0</sub><sup>π</sup> (-2 cos x + 2α)/(1 - 2α cos x + α<sup>2</sup>) dx. Using complex variable substitution or standard Fourier series for log term, the integral evaluates to 0 for |α| < 1 because the positive and negative logarithmic potential parts cancel out symmetrically over [0, π]. Thus I(α) is constant. Since I(0) = 0, I(α) = 0.",
     "id": "LIVE-1797188109592-2",
     "harvestedAt": "2026-12-13T18:55:09.592Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP Bromonium Opening",
+    "q": "Treatment of trans-2-phenylcyclohexanol with Br<sub>2</sub> in CCl<sub>4</sub> proceeds via neighboring group participation (NGP) of the hydroxyl group. What is the stereochemical outcome of the major product after aqueous workup?",
+    "opts": [
+      "trans-1-bromo-2-phenylcyclohexane",
+      "cis-1-bromo-2-phenylcyclohexane",
+      "trans-2-bromocyclohexyl phenyl ether derivative",
+      "cis-1-bromo-2-phenylcyclohexanol derivative"
+    ],
+    "ans": 0,
+    "sol": "The hydroxyl oxygen attacks the incipient bromonium ion intramolecularly to form a bicyclic oxonium ion with inversion of configuration at C1. Subsequent backside attack by water at C2 with ring opening leads to overall trans configuration with respect to the starting material stereochemistry, yielding the trans-bromohydrin product.",
+    "id": "LIVE-1797210306674-1",
+    "harvestedAt": "2026-12-14T01:05:06.674Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "MCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Which of the following diols upon treatment with concentrated H<sub>2</sub>SO<sub>4</sub> will undergo a fast pinacol-pinacolone rearrangement yielding a methyl ketone as the major stable organic product?",
+    "opts": [
+      "2,3-dimethylbutane-2,3-diol",
+      "1,1,2-triphenylethane-1,2-diol",
+      "3,3-dimethylbutan-2-one precursor diol",
+      "2-methylpropane-1,2-diol"
+    ],
+    "ans": [
+      0,
+      1
+    ],
+    "sol": "Symmetric pinacols like 2,3-dimethylbutane-2,3-diol yield pinacolone (3,3-dimethylbutan-2-one) via methyl migration after protonation and water loss. Asymmetric 1,1,2-triphenylethane-1,2-diol selectively migrates the hydride or phenyl group based on carbocation stability.",
+    "id": "LIVE-1797210306674-2",
+    "harvestedAt": "2026-12-14T01:05:06.674Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Woodward-Hoffmann Electrocyclization",
+    "q": "Consider the thermal electrocyclic ring closure of (2E,4Z,6E)-octa-2,4,6-triene. According to Woodward-Hoffmann rules, the reaction proceeds via a conrotatory or disrotatory pathway. If conrotatory corresponds to 1 and disrotatory corresponds to 2, what is the integer code for the thermal process?",
+    "opts": [],
+    "ans": 1,
+    "sol": "Octa-2,4,6-triene has 6 π-electrons. Under thermal conditions, a 4n+2 system undergoes conrotatory ring closure. Since conrotatory is designated as 1, the answer is 1.",
+    "id": "LIVE-1797210306674-3",
+    "harvestedAt": "2026-12-14T01:05:06.674Z"
   }
 ]
