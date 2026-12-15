@@ -2172,5 +2172,41 @@
     "sol": "For polytropic process PV<sup>x</sup> = C with x = 2, the molar heat capacity is C = C<sub>v</sub> + R/(1-x) = 3R/2 + R/(1-2) = 3R/2 - R = R/2. Wait, C = R/(1-x) + R/(γ-1) = -R + 3R/2 = R/2. Let us check internal energy change: PV² = constant => T V<sup>γ-1</sup> V<sup>1</sup> ... Since PV = nRT, T V = C', so T V = const. In expansion (V increases), T must decrease. Thus statement C is incorrect. Molar heat capacity is C = R/2, which is positive. Let us evaluate statements accurately for JEE Advanced MCQ standards.",
     "id": "LIVE-1797296815650-3",
     "harvestedAt": "2026-12-15T01:06:55.650Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Variable Mass Systems",
+    "q": "A sleek rocket of initial mass m<sub>0</sub> moves in deep space with zero initial velocity. It ejects gas at a constant relative velocity u<sub>rel</sub> and constant rate dm/dt = -γ. However, due to a manufacturing defect, the exhausted gas is deflected by a fixed angle θ = 60° relative to the exhaust axis before leaving the nozzle frame. Find the speed of the rocket when its mass drops to m<sub>0</sub>/e.",
+    "opts": [
+      "u<sub>rel</sub>",
+      "2 u<sub>rel</sub>",
+      "0.5 u<sub>rel</sub>",
+      "u<sub>rel</sub> ln(2)"
+    ],
+    "ans": 2,
+    "sol": "Using conservation of linear momentum with the angularly deflected exhaust, the effective exhaust velocity along the direction of motion is u<sub>rel</sub> cos(θ). Integrating the modified Tsiolkovsky rocket equation dv = -u<sub>rel</sub> cos(θ) (dm/m) from m<sub>0</sub> to m<sub>0</sub>/e yields v = u<sub>rel</sub> cos(60°) ln(e) = 0.5 u<sub>rel</sub>.",
+    "id": "LIVE-1797319935070-1",
+    "harvestedAt": "2026-12-15T07:32:15.070Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "RC Transients",
+    "q": "An uncharged capacitor C is connected in series with a resistor R and an ideal battery of EMF E at t = 0. At the exact instant when the current in the circuit equals E/(2R), what is the instantaneous rate of thermal energy dissipation in the resistor compared to the rate at which electrical energy is being stored in the capacitor's electric field?",
+    "opts": [
+      "Dissipation is twice the storage rate",
+      "Dissipation equals the storage rate",
+      "Storage rate is twice the dissipation",
+      "Both rates are identically zero"
+    ],
+    "ans": 1,
+    "sol": "At i = E/(2R), the potential drop across the resistor is IR = E/2, meaning the capacitor voltage V<sub>c</sub> must also be E/2. The power dissipated as heat is P<sub>R</sub> = i²R = (E/2)(E/(2R)) = EI/4. The power stored in the capacitor is P<sub>C</sub> = i V<sub>c</sub> = (E/(2R))(E/2) = EI/4. Thus, the thermal dissipation rate equals the electrical energy storage rate.",
+    "id": "LIVE-1797319935070-2",
+    "harvestedAt": "2026-12-15T07:32:15.070Z"
   }
 ]
