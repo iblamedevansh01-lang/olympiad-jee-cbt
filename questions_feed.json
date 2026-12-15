@@ -2239,5 +2239,36 @@
     "sol": "Energy from battery is QV = CV². Final energy in capacitor is (1/2)CV². Heat dissipated is equal to work done minus stored energy, which is (1/2)CV² = 0.5 * 2×10<sup>-6</sup> * 100 = 10<sup>-4</sup> J = 1 × 10<sup>-4</sup> J. Thus integer is 1.",
     "id": "LIVE-1797340613774-2",
     "harvestedAt": "2026-12-15T13:16:53.774Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Functional Equations",
+    "q": "Let f: R → R be a continuous function satisfying f(x + y) = f(x)f(y) for all x, y ∈ R, and f(1) = 2. If ∫<sub>0</sub><sup>2</sup> f(x) dx = (k(2² - 1))/ln(2), find the value of k.",
+    "opts": [
+      "0",
+      "1",
+      "2",
+      "4"
+    ],
+    "ans": 1,
+    "sol": "The functional equation f(x+y)=f(x)f(y) with continuity implies f(x) = a<sup>x</sup> for some a > 0. Since f(1) = 2, we have f(x) = 2<sup>x</sup>. Evaluating the definite integral: ∫<sub>0</sub><sup>2</sup> 2<sup>x</sup> dx = [2<sup>x</sup> / ln(2)]<sub>0</sub><sup>2</sup> = (4 - 1)/ln(2). Thus k = 1.",
+    "id": "LIVE-1797361449448-1",
+    "harvestedAt": "2026-12-15T19:04:09.448Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Roots of Unity",
+    "q": "Let ω be the non-real cube root of unity. Evaluate the product ∏<sub>k=1</sub><sup>2</sup> (1 + ω<sup>k</sup> + ω<sup>2k</sup>).",
+    "opts": [],
+    "ans": 0,
+    "sol": "Since ω is a primitive cube root of unity, ω² + ω + 1 = 0. For k = 1, 1 + ω + ω² = 0. Thus the product for k=1 yields 0, making the entire finite product evaluate to 0.",
+    "id": "LIVE-1797361449449-2",
+    "harvestedAt": "2026-12-15T19:04:09.449Z"
   }
 ]
