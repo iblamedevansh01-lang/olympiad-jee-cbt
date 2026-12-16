@@ -2270,5 +2270,18 @@
     "sol": "Since ω is a primitive cube root of unity, ω² + ω + 1 = 0. For k = 1, 1 + ω + ω² = 0. Thus the product for k=1 yields 0, making the entire finite product evaluate to 0.",
     "id": "LIVE-1797361449449-2",
     "harvestedAt": "2026-12-15T19:04:09.449Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Nernst-Ksp concentration cells",
+    "q": "A concentration cell is constructed using two silver electrodes. Left electrode is immersed in a saturated solution of AgCl (K<sub>sp</sub> = 1.8 × 10<sup>-10</sup>) containing 0.1 M NaCl. Right electrode is immersed in 0.001 M AgNO<sub>3</sub>. Calculate the EMF of the cell in millivolts at 298 K. (Take 2.303 RT/F = 0.059 V, log(1.8) = 0.255). Report the nearest integer.",
+    "opts": [],
+    "ans": 312,
+    "sol": "Left electrode [Ag<sup>+</sup>] = K<sub>sp</sub> / [Cl<sup>-</sup>] = 1.8 × 10<sup>-9</sup> M. Right electrode [Ag<sup>+</sup>] = 10<sup>-3</sup> M. E = 0 - (0.059/1) log(1.8 × 10<sup>-9</sup> / 10<sup>-3</sup>) = -0.059 log(1.8 × 10<sup>-6</sup>) = 312 mV.",
+    "id": "LIVE-1797382388575-1",
+    "harvestedAt": "2026-12-16T00:53:08.575Z"
   }
 ]
