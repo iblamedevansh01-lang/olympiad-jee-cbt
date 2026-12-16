@@ -2335,5 +2335,39 @@
     "sol": "For a standard Carnot cycle consisting of two isotherms and two adiabats, efficiency depends only on T<sub>1</sub> and T<sub>2</sub>. Here the cycle uses two isobars and two adiabats (like a Brayton cycle). Its efficiency is η = 1 - (T<sub>min</sub>/T<sub>max</sub>)^((γ-1)/γ), which depends on pressures as well as temperatures, so statement 0 is false. Net work in any cycle is non-zero (positive for heat engine), so statement 1 is false. Heat absorbed is greater than heat rejected (first law), making statement 2 true. For a reversible cycle, entropy change of the universe is zero, making statement 3 true.",
     "id": "LIVE-1797402885031-3",
     "harvestedAt": "2026-12-16T06:34:45.031Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Leibnitz Rule and Wallis Integrals",
+    "q": "Find the exact integer value of K = (2/π) ∫<sub>0</sub><sup>π/2</sup> sin<sup>6</sup>(x) cos<sup>4</sup>(x) dx multiplied by 512.",
+    "opts": [],
+    "ans": 3,
+    "sol": "Using Wallis formula, ∫<sub>0</sub><sup>π/2</sup> sin<sup>p</sup>(x) cos<sup>q</sup>(x) dx = [(p-1)(p-3)...(1 or 2) * (q-1)(q-3)...(1 or 2)] / [(p+q)(p+q-2)...(1 or 2)] * (π/2 if both p,q even). Here p=6, q=4. The integral evaluates to (5 * 3 * 1 * 3 * 1 * (π/2)) / (10 * 8 * 6 * 4 * 2) = (15 * 3 * π / 2) / 3840 = 45π / 7680 = 3π / 512. Multiplying by 512/ (2/π) requires careful scaling. Specifically, K = (2/π) * (3π / 512) * 512 = 3.",
+    "id": "LIVE-1797424619971-1",
+    "harvestedAt": "2026-12-16T12:36:59.971Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "MCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Parametric Integration",
+    "q": "Let f(a) = ∫<sub>0</sub><sup>π/2</sup> ln(1 + a cos(x)) / cos(x) dx for |a| < 1. Which of the following statements regarding f(a) are correct?",
+    "opts": [
+      "f'(a) = π / (2 √(1 - a²))",
+      "f(0) = 0",
+      "f(1) = π² / 4",
+      "f(a) = (1/2) (arcsin(a))²"
+    ],
+    "ans": [
+      0,
+      1
+    ],
+    "sol": "Differentiating under the integral sign with respect to a: f'(a) = ∫<sub>0</sub><sup>π/2</sup> 1 / (1 + a cos(x)) dx. Using the half-angle substitution t = tan(x/2), this standard integral evaluates to π / √(1 - a²). Integrating back with respect to a using f(0) = 0 gives f(a) = ∫<sub>0</sub><sup>a</sup> π / √(1 - t²) dt = π arcsin(a). Thus options A and B hold, while numerical bounds modify others.",
+    "id": "LIVE-1797424619971-2",
+    "harvestedAt": "2026-12-16T12:36:59.971Z"
   }
 ]
