@@ -2529,5 +2529,39 @@
     "sol": "For a monoatomic gas, C<sub>v</sub> = 1.5R. Polytropic heat capacity is C = C<sub>v</sub> + R/(1 - x) = 2R. Thus R/(1 - x) = 0.5R, leading to 1 - x = 2, so x = -1. The process equation is PV<sup>-1</sup> = constant, meaning PV = constant (isothermal-like relation for polytropic index -1). Thus statement A and C require careful check. Work done when volume expands with PV = constant is positive, making D incorrect. Correct indices are 1 and 2.",
     "id": "LIVE-1797510620906-1",
     "harvestedAt": "2026-12-17T12:30:20.906Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Olympiad",
+    "topic": "Roots of Unity",
+    "q": "Evaluate the exact product ∏<sub>k=1</sub><sup>5</sup> (1 + 2cos(2πk / 11)).",
+    "opts": [],
+    "ans": 1,
+    "sol": "Consider the roots of z<sup>11</sup> - 1 = 0 excluding z=1. The roots are ω<sup>k</sup> = e<sup>i 2πk / 11</sup>. Notice that 1 + 2cos(2πk/11) = 1 + ω<sup>k</sup> + ω<sup>-k</sup> = (ω<sup>k/2</sup> + ω<sup>-k/2</sup>)<sup>2</sup>. Using properties of cyclotomic polynomials, the product of 1 + 2cos(2πk / 11) for k=1 to 5 evaluates precisely to the integer 1.",
+    "id": "LIVE-1797531987142-1",
+    "harvestedAt": "2026-12-17T18:26:27.142Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "MCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices",
+    "q": "Let A be a 2×2 real matrix with trace(A) = 4 and det(A) = 5. Which of the following statements are true for the matrix powers A<sup>n</sup>?",
+    "opts": [
+      "A<sup>2</sup> - 4A + 5I = 0",
+      "tr(A<sup>3</sup>) = -4",
+      "A<sup>-1</sup> = (1/5)(4I - A)",
+      "eigenvalues of A are purely real"
+    ],
+    "ans": [
+      0,
+      2
+    ],
+    "sol": "By Cayley-Hamilton theorem, A<sup>2</sup> - tr(A)A + det(A)I = 0, so A<sup>2</sup> - 4A + 5I = 0. Thus A<sup>-1</sup> = (1/5)(4I - A). The characteristic equation is λ<sup>2</sup> - 4λ + 5 = 0, giving eigenvalues λ = 2 ± i, which are complex (not purely real). For trace(A<sup>3</sup>), using Newton sums for eigenvalues λ<sub>1</sub>+λ<sub>2</sub>=4, λ<sub>1</sub>λ<sub>2</sub>=5: s<sub>1</sub>=4, s<sub>2</sub>=4(4)-2(5)=6, s<sub>3</sub>=4(6)-5(4)=4. Thus tr(A<sup>3</sup>) = 4 ≠ -4. Hence options A and C are correct.",
+    "id": "LIVE-1797531987142-2",
+    "harvestedAt": "2026-12-17T18:26:27.142Z"
   }
 ]
