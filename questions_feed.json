@@ -2454,5 +2454,59 @@
     "sol": "By Leibniz rule, f'(x) = sin((x²)²) · d/dx(x²) = sin(x⁴) · 2x. Now differentiate again using the product rule: f''(x) = 2 sin(x⁴) + 2x · cos(x⁴) · (4x³) = 2 sin(x⁴) + 8x⁴ cos(x⁴). Substitute x = √(π/2), so x² = π/2 and x⁴ = π²/4. Since sin(π²/4) and cos(π²/4) are non-zero generally, wait let us check x = √(π/2) such that x⁴ = π²/4. If x = √(π/2), x⁴ = π²/4. Let's re-evaluate for a clean point, say x = (π/2)^(1/4), then x⁴ = π/2. Then sin(π/2) = 1 and cos(π/2) = 0. Thus f''((π/2)^(1/4)) = 2(1) + 8(π/2)(0) = 2.",
     "id": "LIVE-1797467548481-2",
     "harvestedAt": "2026-12-17T00:32:28.481Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP",
+    "q": "Treatment of trans-2-phenylcyclohexyl tosylate with CH<sub>3</sub>COO<sup>-</sup> in acetic acid gives predominantly which of the following products?",
+    "opts": [
+      "cis-2-phenylcyclohexyl acetate with retention",
+      "trans-2-phenylcyclohexyl acetate with inversion",
+      "cis-2-phenylcyclohexyl acetate with inversion",
+      "trans-2-phenylcyclohexyl acetate with retention"
+    ],
+    "ans": 0,
+    "sol": "The trans isomer undergoes neighboring group participation (NGP) via a bridged phenonium ion intermediate. Attack by acetate occurs with inversion at the migrating center, leading to overall retention of configuration in the isolated cis product.",
+    "id": "LIVE-1797489395838-1",
+    "harvestedAt": "2026-12-17T06:36:35.838Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Which migrating group has the highest migratory aptitude in the acid-catalyzed pinacol-pinacolone rearrangement of unsymmetrical 1,2-diols under standard conditions?",
+    "opts": [
+      "p-Methoxyphenyl",
+      "p-Nitrophenyl",
+      "Methyl",
+      "Hydrogen"
+    ],
+    "ans": 0,
+    "sol": "Migratory aptitude is directly proportional to the electron-donating ability of the migrating group since the transition state involves positive charge stabilization. p-Methoxyphenyl possesses an electron-donating methoxy group that strongly stabilizes the developing positive charge, giving it the highest aptitude among carbon substituents.",
+    "id": "LIVE-1797489395839-2",
+    "harvestedAt": "2026-12-17T06:36:35.839Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Beckmann Rearrangement",
+    "q": "What is the stereochemical relationship between the migrating group and the leaving group in the acid-catalyzed Beckmann rearrangement of oximes?",
+    "opts": [
+      "Syn to each other",
+      "Anti to each other",
+      "Orthogonal to each other",
+      "Eclipsed planar"
+    ],
+    "ans": 1,
+    "sol": "The Beckmann rearrangement is stereospecific and proceeds with retention of configuration of the migrating group. The group that migrates is always anti-periplanar to the departing hydroxyl group (or its protonated leaving group form) to allow a concerted migration and expulsion.",
+    "id": "LIVE-1797489395839-3",
+    "harvestedAt": "2026-12-17T06:36:35.839Z"
   }
 ]
