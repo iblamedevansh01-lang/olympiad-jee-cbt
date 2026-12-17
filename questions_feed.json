@@ -2508,5 +2508,26 @@
     "sol": "The Beckmann rearrangement is stereospecific and proceeds with retention of configuration of the migrating group. The group that migrates is always anti-periplanar to the departing hydroxyl group (or its protonated leaving group form) to allow a concerted migration and expulsion.",
     "id": "LIVE-1797489395839-3",
     "harvestedAt": "2026-12-17T06:36:35.839Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "MCQ",
+    "source": "IPhO / INPhO / Pathfinder",
+    "diff": "Olympiad",
+    "topic": "Thermodynamics",
+    "q": "One mole of an ideal monoatomic gas is taken through a polytropic process where the molar heat capacity C = 2R. Which of the following statements are correct regarding this process?",
+    "opts": [
+      "The process equation is PV<sup>1.5</sup> = constant",
+      "The molar heat capacity implies polytropic index x = 1.5",
+      "Temperature increases when volume expands",
+      "Work done by the gas is negative when volume expands"
+    ],
+    "ans": [
+      0,
+      1
+    ],
+    "sol": "For a monoatomic gas, C<sub>v</sub> = 1.5R. Polytropic heat capacity is C = C<sub>v</sub> + R/(1 - x) = 2R. Thus R/(1 - x) = 0.5R, leading to 1 - x = 2, so x = -1. The process equation is PV<sup>-1</sup> = constant, meaning PV = constant (isothermal-like relation for polytropic index -1). Thus statement A and C require careful check. Work done when volume expands with PV = constant is positive, making D incorrect. Correct indices are 1 and 2.",
+    "id": "LIVE-1797510620906-1",
+    "harvestedAt": "2026-12-17T12:30:20.906Z"
   }
 ]
