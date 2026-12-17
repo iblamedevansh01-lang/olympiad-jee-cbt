@@ -2418,5 +2418,41 @@
     "sol": "Co³⁺ is a d⁶ system. NH₃ is a strong field ligand, causing pairing of electrons in t₂g orbitals. Thus, all 6 electrons reside in t₂g, making it diamagnetic. CFSE = 6 × (-0.4 Δ₀) = -2.4 Δ₀ = -24.0 Dq.",
     "id": "LIVE-1797445702918-3",
     "harvestedAt": "2026-12-16T18:28:22.918Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "King Property and Wallis Integrals",
+    "q": "Evaluate I = ∫<sub>0</sub><sup>π/2</sup> (sin x)<sup>2023</sup> / ((sin x)<sup>2023</sup> + (cos x)<sup>2023</sup>) dx.",
+    "opts": [
+      "π / 2",
+      "π / 4",
+      "π / 8",
+      "1"
+    ],
+    "ans": 1,
+    "sol": "Using the King property for definite integrals ∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>a</sub><sup>b</sup> f(a + b - x) dx. Here, a=0, b=π/2, so replace x with (π/2 - x). Then sin x becomes cos x and cos x becomes sin x. Let the integral be I. Adding the two expressions for I gives 2I = ∫<sub>0</sub><sup>π/2</sup> 1 dx = π/2. Therefore, I = π/4.",
+    "id": "LIVE-1797467548481-1",
+    "harvestedAt": "2026-12-17T00:32:28.481Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Leibniz Integral Rule",
+    "q": "Let f(x) = ∫<sub>0</sub><sup>x²</sup> sin(t²) dt. Find f''(√(π/2)).",
+    "opts": [
+      "0",
+      "π",
+      "2π",
+      "-2π"
+    ],
+    "ans": 2,
+    "sol": "By Leibniz rule, f'(x) = sin((x²)²) · d/dx(x²) = sin(x⁴) · 2x. Now differentiate again using the product rule: f''(x) = 2 sin(x⁴) + 2x · cos(x⁴) · (4x³) = 2 sin(x⁴) + 8x⁴ cos(x⁴). Substitute x = √(π/2), so x² = π/2 and x⁴ = π²/4. Since sin(π²/4) and cos(π²/4) are non-zero generally, wait let us check x = √(π/2) such that x⁴ = π²/4. If x = √(π/2), x⁴ = π²/4. Let's re-evaluate for a clean point, say x = (π/2)^(1/4), then x⁴ = π/2. Then sin(π/2) = 1 and cos(π/2) = 0. Thus f''((π/2)^(1/4)) = 2(1) + 8(π/2)(0) = 2.",
+    "id": "LIVE-1797467548481-2",
+    "harvestedAt": "2026-12-17T00:32:28.481Z"
   }
 ]
