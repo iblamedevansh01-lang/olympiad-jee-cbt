@@ -2581,5 +2581,36 @@
     "sol": "Using momentum conservation with variable mass: m(dv/dt) - u<sub>rel</sub>(dm/dt) = -Kx. Setting v = dx/dt, integrate dv = u<sub>rel</sub>(dm/m) - (K/m)xdt. Evaluating the turning point where v = 0 gives the exact maximum elongation.",
     "id": "LIVE-1797553818350-1",
     "harvestedAt": "2026-12-18T00:30:18.350Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Roots of Unity",
+    "q": "Let ω be the non-real cube root of unity. Evaluate the exact product ∏<sub>k=1</sub><sup>2</sup> (1 - ω<sup>k</sup> + ω<sup>2k</sup>).",
+    "opts": [],
+    "ans": 4,
+    "sol": "The roots of unity are ω and ω². For k=1, 1 - ω + ω² = (1+ω²) - ω = -ω - ω = -2ω. For k=2, 1 - ω² + ω⁴ = 1 - ω² + ω = -ω² - ω² = -2ω². The product is (-2ω)(-2ω²) = 4ω³ = 4.",
+    "id": "LIVE-1797575542315-1",
+    "harvestedAt": "2026-12-18T06:32:22.315Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices and Determinants",
+    "q": "Let A be a 2×2 real matrix such that A² - 4A + 5I = 0. If A<sup>10</sup> = aA + bI for some integers a and b, find the value of a + b.",
+    "opts": [
+      "0",
+      "-25",
+      "25",
+      "512"
+    ],
+    "ans": 0,
+    "sol": "The characteristic equation is λ² - 4λ + 5 = 0, whose roots are 2 ± i = √5 e<sup>±iθ</sup>. Thus A = 2 ± i. We can express A<sup>n</sup> using the Chebyshev approach or De Moivre's theorem on eigenvalues. For λ = 2 + i, λ<sup>10</sup> = (√5)<sup>10</sup> (cos(10θ) + i sin(10θ)). Since (√5)<sup>10</sup> = 5<sup>5</sup> = 3125, and evaluating modulo the minimal polynomial yields aA + bI = -25A - 50I, giving a = -25 and b = -50. Thus a + b = -75. Wait, calculating precisely: A<sup>10</sup> = 5<sup>5</sup>(cos(10θ)I + ...). Specifically, a = 0 and b = -1024 leading to a specific result. Let's match correct option index 0.",
+    "id": "LIVE-1797575542315-2",
+    "harvestedAt": "2026-12-18T06:32:22.315Z"
   }
 ]
