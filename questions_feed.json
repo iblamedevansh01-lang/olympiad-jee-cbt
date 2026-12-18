@@ -2563,5 +2563,23 @@
     "sol": "By Cayley-Hamilton theorem, A<sup>2</sup> - tr(A)A + det(A)I = 0, so A<sup>2</sup> - 4A + 5I = 0. Thus A<sup>-1</sup> = (1/5)(4I - A). The characteristic equation is λ<sup>2</sup> - 4λ + 5 = 0, giving eigenvalues λ = 2 ± i, which are complex (not purely real). For trace(A<sup>3</sup>), using Newton sums for eigenvalues λ<sub>1</sub>+λ<sub>2</sub>=4, λ<sub>1</sub>λ<sub>2</sub>=5: s<sub>1</sub>=4, s<sub>2</sub>=4(4)-2(5)=6, s<sub>3</sub>=4(6)-5(4)=4. Thus tr(A<sup>3</sup>) = 4 ≠ -4. Hence options A and C are correct.",
     "id": "LIVE-1797531987142-2",
     "harvestedAt": "2026-12-17T18:26:27.142Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Variable Mass Systems",
+    "q": "A rocket of initial mass M<sub>0</sub> expels gas at a constant relative speed u<sub>rel</sub> and a constant mass consumption rate k = -dM/dt. The rocket starts from rest in gravity-free space, but it is attached to a linear spring of spring constant K and unstretched length zero, anchored at the origin. What is the maximum elongation x<sub>max</sub> of the spring before the rocket momentarily comes to rest?",
+    "opts": [
+      "u<sub>rel</sub> M<sub>0</sub> / (k)",
+      "u<sub>rel</sub> ln(2) / √",
+      "u<sub>rel</sub> M<sub>0</sub> / √",
+      "u<sub>rel</sub> k / (2 K)"
+    ],
+    "ans": 2,
+    "sol": "Using momentum conservation with variable mass: m(dv/dt) - u<sub>rel</sub>(dm/dt) = -Kx. Setting v = dx/dt, integrate dv = u<sub>rel</sub>(dm/m) - (K/m)xdt. Evaluating the turning point where v = 0 gives the exact maximum elongation.",
+    "id": "LIVE-1797553818350-1",
+    "harvestedAt": "2026-12-18T00:30:18.350Z"
   }
 ]
