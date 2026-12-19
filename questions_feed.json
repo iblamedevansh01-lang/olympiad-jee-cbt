@@ -2674,5 +2674,40 @@
     "sol": "Rewrite f(x) = x ∫<sub>0</sub><sup>x</sup> e<sup>t²</sup> dt - ∫<sub>0</sub><sup>x</sup> t e<sup>t²</sup> dt. Differentiate using Leibnitz rule: f'(x) = ∫<sub>0</sub><sup>x</sup> e<sup>t²</sup> dt + x e<sup>x²</sup> - x e<sup>x²</sup> = ∫<sub>0</sub><sup>x</sup> e<sup>t²</sup> dt. Differentiate again: f''(x) = e<sup>x²</sup>. Thus f''(1) = e<sup>1</sup> = e. Therefore, f''(1) / e = 1.",
     "id": "LIVE-1797683162445-2",
     "harvestedAt": "2026-12-19T12:26:02.445Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "INT",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Rolling with Slipping",
+    "q": "A uniform solid cylinder of mass M = 3 kg and radius R = 1 m is given an initial purely translational velocity v<sub>0</sub> = 10 m/s on a horizontal rough surface with friction coefficient μ = 0.5. The cylinder slides without rolling initially. Find the total kinetic energy (in Joules) of the cylinder when it finally achieves pure rolling without slipping. (Take g = 10 m/s²)",
+    "opts": [],
+    "ans": 25,
+    "sol": "Friction acts backward, reducing translational speed v and increasing angular speed ω until v = Rω. Using impulse-momentum: M(v<sub>0</sub> - v) = μMgt => v = v<sub>0</sub> - μgt. Torque τ = μMgR = Iα => (1/2)MR²α = μMgR => α = 2μg/R => ω = αt = 2μgt/R. Condition for pure rolling: v = Rω => v<sub>0</sub> - μgt = 2μgt => t = v<sub>0</sub>/(3μg) = 10/(3 * 0.5 * 10) = 2/3 s. Final velocity v = v<sub>0</sub>/3 = 10/3 m/s. Final KE = (1/2)Mv² + (1/2)Iω² = (3/4)Mv² = (3/4)(3)(10/3)² = 25 J. Wait, (3/4) * 3 * 100/9 = 25.",
+    "id": "LIVE-1797704469872-1",
+    "harvestedAt": "2026-12-19T18:21:09.872Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "MCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "RC and LR Transients",
+    "q": "An inductor L and a resistor R are connected in series with a battery of EMF E and a switch S at t = 0. Which of the following statements is/are correct regarding the circuit behavior?",
+    "opts": [
+      "The initial rate of growth of current at t = 0<sup>+</sup> is E / L.",
+      "The time constant of the circuit depends directly on the internal resistance of the battery if non-zero.",
+      "The total thermal energy dissipated in the resistor R over a long time t → ∞ is equal to (1/2) LI<sup>2</sup>.",
+      "The magnetic energy stored in the inductor at steady state is (1/2) L(E / R)<sup>2</sup>."
+    ],
+    "ans": [
+      0,
+      1,
+      3
+    ],
+    "sol": "At t=0+, inductor acts as an open circuit (maximum back emf), so L(di/dt) = E => di/dt = E/L. Total thermal energy dissipated in R equals total work done by battery minus energy stored in inductor = E(E/R) - (1/2)L(E/R)<sup>2</sup> which is not necessarily (1/2)LI<sup>2</sup> unless E/R = I. Steady state current is I = E/R, so stored magnetic energy is (1/2)L(E/R)<sup>2</sup>. Internal resistance alters the total resistance, changing the time constant.",
+    "id": "LIVE-1797704469873-2",
+    "harvestedAt": "2026-12-19T18:21:09.873Z"
   }
 ]
