@@ -2709,5 +2709,54 @@
     "sol": "At t=0+, inductor acts as an open circuit (maximum back emf), so L(di/dt) = E => di/dt = E/L. Total thermal energy dissipated in R equals total work done by battery minus energy stored in inductor = E(E/R) - (1/2)L(E/R)<sup>2</sup> which is not necessarily (1/2)LI<sup>2</sup> unless E/R = I. Steady state current is I = E/R, so stored magnetic energy is (1/2)L(E/R)<sup>2</sup>. Internal resistance alters the total resistance, changing the time constant.",
     "id": "LIVE-1797704469873-2",
     "harvestedAt": "2026-12-19T18:21:09.873Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP",
+    "q": "Treatment of trans-2-phenylcyclohexanol with excess concentrated HBr yields primarily which of the following dibromide stereoisomers due to neighboring group participation and bromonium ring opening?",
+    "opts": [
+      "1,2-dibromocyclohexane (cis isomer)",
+      "(1R, 2R)-1,2-dibromocyclohexane",
+      "(1R, 2S)-1,2-1-bromo-2-phenylcyclohexane",
+      "Racemic 1-bromo-2-phenylcyclohexane via anchimeric assistance"
+    ],
+    "ans": 3,
+    "sol": "The phenyl group participates via NGP (anchimeric assistance) forming a phenonium ion intermediate. Subsequent attack by bromide ion occurs with inversion of configuration at the benzylic carbon, leading to trans stereochemistry overall.",
+    "id": "LIVE-1797726088575-1",
+    "harvestedAt": "2026-12-20T00:21:28.575Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Consider the pinacol rearrangement of 2,3-dimethylbutane-2,3-diol catalyzed by aqueous H<sub>2</sub>SO<sub>4</sub>. If one methyl group is isotopically labeled with <sup>13</sup>C, how many total distinct constitutionally isomeric ketones are formed before and after the 1,2-shift?",
+    "opts": [],
+    "ans": 1,
+    "sol": "Symmetric diol yields pinacolone (3,3-dimethyl-2-butanone) upon migration of a methyl group. Since the starting material is symmetric and methyl migration is identical, only 1 unique constitutional isomer is formed.",
+    "id": "LIVE-1797726088575-2",
+    "harvestedAt": "2026-12-20T00:21:28.575Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Woodward-Hoffmann Electrocyclizations",
+    "q": "Under thermal conditions, the ring-closure of (2E,4Z,6E)-octatetraene to cyclooctatetraene derivative proceeds via which of the following stereochemical pathways according to orbital symmetry rules?",
+    "opts": [
+      "Conrotatory, yielding the trans-isomer",
+      "Disrotatory, yielding the cis-isomer",
+      "Conrotatory, yielding the cis-isomer",
+      "Disrotatory, yielding the trans-isomer"
+    ],
+    "ans": 1,
+    "sol": "An 8π-electron thermal electrocyclic reaction follows conrotatory motion according to Woodward-Hoffmann rules (4n systems are conrotatory thermally). This dictates the stereochemical outcome of the resulting ring-fused product.",
+    "id": "LIVE-1797726088575-3",
+    "harvestedAt": "2026-12-20T00:21:28.575Z"
   }
 ]
