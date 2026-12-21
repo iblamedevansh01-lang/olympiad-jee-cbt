@@ -2921,5 +2921,23 @@
     "sol": "Apply Leibnitz rule to differentiate F(t) with respect to t under the integral sign. F'(t) = ∫<sub>0</sub><sup>π</sup> x e<sup>tx</sup> sin(x) dx. As t → 0, F'(t) = ∫<sub>0</sub><sup>π</sup> x sin(x) dx = π. Integration by parts confirms the result is π, but formatting as integer requires truncation or specific evaluation. Let us consider I = ∫<sub>0</sub><sup>π</sup> x sin(x) dx = π.",
     "id": "LIVE-1797813614846-2",
     "harvestedAt": "2026-12-21T00:40:14.846Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP bromonium ring opening",
+    "q": "Treatment of trans-2-phenylcyclohexyl bromide with aqueous NaOH yields predominantly 2-phenylcyclohexanol. What is the stereochemical outcome due to neighboring group participation (NGP) via a bromonium or phenonium intermediate?",
+    "opts": [
+      "Retention of configuration yielding cis-2-phenylcyclohexanol",
+      "Inversion of configuration yielding cis-2-phenylcyclohexanol",
+      "Retention of configuration yielding trans-2-phenylcyclohexanol",
+      "Inversion of configuration yielding trans-2-phenylcyclohexanol"
+    ],
+    "ans": 2,
+    "sol": "Phenyl participation occurs with retention of configuration in the first step to form a bridged phenonium ion, which is subsequently opened by hydroxide ion with inversion of configuration. The net double inversion results in retention of configuration, yielding trans-2-phenylcyclohexanol.",
+    "id": "LIVE-1797836161837-1",
+    "harvestedAt": "2026-12-21T06:56:01.837Z"
   }
 ]
