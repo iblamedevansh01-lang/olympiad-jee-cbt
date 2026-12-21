@@ -2939,5 +2939,41 @@
     "sol": "Phenyl participation occurs with retention of configuration in the first step to form a bridged phenonium ion, which is subsequently opened by hydroxide ion with inversion of configuration. The net double inversion results in retention of configuration, yielding trans-2-phenylcyclohexanol.",
     "id": "LIVE-1797836161837-1",
     "harvestedAt": "2026-12-21T06:56:01.837Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Variable Mass Systems",
+    "q": "A sleek rocket of initial mass m<sub>0</sub> is fired vertically upwards in a uniform gravitational field g. It ejects gas at a constant relative speed v<sub>rel</sub> and constant mass consumption rate λ = -dm/dt. Due to an internal manufacturing defect, the nozzle is misaligned at an angle θ to the longitudinal axis. Find the maximum velocity attained by the rocket just before it runs out of fuel, assuming total burn time T = m<sub>0</sub>/λ.",
+    "opts": [
+      "v<sub>rel</sub> cosθ ln(2) - gT",
+      "v<sub>rel</sub> secθ ln(m<sub>0</sub>/m<sub>f</sub>) - gT",
+      "v<sub>rel</sub> cosθ ln(m<sub>0</sub>/m<sub>f</sub>) - gT",
+      "v<sub>rel</sub> ln(m<sub>0</sub>/m<sub>f</sub>) - gT cosθ"
+    ],
+    "ans": 2,
+    "sol": "Resolving the thrust vector along the vertical, the effective upward thrust is λ v<sub>rel</sub> cosθ. Applying Newton's second law for variable mass systems: m(dv/dt) = λ v<sub>rel</sub> cosθ - mg. Integrating from t = 0 to T gives v<sub>max</sub> = v<sub>rel</sub> cosθ ln(m<sub>0</sub>/m<sub>f</sub>) - gT.",
+    "id": "LIVE-1797856914463-1",
+    "harvestedAt": "2026-12-21T12:41:54.463Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "RC/LR Transients",
+    "q": "An inductor L and resistor R are connected in series with an ideal battery of emf E. At t = 0, a stray capacitance C is suddenly switched in parallel across the resistor R. Assuming the time constant for LC oscillations is much smaller than L/R, what is the qualitative behavior of the current i(t) immediately after t = 0?",
+    "opts": [
+      "Monotonically increases to E/R without oscillations",
+      "Underdamped high-frequency oscillations superimposed on the standard LR growth curve",
+      "Abruptly jumps to infinity due to capacitive short",
+      "Remains strictly zero for all t < L/R"
+    ],
+    "ans": 1,
+    "sol": "The sudden introduction of a parallel capacitor across R creates a local LC loop that couples with the main LR circuit. The system's characteristic equation yields complex roots with a high imaginary part, producing rapid underdamped transient oscillations modulating the primary exponential growth.",
+    "id": "LIVE-1797856914463-2",
+    "harvestedAt": "2026-12-21T12:41:54.463Z"
   }
 ]
