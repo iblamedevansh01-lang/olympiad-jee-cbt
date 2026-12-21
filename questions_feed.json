@@ -2975,5 +2975,58 @@
     "sol": "The sudden introduction of a parallel capacitor across R creates a local LC loop that couples with the main LR circuit. The system's characteristic equation yields complex roots with a high imaginary part, producing rapid underdamped transient oscillations modulating the primary exponential growth.",
     "id": "LIVE-1797856914463-2",
     "harvestedAt": "2026-12-21T12:41:54.463Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices and Determinants",
+    "q": "Let A be a 2×2 real matrix such that A² - 4A + 3I = O, where I is the identity matrix and O is the zero matrix. If det(A) = 3 and trace(A) = 4, find the sum of all possible values of trace(Aⁿ) for n = 2024.",
+    "opts": [
+      "2²⁰²⁴ + 3²⁰²⁴",
+      "2(3²⁰²⁴)",
+      "2²⁰²⁴ - 3²⁰²⁴",
+      "3²⁰²⁴ + 1"
+    ],
+    "ans": 3,
+    "sol": "Using the characteristic equation λ² - 4λ + 3 = 0, the eigenvalues are λ = 1 and λ = 3. By Cayley-Hamilton theorem, Aⁿ has eigenvalues 1ⁿ and 3ⁿ. Thus, trace(Aⁿ) = 1ⁿ + 3ⁿ = 1 + 3²⁰²⁴.",
+    "id": "LIVE-1797877838391-1",
+    "harvestedAt": "2026-12-21T18:30:38.391Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Olympiad",
+    "topic": "Complex Numbers",
+    "q": "Evaluate the product ∏<sub>k=1</sub><sup>5</sup> (1 - ω<sup>k</sup>), where ω = e<sup>i2π/11</sup>.",
+    "opts": [],
+    "ans": 11,
+    "sol": "Consider the polynomial P(x) = x¹¹ - 1 = (x - 1)∏<sub>k=1</sub><sup>10</sup>(x - ω<sup>k</sup>). Dividing by (x - 1) gives x¹⁰ + x⁹ + ... + 1 = ∏<sub>k=1</sub><sup>10</sup>(x - ω<sup>k</sup>). Substituting x = 1 yields 1¹⁰ + 1⁹ + ... + 1 = 11 = ∏<sub>k=1</sub><sup>10</sup>(1 - ω<sup>k</sup>). Since the product for k from 6 to 10 is the complex conjugate of the product for k from 1 to 5, and their product equals 11, the absolute value squared gives 11.",
+    "id": "LIVE-1797877838391-2",
+    "harvestedAt": "2026-12-21T18:30:38.391Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "MCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Functions",
+    "q": "Let f : ℝ → ℝ be a continuous function satisfying the Cauchy-like functional equation f(x + y) + f(x - y) = 2f(x)f(y) for all x, y ∈ ℝ. If f(0) ≠ 0, which of the following statements are necessarily true?",
+    "opts": [
+      "f(x) = 0 for all x ∈ ℝ",
+      "f(x) = cos(kx) for some real constant k",
+      "f(x) = cosh(kx) for some real constant k",
+      "f(x) is an even function"
+    ],
+    "ans": [
+      1,
+      2,
+      3
+    ],
+    "sol": "Setting x = 0 gives 2f(y) = 2f(0)f(y). Since f(0) ≠ 0, f(0) = 1. Setting y = 0 gives f(x) + f(x) = 2f(x)f(0), consistent. The functional equation is d'Alembert's equation. Continuous non-zero solutions are f(x) = cos(kx) or f(x) = cosh(kx). Both are even functions, and f(x) = 0 is a trivial solution not meeting the non-zero condition.",
+    "id": "LIVE-1797877838391-3",
+    "harvestedAt": "2026-12-21T18:30:38.391Z"
   }
 ]
