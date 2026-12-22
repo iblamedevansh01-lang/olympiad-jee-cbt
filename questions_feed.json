@@ -3080,5 +3080,18 @@
     "sol": "Polytropic index x = 1/2. Molar heat capacity C = C<sub>v</sub> + R/(1-x) = (3/2)R + R/(1 - 1/2) = (3/2)R + 2R = 3.5 R. Since C > 0, option A is false. For P V<sup>1/2</sup> = constant, using PV = nRT, T V<sup>-1/2</sup> = const. During expansion (V increases), T must increase, so option B is correct. Work done during expansion is always positive when volume increases, so option C is correct. Option D is false.",
     "id": "LIVE-1797899499937-3",
     "harvestedAt": "2026-12-22T00:31:39.937Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Nernst Equation and Ksp",
+    "q": "A concentration cell is set up using Ag/AgCl electrodes in contact with Cl<sup>-</sup> solutions. Left half-cell has [Cl<sup>-</sup>] = 0.01 M and the right half-cell is saturated with AgCl containing an unknown [Cl<sup>-</sup>]. If the measured cell potential is 0.118 V at 298 K, find the negative logarithm of solubility product (-log K<sub>sp</sub>) of AgCl at this temperature. (Assume 2.303 RT/F = 0.059)",
+    "opts": [],
+    "ans": 10,
+    "sol": "The cell reaction is AgCl(s) + e<sup>-</sup> &rarr; Ag(s) + Cl<sup>-</sup>(right) and Ag(s) + Cl<sup>-</sup>(left) &rarr; AgCl(s) + e<sup>-</sup>. E = -(0.059/1) log([Cl<sup>-</sup>]<sub>right</sub> / [Cl<sup>-</sup>]<sub>left</sub>). Given E = 0.118 V and [Cl<sup>-</sup>]<sub>left</sub> = 0.01 M, we get 0.118 = -0.059 log([Cl<sup>-</sup>]<sub>right</sub> / 0.01). Solving yields [Cl<sup>-</sup>]<sub>right</sub> = 1.0 &times; 10<sup>-5</sup> M. Since K<sub>sp</sub> = [Ag<sup>+</sup>][Cl<sup>-</sup>] and [Ag<sup>+</sup>] = [Cl<sup>-</sup>] in saturated AgCl, K<sub>sp</sub> = (1.0 &times; 10<sup>-5</sup>)² = 10<sup>-10</sup>. Thus -log K<sub>sp</sub> = 10.",
+    "id": "LIVE-1797921723280-1",
+    "harvestedAt": "2026-12-22T06:42:03.280Z"
   }
 ]
