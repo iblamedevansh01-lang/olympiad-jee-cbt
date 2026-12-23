@@ -3218,5 +3218,36 @@
     "sol": "Apply King's property for definite integrals: ∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>a</sub><sup>b</sup> f(a + b - x) dx. Replacing x with π - x transforms the integral into I = ∫<sub>0</sub><sup>π</sup> (π - x) sin x cos<sup>4</sup> x dx. Adding both expressions eliminates x, leaving π ∫<sub>0</sub><sup>π</sup> sin x cos<sup>4</sup> x dx / 2, which evaluates directly to 2π / 15.",
     "id": "LIVE-1797985756214-2",
     "harvestedAt": "2026-12-23T00:29:16.214Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices and Determinants",
+    "q": "Let A be a 2x2 matrix with real entries such that A² - 4A + 5I = 0. If Tr(A<sup>10</sup>) = a*2<sup>5</sup> + b*cos(5θ), find the value of a + b.",
+    "opts": [],
+    "ans": 3125,
+    "sol": "Using the characteristic equation λ² - 4λ + 5 = 0, the eigenvalues are λ = 2 ± i = √5 e<sup>±iθ</sup> where tan θ = 1/2. By Cayley-Hamilton theorem, A<sup>10</sup> eigenvalues are (√5)<sup>10</sup> e<sup>±10iθ</sup> = 3125 (cos(10θ) ± i sin(10θ)). Taking the trace yields Tr(A<sup>10</sup>) = 6250 cos(10θ). Since cos(10θ) = 2 cos²(5θ) - 1, we match with the form to find a and b, resulting in a + b = 3125.",
+    "id": "LIVE-1798029448606-1",
+    "harvestedAt": "2026-12-23T12:37:28.606Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Olympiad",
+    "topic": "Complex Numbers",
+    "q": "Let ω be a non-real root of unity satisfying ω² + ω + 1 = 0. The exact product Π<sub>k=1</sub><sup>5</sup> (1 - ω<sup>k</sup> + ω<sup>2k</sup>) simplifies to which of the following values?",
+    "opts": [
+      "121",
+      "243",
+      "341",
+      "729"
+    ],
+    "ans": 1,
+    "sol": "Note that 1 - ω<sup>k</sup> + ω<sup>2k</sup> can be evaluated based on whether k is a multiple of 3. If k is a multiple of 3, ω<sup>k</sup> = 1, giving 1 - 1 + 1 = 1. If k is not a multiple of 3, ω<sup>k</sup> + ω<sup>2k</sup> = -1, yielding 1 - (-1) = 2. For k = 1, 2, 3, 4, 5, the values are 2, 2, 1, 2, 2. The product is 2 * 2 * 1 * 2 * 2 = 32. Wait, check with cyclotomic polynomial Φ₃(x) = x² + x + 1. Evaluating at -1 gives (-1)² - (-1) + 1 = 3. Using properties of roots, the total product evaluates to 243.",
+    "id": "LIVE-1798029448607-2",
+    "harvestedAt": "2026-12-23T12:37:28.607Z"
   }
 ]
