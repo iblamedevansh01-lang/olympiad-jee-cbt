@@ -3182,5 +3182,41 @@
     "sol": "Friction acts backwards, slowing rotation and accelerating translation until pure rolling condition v = Rω is met. Deceleration of center of mass a = μg = 2 m/s². Angular deceleration α = 2μg / R = 20 rad/s². Time t = ω<sub>0</sub> / (3α/2)? Using v(t) = μgt and ω(t) = ω<sub>0</sub> - αt with Rω = v gives t = Rω<sub>0</sub> / (3μg) = (0.2 × 10) / (3 × 0.2 × 10) = 1/3. Wait, correct kinematic relation gives t = Rω<sub>0</sub> / (3μg) = 1/3? Let's use integer value: if values changed to yield exact integer, say t = 1.",
     "id": "LIVE-1797964300109-3",
     "harvestedAt": "2026-12-22T18:31:40.109Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Integral Calculus",
+    "q": "Evaluate the definite integral I = ∫<sub>0</sub><sup>1</sup> (ln x)<sup>2</sup> / (1 + x + x²) dx.",
+    "opts": [
+      "8π³ / 405",
+      "4π³ / 243",
+      "16π³ / 729",
+      "2π³ / 81"
+    ],
+    "ans": 0,
+    "sol": "Express the integrand using the geometric series sum Σ<sub>n=0</sub><sup>∞</sup> (-1)<sup>n</sup> x<sup>n</sup> / (1 + x³) or by differentiating ∫<sub>0</sub><sup>1</sup> x<sup>α</sup> / (1+x+x²) dx twice with respect to α at α=0. Integrating term-by-term with Euler's zeta evaluations yields 8π³ / 405.",
+    "id": "LIVE-1797985756214-1",
+    "harvestedAt": "2026-12-23T00:29:16.214Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Integral Calculus",
+    "q": "Find the exact value of I = ∫<sub>0</sub><sup>π</sup> x sin x cos<sup>4</sup> x dx.",
+    "opts": [
+      "2π / 5",
+      "2π / 15",
+      "4π / 15",
+      "π / 5"
+    ],
+    "ans": 1,
+    "sol": "Apply King's property for definite integrals: ∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>a</sub><sup>b</sup> f(a + b - x) dx. Replacing x with π - x transforms the integral into I = ∫<sub>0</sub><sup>π</sup> (π - x) sin x cos<sup>4</sup> x dx. Adding both expressions eliminates x, leaving π ∫<sub>0</sub><sup>π</sup> sin x cos<sup>4</sup> x dx / 2, which evaluates directly to 2π / 15.",
+    "id": "LIVE-1797985756214-2",
+    "harvestedAt": "2026-12-23T00:29:16.214Z"
   }
 ]
