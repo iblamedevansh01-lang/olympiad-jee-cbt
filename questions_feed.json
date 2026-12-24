@@ -3302,5 +3302,36 @@
     "sol": "By the Cayley-Hamilton theorem, A<sup>2</sup> - tr(A)A + det(A)I = 0, so A<sup>2</sup> - 3A + 2I = 0. Multiplying by A<sup>n-2</sup> and taking the trace yields S<sub>n</sub> = 3S<sub>n-1</sub> - 2S<sub>n-2</sub>. Solving this linear recurrence with S<sub>0</sub> = 2 and S<sub>1</sub> = 3 gives S<sub>n</sub> = 2<sup>n</sup> + 1.",
     "id": "LIVE-1798072288649-2",
     "harvestedAt": "2026-12-24T00:31:28.649Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Chemical Kinetics",
+    "q": "For a consecutive first-order reaction A <sup>k<sub>1</sub></sup>→ B <sup>k<sub>2</sub></sup>→ C, where k<sub>1</sub> = 2.0 × 10<sup>-3</sup> s<sup>-1</sup> and k<sub>2</sub> = 1.0 × 10<sup>-3</sup> s<sup>-1</sup>, what is the time t (in seconds) at which the concentration of intermediate B reaches its maximum value?",
+    "opts": [
+      "t = 231 s",
+      "t = 462 s",
+      "t = 693 s",
+      "t = 924 s"
+    ],
+    "ans": 2,
+    "sol": "The time of maximum concentration of intermediate B in a consecutive first-order reaction is given by t<sub>max</sub> = ln(k<sub>1</sub>/k<sub>2</sub>) / (k<sub>1</sub> - k<sub>2</sub>). Substituting k<sub>1</sub> = 2k<sub>2</sub> gives t<sub>max</sub> = ln(2) / (1.0 × 10<sup>-3</sup>) ≈ 0.693 / 1.0 × 10<sup>-3</sup> = 693 s.",
+    "id": "LIVE-1798094590579-1",
+    "harvestedAt": "2026-12-24T06:43:10.579Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Olympiad",
+    "topic": "Electrochemistry",
+    "q": "Consider a concentration cell at 298 K using silver electrodes: Ag(s) | Ag<sup>+</sup>(0.001 M) || Ag<sup>+</sup>(x M) | Ag(s). If the measured cell potential is 0.177 V, determine the value of x/10<sup>-4</sup>. Take 2.303RT/F = 0.0591 V.",
+    "opts": [],
+    "ans": 10000,
+    "sol": "Using the Nernst equation for concentration cells: E = (0.0591 / 1) log([Ag<sup>+</sup>]<sub>rhs</sub> / [Ag<sup>+</sup>]<sub>lhs</sub>). 0.177 = 0.0591 log(x / 0.001). Taking antilog, x / 0.001 = 10<sup>3</sup> = 1000, so x = 1.0 M. Thus x/10<sup>-4</sup> = 10000.",
+    "id": "LIVE-1798094590579-2",
+    "harvestedAt": "2026-12-24T06:43:10.579Z"
   }
 ]
