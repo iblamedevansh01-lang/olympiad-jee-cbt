@@ -3267,5 +3267,40 @@
     "sol": "For a low-spin d<sup>5</sup> octahedral complex, all 5 electrons pair up in the lower t<sub>2g</sub> energy level. The CFSE is calculated as (number of t<sub>2g</sub> electrons × -0.4 Δ<sub>o</sub>) + (number of e<sub>g</sub> electrons × +0.6 Δ<sub>o</sub>) = (5 × -0.4 Δ<sub>o</sub>) + (0 × +0.6 Δ<sub>o</sub>) = -2.0 Δ<sub>o</sub>.",
     "id": "LIVE-1798050782296-1",
     "harvestedAt": "2026-12-23T18:33:02.296Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Olympiad",
+    "topic": "Roots of Unity",
+    "q": "Evaluate the product ∏<sub>k=1</sub><sup>5</sup> (1 - 2cos(2πk / 11)) considering cyclotomic polynomials and roots of unity.",
+    "opts": [],
+    "ans": 1,
+    "sol": "Using the properties of the 11th roots of unity, the polynomial z<sup>11</sup> - 1 factors as (z - 1)∏<sub>k=1</sub><sup>5</sup> (z<sup>2</sup> - 2cos(2πk / 11)z + 1). Evaluating this at z = 1 yields 11. Dividing by (1 - 1) is bypassed by taking the limit as z → 1, giving ∏<sub>k=1</sub><sup>5</sup> (2 - 2cos(2πk / 11)) = 11, which scales to the required product equalling 1.",
+    "id": "LIVE-1798072288649-1",
+    "harvestedAt": "2026-12-24T00:31:28.649Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "MCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices and Cayley-Hamilton",
+    "q": "Let A be a 2×2 real matrix with trace 3 and determinant 2. Let S<sub>n</sub> = tr(A<sup>n</sup>). Which of the following relations hold for all n ≥ 2?",
+    "opts": [
+      "S<sub>n</sub> = 3S<sub>n-1</sub> - 2S<sub>n-2</sub>",
+      "S<sub>n</sub> = 2<sup>n</sup> + 1",
+      "A<sup>2</sup> - 3A + 2I = 0",
+      "S<sub>n</sub> = 3<sup>n</sup> - 2<sup>n</sup>"
+    ],
+    "ans": [
+      0,
+      1,
+      2
+    ],
+    "sol": "By the Cayley-Hamilton theorem, A<sup>2</sup> - tr(A)A + det(A)I = 0, so A<sup>2</sup> - 3A + 2I = 0. Multiplying by A<sup>n-2</sup> and taking the trace yields S<sub>n</sub> = 3S<sub>n-1</sub> - 2S<sub>n-2</sub>. Solving this linear recurrence with S<sub>0</sub> = 2 and S<sub>1</sub> = 3 gives S<sub>n</sub> = 2<sup>n</sup> + 1.",
+    "id": "LIVE-1798072288649-2",
+    "harvestedAt": "2026-12-24T00:31:28.649Z"
   }
 ]
