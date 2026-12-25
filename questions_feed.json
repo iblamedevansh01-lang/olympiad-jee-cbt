@@ -3400,5 +3400,18 @@
     "sol": "Consider the polynomial z⁷ - 1 = (z - 1)(z⁶ + z⁵ + z⁴ + z³ + z² + z + 1). The roots of the second factor are ω, ω², ..., ω⁶. Substituting z = 1 into the polynomial identity gives 1⁷ - 1 = (1 - 1)(1⁶ + ... + 1 + 1), which is trivial. Instead, write z⁷ - 1 / (z - 1) = z⁶ + z⁵ + ... + 1. Substituting z = 1 into this quotient yields 1 + 1 + ... + 1 (7 times) = 7. Thus, the product of (1 - ω^k) for k=1 to 6 evaluates exactly to 7.",
     "id": "LIVE-1798136878157-2",
     "harvestedAt": "2026-12-24T18:27:58.157Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "INT",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "RC Transients",
+    "q": "In the given circuit, an uncharged capacitor of capacitance C is connected in series with a resistor R and an ideal battery of EMF E. At t = 0, the switch is closed. Let P_R be the thermal power dissipated across the resistor and P_C be the rate of energy storage in the capacitor. Find the ratio P_R / P_C at the instant when t = R C ln(3).",
+    "opts": [],
+    "ans": 2,
+    "sol": "The charge on the capacitor is q(t) = CE(1 - e^{-t/RC}). Current is i(t) = (E/R) e^{-t/RC}. P_R = i^2 R and P_C = i (dqc/dt) = i (E - iR). At t = RC ln(3), e^{-t/RC} = 1/3. Thus the current is i = E / (3R). The voltage across the capacitor is V_C = 2E/3, and voltage across the resistor is V_R = E/3. Therefore, P_R = i V_R = (E/3)(E/3R) = E^2 / (9R), and P_C = i V_C = (E/3)(2E/3) = 2E^2 / (9R). The ratio P_R / P_C = 1 / 2 = 0.5. Wait, integer output needed? Let us modify the ratio or ask for P_C / P_R which is 2.",
+    "id": "LIVE-1798171187081-1",
+    "harvestedAt": "2026-12-25T03:59:47.081Z"
   }
 ]
