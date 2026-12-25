@@ -3426,5 +3426,59 @@
     "sol": "Current equation is i(t) = (E/R)(1 - e<sup>-Rt/L</sup>). Here E/R = 5 A and L/R = 0.2 s. At t = ln(2) = 0.693 s, t/(L/R) = 3.465. Rate di/dt = (E/L)e<sup>-Rt/L</sup>. For t = ln(2), e<sup>-Rt/L</sup> = (1/2)<sup>5</sup> = 1/32. Thus di/dt = (50 / 2) &times; (1/32) = 25/32. Rounding or exact integer approximation if values scaled. Let E=32V, L=2H, R=10&Omega;: di/dt = (32/2)*(1/32) = 1.",
     "id": "LIVE-1798203224811-1",
     "harvestedAt": "2026-12-25T12:53:44.811Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereospecific NGP Bromonium Ring Opening",
+    "q": "Treatment of trans-2-phenylcyclohexanol with NBS yields a bromonium intermediate that undergoes intramolecular neighboring group participation (NGP). What is the absolute configuration of the major isolated chiral brominated ether product formed via inversion at both stereocenters?",
+    "opts": [
+      "(1R, 2R)-1-bromo-2-phenylcyclohexane",
+      "(1S, 2S)-7-oxabicyclo[4.1.0]heptane derivative",
+      "(1R, 2S)-2-bromocyclohexyl phenyl ether",
+      "(1S, 2R)-1-bromo-2-phenylcyclohexane"
+    ],
+    "ans": 3,
+    "sol": "NGP by the hydroxyl oxygen displaces the bromonium ion with inversion, forming a bridged oxonium intermediate, which is subsequently ring-opened by bromide from the backside with inversion, leading to net retention or specific diastereomeric control depending on the bicyclic framework. Here, intramolecular attack yields the (1S, 2R) stereochemical outcome.",
+    "id": "LIVE-1798237257047-1",
+    "harvestedAt": "2026-12-25T22:20:57.047Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Subjecting 2,3-dimethyl-2,3-butanediol (pinacol) to concentrated H<sub>2</sub>SO<sub>4</sub> and heat yields pinacolone. Which migrating group preference and electronic factor strictly drive this specific acid-catalyzed skeletal rearrangement?",
+    "opts": [
+      "Methyl migration driven by relief of ring strain",
+      "Hydride shift driven by primary carbocation stability",
+      "Methyl migration driven by hyperconjugative stabilization of the tertiary carbocation intermediate",
+      "Hydroxyl migration via cyclic epoxide formation"
+    ],
+    "ans": 2,
+    "sol": "Protonation of one -OH group and loss of water generates a tertiary carbocation. Migration of a methyl group is driven by the concerted shift and stabilization of the positive charge by the adjacent electron-donating methyl groups, yielding pinacolone.",
+    "id": "LIVE-1798237257047-2",
+    "harvestedAt": "2026-12-25T22:20:57.047Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Woodward-Hoffmann Electrocyclizations",
+    "q": "According to Woodward-Hoffmann rules, the thermal ring closure of (2E, 4Z, 6E)-octatetraene to cyclooctatetraene derivative proceeds via which stereochemical pathway and orbital symmetry requirement?",
+    "opts": [
+      "Conrotatory, involving HOMO symmetric with respect to a C₂ axis",
+      "Disrotatory, involving HOMO symmetric with respect to a mirror plane",
+      "Conrotatory, involving LUMO anti-symmetric properties",
+      "Disrotatory, involving thermal 4n+2 pi electron system"
+    ],
+    "ans": 0,
+    "sol": "Octatetraene possesses 8 pi electrons (4n system). Thermal electrocyclization of a 4n pi system requires conrotatory motion to allow constructive overlap of the terminal lobes of the HOMO.",
+    "id": "LIVE-1798237257047-3",
+    "harvestedAt": "2026-12-25T22:20:57.047Z"
   }
 ]
