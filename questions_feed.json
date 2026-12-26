@@ -3480,5 +3480,23 @@
     "sol": "Octatetraene possesses 8 pi electrons (4n system). Thermal electrocyclization of a 4n pi system requires conrotatory motion to allow constructive overlap of the terminal lobes of the HOMO.",
     "id": "LIVE-1798237257047-3",
     "harvestedAt": "2026-12-25T22:20:57.047Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Definite Integration",
+    "q": "Let I = ∫<sub>-π/2</sub><sup>π/2</sup> x² cos x / (1 + e<sup>x</sup>) dx. The value of I is equal to:",
+    "opts": [
+      "π² - 4",
+      "(π²/2) - 4",
+      "2π - 4",
+      "(π²/4) - 2"
+    ],
+    "ans": 0,
+    "sol": "Apply King's property for definite integrals: replace x with -x. Combining I with the original integral eliminates the exponential denominator term via 1/(1+e<sup>x</sup>) + 1/(1+e<sup>-x</sup>) = 1. The integral reduces to ∫<sub>-π/2</sub><sup>π/2</sup> x² cos x dx. Integration by parts twice yields π² - 4.",
+    "id": "LIVE-1798257523550-1",
+    "harvestedAt": "2026-12-26T03:58:43.550Z"
   }
 ]
