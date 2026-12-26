@@ -3498,5 +3498,59 @@
     "sol": "Apply King's property for definite integrals: replace x with -x. Combining I with the original integral eliminates the exponential denominator term via 1/(1+e<sup>x</sup>) + 1/(1+e<sup>-x</sup>) = 1. The integral reduces to ∫<sub>-π/2</sub><sup>π/2</sup> x² cos x dx. Integration by parts twice yields π² - 4.",
     "id": "LIVE-1798257523550-1",
     "harvestedAt": "2026-12-26T03:58:43.550Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Variable Mass Systems",
+    "q": "A massive chain of mass M and total length L is pulled vertically upward from rest off a smooth horizontal table by a constant force F applied to its upper end. Find the velocity of the chain as a function of the displacement y of the upper end lifted off the table (where 0 ≤ y ≤ L).",
+    "opts": [
+      "v = √((2F/M - g)y)",
+      "v = √((F/M - g)y)",
+      "v = √((2Fy/M) - gy)",
+      "v = √((2F/M)y - 2gy)"
+    ],
+    "ans": 0,
+    "sol": "Using Newton's second law for variable mass: F - (M/L)y g = d(mv)/dt = (M/L)v(dv/dy)v + (M/L)v²? Integrating with respect to y considering m(y) = (M/L)y gives the correct work-energy relation: Fy - ½(M/L)y²g = ½(M/L)y v², leading to v = √((2F/M - g)y).",
+    "id": "LIVE-1798319735685-1",
+    "harvestedAt": "2026-12-26T21:15:35.685Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "MCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Rolling with Slipping",
+    "q": "A uniform solid cylinder of mass M and radius R is given an initial forward velocity v₀ and zero angular velocity on a horizontal surface where the coefficient of kinetic friction is μ<sub>k</sub>. Which of the following statements are correct regarding the motion before pure rolling begins?",
+    "opts": [
+      "The linear deceleration of the cylinder is constant and equal to μ<sub>k</sub>g.",
+      "The angular acceleration of the cylinder is constant and equal to 2μ<sub>k</sub>g/R.",
+      "Pure rolling is achieved at time t = v₀ / (3μ<sub>k</sub>g).",
+      "The final velocity of the cylinder when pure rolling starts is 2v₀ / 3."
+    ],
+    "ans": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sol": "Friction opposes sliding: f = μ<sub>k</sub>N = μ<sub>k</sub>Mg. Linear acceleration a = -μ<sub>k</sub>g. Torque τ = fR = Iα = (½MR²)α, so α = 2μ<sub>k</sub>g/R. Slip ceases when v(t) = Rω(t) => v₀ - μ<sub>k</sub>gt = R(αt) = 2μ<sub>k</sub>gt => t = v₀/(3μ<sub>k</sub>g). Final velocity v = v₀ - μ<sub>k</sub>g(v₀/3μ<sub>k</sub>g) = 2v₀/3.",
+    "id": "LIVE-1798319735685-2",
+    "harvestedAt": "2026-12-26T21:15:35.685Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "INT",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "RC/LR Transients",
+    "q": "In the circuit shown, a capacitor of capacitance C is initially uncharged. At t = 0, the switch is closed. The resistor has resistance R and the battery has EMF E. If the total heat dissipated across the resistor R from t = 0 to t = ∞ is expressed as n(½ CE²), find the integer n.",
+    "opts": [],
+    "ans": 1,
+    "sol": "Total energy supplied by the battery is E * Q<sub>final</sub> = E * (CE) = CE². The final electrostatic energy stored in the capacitor is ½ CE². By conservation of energy, total heat dissipated equals energy supplied minus final stored energy: H = CE² - ½ CE² = ½ CE². Thus n = 1.",
+    "id": "LIVE-1798319735685-3",
+    "harvestedAt": "2026-12-26T21:15:35.685Z"
   }
 ]
