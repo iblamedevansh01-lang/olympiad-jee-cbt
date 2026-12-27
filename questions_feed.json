@@ -3606,5 +3606,45 @@
     "sol": "Apply King's property: I = ∫<sub>0</sub><sup>π</sup> (π - x) sin<sup>2024</sup> x dx. Adding the two expressions for 2I gives 2I = π ∫<sub>0</sub><sup>π</sup> sin<sup>2024</sup> x dx = 2π ∫<sub>0</sub><sup>π/2</sup> sin<sup>2024</sup> x dx. Dividing by 2 yields I = (π/2) ∫<sub>0</sub><sup>π</sup> sin<sup>2024</sup> x dx.",
     "id": "LIVE-1798342873052-3",
     "harvestedAt": "2026-12-27T03:41:13.052Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Functional Equations",
+    "q": "Let f : <b>R</b> → <b>R</b> be a continuous function satisfying the Cauchy-like functional equation f(x + y) + f(x - y) = 2f(x)cos(y) for all x, y ∈ <b>R</b>, with f(0) = 0 and f'(0) = 1. What is the exact value of f(π/2)?",
+    "opts": [
+      "0",
+      "1",
+      "-1",
+      "π/2"
+    ],
+    "ans": 1,
+    "sol": "Using trigonometric identities and the given functional equation, f(x) must satisfy the differential equation f''(x) + f(x) = 0. With initial conditions f(0) = 0 and f'(0) = 1, the unique solution is f(x) = sin(x). Evaluating at x = π/2 yields f(π/2) = sin(π/2) = 1.",
+    "id": "LIVE-1798374372259-1",
+    "harvestedAt": "2026-12-27T12:26:12.259Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "MCQ",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices",
+    "q": "Let A = [[1, 1], [0, 1]]. Which of the following statements are correct regarding the matrix powers A<sup>n</sup> for a positive integer n?",
+    "opts": [
+      "A<sup>n</sup> = [[1, n], [0, 1]]",
+      "det(A<sup>n</sup>) = n",
+      "Tr(A<sup>n</sup>) = 2",
+      "A<sup>n</sup> - 2A<sup>n-1</sup> + A<sup>n-2</sup> = 0 for n ≥ 3"
+    ],
+    "ans": [
+      0,
+      2,
+      3
+    ],
+    "sol": "By induction, A<sup>n</sup> = [[1, n], [0, 1]]. Thus det(A<sup>n</sup>) = 1, Tr(A<sup>n</sup>) = 2. By the Cayley-Hamilton theorem, (A - I)<sup>2</sup> = 0, which expands to A<sup>2</sup> - 2A + I = 0, meaning A<sup>n</sup> - 2A<sup>n-1</sup> + A<sup>n-2</sup> = 0 holds for n ≥ 2.",
+    "id": "LIVE-1798374372259-2",
+    "harvestedAt": "2026-12-27T12:26:12.259Z"
   }
 ]
