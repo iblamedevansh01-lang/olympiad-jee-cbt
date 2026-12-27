@@ -3552,5 +3552,59 @@
     "sol": "Total energy supplied by the battery is E * Q<sub>final</sub> = E * (CE) = CE². The final electrostatic energy stored in the capacitor is ½ CE². By conservation of energy, total heat dissipated equals energy supplied minus final stored energy: H = CE² - ½ CE² = ½ CE². Thus n = 1.",
     "id": "LIVE-1798319735685-3",
     "harvestedAt": "2026-12-26T21:15:35.685Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Integral Calculus",
+    "q": "Evaluate the definite integral I = ∫<sub>0</sub><sup>π/2</sup> (x sin x) / (1 + cos²x) dx.",
+    "opts": [
+      "π²/2",
+      "π²/4",
+      "π²/8",
+      "π²/16"
+    ],
+    "ans": 2,
+    "sol": "Using King's property ∫<sub>a</sub><sup>b</sup> f(x)dx = ∫<sub>a</sub><sup>b</sup> f(a+b-x)dx, replace x with (π/2 - x). Then 2I = (π/2) ∫<sub>0</sub><sup>π/2</sup> cos x / (1 + sin²x) dx. Substituting u = sin x yields (π/2) [arctan(u)]<sub>0</sub><sup>1</sup> = π²/8.",
+    "id": "LIVE-1798342873052-1",
+    "harvestedAt": "2026-12-27T03:41:13.052Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Parametric Differentiation",
+    "q": "Evaluate the definite integral ∫<sub>0</sub><sup>1</sup> (x<sup>5</sup> - 1) / (ln x) dx using Feynman's trick.",
+    "opts": [
+      "ln 2",
+      "ln 3",
+      "ln 6",
+      "ln 5"
+    ],
+    "ans": 2,
+    "sol": "Consider I(t) = ∫<sub>0</sub><sup>1</sup> (x<sup>t</sup> - 1) / (ln x) dx. Differentiating under the integral sign with respect to t gives dI/dt = ∫<sub>0</sub><sup>1</sup> x<sup>t</sup> dx = 1/(t+1). Integrating both sides from t = 0 to 5 gives I(5) = [ln(t+1)]<sub>0</sub><sup>5</sup> = ln 6.",
+    "id": "LIVE-1798342873052-2",
+    "harvestedAt": "2026-12-27T03:41:13.052Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Definite Integration",
+    "q": "Evaluate ∫<sub>0</sub><sup>π</sup> x sin<sup>2024</sup> x dx.",
+    "opts": [
+      "π²/2",
+      "π²/4",
+      "π²/2024",
+      "π"
+    ],
+    "ans": 0,
+    "sol": "Apply King's property: I = ∫<sub>0</sub><sup>π</sup> (π - x) sin<sup>2024</sup> x dx. Adding the two expressions for 2I gives 2I = π ∫<sub>0</sub><sup>π</sup> sin<sup>2024</sup> x dx = 2π ∫<sub>0</sub><sup>π/2</sup> sin<sup>2024</sup> x dx. Dividing by 2 yields I = (π/2) ∫<sub>0</sub><sup>π</sup> sin<sup>2024</sup> x dx.",
+    "id": "LIVE-1798342873052-3",
+    "harvestedAt": "2026-12-27T03:41:13.052Z"
   }
 ]
