@@ -3764,5 +3764,46 @@
     "sol": "At t = 0+, capacitor voltage V<sub>C</sub> = Q<sub>0</sub>/C = (10 μC)/(2 μF) = 5 V. Since R is in parallel, the inductor is connected across the capacitor. By Faraday's law, V<sub>L</sub> = L(di/dt) = V<sub>C</sub> = 5 V. Thus |di/dt| = 5 / (2 × 10⁻³) = 2500 A/s.",
     "id": "LIVE-1798507425850-2",
     "harvestedAt": "2026-12-29T01:23:45.850Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Pinacol-Pinacolone Rearrangement",
+    "q": "Which of the following diols undergoes acid-catalyzed pinacol-pinacolone rearrangement most rapidly to yield a stable tertiary carbocation-derived ketone?",
+    "opts": [
+      "2,3-dimethylbutane-2,3-diol",
+      "1,1,2-triphenylethane-1,2-diol",
+      "2-methylpropane-1,2-diol",
+      "propane-1,2-diol"
+    ],
+    "ans": 1,
+    "sol": "1,1,2-triphenylethane-1,2-diol generates a strongly stabilized tertiary/benzylic carbocation upon protonation and loss of water. The migrating aptitude and exceptional stability of the resulting oxocarbenium-like resonance-stabilized carbocation drive the extremely fast rearrangement.",
+    "id": "LIVE-1798553954888-1",
+    "harvestedAt": "2026-12-29T14:19:14.888Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "MCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Beckmann Rearrangement and Woodward-Hoffmann Electrocyclizations",
+    "q": "Select the correct statements regarding the Beckmann rearrangement of oximes and thermal electrocyclic reactions.",
+    "opts": [
+      "The migrating group in Beckmann rearrangement migrates with retention of configuration at the migrating carbon.",
+      "Thermal 4n electrocyclic ring opening proceeds via a conrotatory pathway according to Woodward-Hoffmann rules.",
+      "Beckmann rearrangement of cyclic ketoximes ring-expands the system to yield lactams.",
+      "Thermal 4n+2 electrocyclic ring closure proceeds via a disrotatory pathway."
+    ],
+    "ans": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sol": "The migrating group in Beckmann rearrangement retains its configuration because migration is concerted with the departure of the anti-hydroxyl leaving group. Thermal 4n electrocyclizations are conrotatory, 4n+2 are disrotatory, and cyclic ketoximes indeed expand to lactams.",
+    "id": "LIVE-1798553954889-2",
+    "harvestedAt": "2026-12-29T14:19:14.889Z"
   }
 ]
