@@ -3805,5 +3805,41 @@
     "sol": "The migrating group in Beckmann rearrangement retains its configuration because migration is concerted with the departure of the anti-hydroxyl leaving group. Thermal 4n electrocyclizations are conrotatory, 4n+2 are disrotatory, and cyclic ketoximes indeed expand to lactams.",
     "id": "LIVE-1798553954889-2",
     "harvestedAt": "2026-12-29T14:19:14.889Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Integral Calculus",
+    "q": "Evaluate the definite integral I = ∫<sub>0</sub><sup>1</sup> (x⁴ - 1) / ln(x) dx.",
+    "opts": [
+      "ln 2",
+      "ln 3",
+      "ln 4",
+      "ln 5"
+    ],
+    "ans": 3,
+    "sol": "Rewrite the integral using Feynman's trick with a parameter α: I(α) = ∫<sub>0</sub><sup>1</sup> (x<sup>α</sup> - 1) / ln(x) dx. Differentiate both sides with respect to α to get dI/dα = ∫<sub>0</sub><sup>1</sup> x<sup>α</sup> dx = 1/(α + 1). Integrating back with respect to α from α = 0 to α = 4 gives I(4) = ln(4 + 1) - ln(1) = ln 5.",
+    "id": "LIVE-1798585068855-1",
+    "harvestedAt": "2026-12-29T22:57:48.855Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Integral Calculus",
+    "q": "Evaluate the definite integral I = ∫<sub>0</sub><sup>π</sup> x sin x cos²x dx.",
+    "opts": [
+      "π²/4",
+      "π²/3",
+      "2π²/3",
+      "π²/2"
+    ],
+    "ans": 1,
+    "sol": "Apply King's property for definite integrals: ∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>a</sub><sup>b</sup> f(a + b - x) dx. Here, substituting x with π - x transforms the integral to I = ∫<sub>0</sub><sup>π</sup> (π - x) sin x cos²x dx. Adding the original and transformed integrals eliminates x, leaving I = (π/2) ∫<sub>0</sub><sup>π</sup> sin x cos²x dx = (π/2) [ -cos³x / 3 ]<sub>0</sub><sup>π</sup> = π²/3.",
+    "id": "LIVE-1798585068855-2",
+    "harvestedAt": "2026-12-29T22:57:48.855Z"
   }
 ]
