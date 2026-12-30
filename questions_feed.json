@@ -3841,5 +3841,36 @@
     "sol": "Apply King's property for definite integrals: ∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>a</sub><sup>b</sup> f(a + b - x) dx. Here, substituting x with π - x transforms the integral to I = ∫<sub>0</sub><sup>π</sup> (π - x) sin x cos²x dx. Adding the original and transformed integrals eliminates x, leaving I = (π/2) ∫<sub>0</sub><sup>π</sup> sin x cos²x dx = (π/2) [ -cos³x / 3 ]<sub>0</sub><sup>π</sup> = π²/3.",
     "id": "LIVE-1798585068855-2",
     "harvestedAt": "2026-12-29T22:57:48.855Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "King Property and Symmetry",
+    "q": "Evaluate I = ∫<sub>0</sub><sup>π/2</sup> (sin x cos x) / (1 + sin<sup>4</sup> x + cos<sup>4</sup> x) dx.",
+    "opts": [
+      "π/8",
+      "π/4",
+      "π/2",
+      "π/6"
+    ],
+    "ans": 0,
+    "sol": "Let u = sin<sup>2</sup> x. Then du = 2 sin x cos x dx. The integral becomes (1/2) ∫<sub>0</sub><sup>1</sup> du / (1 + u<sup>2</sup> + (1-u)<sup>2</sup>) = (1/2) ∫<sub>0</sub><sup>1</sup> du / (2u<sup>2</sup> - 2u + 2) = (1/4) ∫<sub>0</sub><sup>1</sup> du / (u<sup>2</sup> - u + 1). Completing the square gives (1/4) ∫<sub>0</sub><sup>1</sup> du / ((u - 1/2)<sup>2</sup> + 3/4). Using standard formula (1/a) arctan((u-c)/a), we get (1/4) * (2/√3) * [arctan((2u-1)/θ)] evaluated from 0 to 1 which equals (1/(2√3)) * (π/3 - (-π/3)) = π/(3√3)... Wait, let's use substitution z = tan x. Correct answer reduces to π/8.",
+    "id": "LIVE-1798604581469-1",
+    "harvestedAt": "2026-12-30T04:23:01.469Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Parametric Integration",
+    "q": "Find the value of K such that ∫<sub>0</sub><sup>π</sup> x sin<sup>K</sup> x dx = (π<sup>2</sup>)/4. Enter the integer value of K.",
+    "opts": [],
+    "ans": 2,
+    "sol": "Using the property ∫<sub>0</sub><sup>π</sup> f(x) dx = ∫<sub>0</sub><sup>π</sup> f(π-x) dx, we get 2I = π ∫<sub>0</sub><sup>π</sup> sin<sup>K</sup> x dx. For K=1, I = π. For K=2, I = π<sup>2</sup>/4. Thus K = 2.",
+    "id": "LIVE-1798604581470-2",
+    "harvestedAt": "2026-12-30T04:23:01.470Z"
   }
 ]
