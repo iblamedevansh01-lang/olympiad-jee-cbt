@@ -3921,5 +3921,41 @@
     "sol": "[Cr(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup> is a d<sup>3</sup> system. In an octahedral field, CFSE = -0.4(3)&Delta;<sub>o</sub> = -1.2&Delta;<sub>o</sub>. Since there are no electrons in the e<sub>g</sub> level, this gives the maximum magnitude of CFSE among the given choices.",
     "id": "LIVE-1798672118938-1",
     "harvestedAt": "2026-12-30T23:08:38.938Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "MCQ",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Electrochemistry",
+    "q": "A concentration cell is constructed using two silver electrodes and two solutions of AgCl in aqueous media at 298 K. Compartment L has a saturated solution of AgCl (K<sub>sp</sub> = 1.8 × 10<sup>-10</sup>) containing 0.1 M NaCl, while Compartment R has a pure saturated solution of AgCl in water. Which of the following statements are correct?",
+    "opts": [
+      "Reduction occurs at the silver electrode in Compartment L.",
+      "Oxidation occurs at the silver electrode in Compartment R.",
+      "The cell potential is positive when Compartment L is connected as the cathode.",
+      "The magnitude of the cell potential depends on [Ag<sup>+</sup>] in both compartments via the Nernst equation."
+    ],
+    "ans": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sol": "Due to the common ion effect from 0.1 M NaCl, [Ag<sup>+</sup>] in Compartment L is much lower than in Compartment R. Spontaneous flow proceeds to equalize concentrations; Compartment L has lower activity and acts as the cathode (reduction), while Compartment R acts as the anode (oxidation). The Nernst equation accurately governs this concentration cell potential.",
+    "id": "LIVE-1798691583371-1",
+    "harvestedAt": "2026-12-31T04:33:03.371Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "MIT 5.111 / 5.60 / IChO",
+    "diff": "Advanced",
+    "topic": "Coordination Chemistry",
+    "q": "For an octahedral d<sup>6</sup> metal complex [M(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup>, the crystal field stabilization energy (CFSE) in terms of Δ<sub>o</sub> is found to be -2.4 Δ<sub>o</sub> for a low-spin configuration, and pairing energy P = 2.0 Δ<sub>o</sub>. Calculate the total energy stabilization relative to the barycenter (ignoring pairing energy) in units of tenths of Δ<sub>o</sub> (i.e. multiply the absolute value of CFSE/Δ<sub>o</sub> by 10).",
+    "opts": [],
+    "ans": 24,
+    "sol": "A low-spin d<sup>6</sup> octahedral complex has all 6 electrons residing in the t<sub>2g</sub> orbital. The CFSE is calculated as 6 × (-0.4 Δ<sub>o</sub>) + 0 × (0.6 Δ<sub>o</sub>) = -2.4 Δ<sub>o</sub>. Multiplying the absolute magnitude 2.4 by 10 yields 24.",
+    "id": "LIVE-1798691583372-2",
+    "harvestedAt": "2026-12-31T04:33:03.372Z"
   }
 ]
