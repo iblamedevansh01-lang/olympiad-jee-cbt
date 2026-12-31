@@ -3983,5 +3983,58 @@
     "sol": "The characteristic polynomial is λ² - 4λ + 3 = 0, with eigenvalues λ₁ = 1 and λ₂ = 3. By Cayley-Hamilton, A¹⁰ = m A + n I. Evaluating at eigenvalues: 1¹⁰ = m(1) + n and 3¹⁰ = m(3) + n. Subtracting gives 3¹⁰ - 1 = 2m, so m = (59049 - 1)/2 = 29524. The sum of digits of 29524 is 2+9+5+2+4 = 22.",
     "id": "LIVE-1798724599231-2",
     "harvestedAt": "2026-12-31T13:43:19.231Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Definite Integration and Feynman Differentiation",
+    "q": "Let I(a) = ∫<sub>0</sub><sup>π/2</sup> ln(1 + a cos x) / cos x dx for -1 < a < 1. Evaluate I(1).",
+    "opts": [
+      "π²/4",
+      "π²/6",
+      "π²/8",
+      "π²/12"
+    ],
+    "ans": 0,
+    "sol": "Differentiate w.r.t. a: I'(a) = ∫<sub>0</sub><sup>π/2</sup> (cos x)/(1 + a cos x) dx. Using standard half-angle or algebraic substitution, I'(a) = π / (2√(1 - a²)). Integrating from 0 to 1 gives I(1) = ∫<sub>0</sub><sup>1</sup> π / (2√(1 - a²)) da = π[arcsin(a)]<sub>0</sub><sup>1</sup> / 2 = π²/4.",
+    "id": "LIVE-1798757981070-1",
+    "harvestedAt": "2026-12-31T22:59:41.070Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Definite Integration and King Property",
+    "q": "Find the exact value of the definite integral J = ∫<sub>0</sub><sup>π</sup> x sin<sup>4</sup>x / (sin<sup>4</sup>x + cos<sup>4</sup>x) dx. Express your answer in the form pπ²/q where gcd(p,q)=1, and output the value of p+q.",
+    "opts": [],
+    "ans": 5,
+    "sol": "Apply King property ∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>a</sub><sup>b</sup> f(a+b-x) dx. Thus J = ∫<sub>0</sub><sup>π</sup> (π - x) sin<sup>4</sup>x / (sin<sup>4</sup>x + cos<sup>4</sup>x) dx. Adding both expressions: 2J = π ∫<sub>0</sub><sup>π</sup> sin<sup>4</sup>x / (sin<sup>4</sup>x + cos<sup>4</sup>x) dx. Using symmetry about π/2, J = (π/2) ∫<sub>0</sub><sup>π/2</sup> 1 dx = π²/4. Here p=1, q=4, so p+q=5.",
+    "id": "LIVE-1798757981070-2",
+    "harvestedAt": "2026-12-31T22:59:41.070Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "MCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Leibnitz Rule and Parametric Integrals",
+    "q": "Consider the function f(x) = ∫<sub>0</sub><sup>x</sup> e<sup>-t²</sup> cos(xt) dt. Which of the following statements are correct?",
+    "opts": [
+      "f'(x) = e<sup>-x²</sup> - (x/2) ∫<sub>0</sub><sup>x</sup> e<sup>-t²</sup> sin(xt) dt",
+      "f(0) = 0",
+      "f'(0) = 1",
+      "f''(0) = 0"
+    ],
+    "ans": [
+      1,
+      2,
+      3
+    ],
+    "sol": "By Leibnitz rule, f'(x) = e<sup>-x²</sup> cos(x²) + ∫<sub>0</sub><sup>x</sup> e<sup>-t²</sup> (-t sin(xt)) dt. Integrating by parts yields the integral term. Clearly f(0)=0 and f'(0)=1. Differentiating again gives f''(0)=0.",
+    "id": "LIVE-1798757981070-3",
+    "harvestedAt": "2026-12-31T22:59:41.070Z"
   }
 ]
