@@ -3957,5 +3957,31 @@
     "sol": "A low-spin d<sup>6</sup> octahedral complex has all 6 electrons residing in the t<sub>2g</sub> orbital. The CFSE is calculated as 6 × (-0.4 Δ<sub>o</sub>) + 0 × (0.6 Δ<sub>o</sub>) = -2.4 Δ<sub>o</sub>. Multiplying the absolute magnitude 2.4 by 10 yields 24.",
     "id": "LIVE-1798691583372-2",
     "harvestedAt": "2026-12-31T04:33:03.372Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Roots of Unity",
+    "q": "Let ω = e<sup>i2π/7</sup>. Compute the exact value of ∏<sub>k=1</sub><sup>3</sup> (1 + ω<sup>k</sup>)(1 + ω<sup>-k</sup>).",
+    "opts": [],
+    "ans": 8,
+    "sol": "The product is ∏<sub>k=1</sub><sup>3</sup> |1 + ω<sup>k</sup>|². Note that 1 + ω<sup>k</sup> = 2cos(kπ/7)e<sup>i kπ/7</sup>. Taking magnitudes, the product equals 2⁶ cos(π/7)cos(2π/7)cos(3π/7). Using the identity cos(π/7)cos(2π/7)cos(4π/7) = -1/8 and recognizing cos(4π/7) = -cos(3π/7), we obtain cos(π/7)cos(2π/7)cos(3π/7) = 1/8. Thus, 2⁶ × (1/8) = 8.",
+    "id": "LIVE-1798724599231-1",
+    "harvestedAt": "2026-12-31T13:43:19.231Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "Harvard HMMT / Putnam / INMO",
+    "diff": "Advanced",
+    "topic": "Matrices",
+    "q": "Let A be a 2×2 real matrix such al that A² - 4A + 3I = 0 and tr(A) = 4. If A<sup>10</sup> = m A + n I, find the sum of digits of m.",
+    "opts": [],
+    "ans": 22,
+    "sol": "The characteristic polynomial is λ² - 4λ + 3 = 0, with eigenvalues λ₁ = 1 and λ₂ = 3. By Cayley-Hamilton, A¹⁰ = m A + n I. Evaluating at eigenvalues: 1¹⁰ = m(1) + n and 3¹⁰ = m(3) + n. Subtracting gives 3¹⁰ - 1 = 2m, so m = (59049 - 1)/2 = 29524. The sum of digits of 29524 is 2+9+5+2+4 = 22.",
+    "id": "LIVE-1798724599231-2",
+    "harvestedAt": "2026-12-31T13:43:19.231Z"
   }
 ]
