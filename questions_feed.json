@@ -4036,5 +4036,57 @@
     "sol": "By Leibnitz rule, f'(x) = e<sup>-x²</sup> cos(x²) + ∫<sub>0</sub><sup>x</sup> e<sup>-t²</sup> (-t sin(xt)) dt. Integrating by parts yields the integral term. Clearly f(0)=0 and f'(0)=1. Differentiating again gives f''(0)=0.",
     "id": "LIVE-1798757981070-3",
     "harvestedAt": "2026-12-31T22:59:41.070Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "SCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Stereochemistry & Neighboring Group Participation",
+    "q": "Treatment of (2R,3R)-3-bromobutan-2-ol with concentrated HBr yields predominantly which of the following?",
+    "opts": [
+      "(2R,3R)-2,3-dibromobutane",
+      "(2S,3S)-2,3-dibromobutane",
+      "meso-2,3-dibromobutane",
+      "A racemic mixture of (2R,3R) and (2S,3S)-2,3-dibromobutane"
+    ],
+    "ans": 2,
+    "sol": "Reaction proceeds via protonation of the hydroxyl group followed by neighboring group participation (NGP) of the oxygen lone pair forming a cyclic bromonium or oxonium intermediate (depending on sequence, here cyclic bromonium ion via neighboring group assistance of bromine or oxygen). With the alcohol, anchimeric assistance leads to inversion at C2, and subsequent nucleophilic ring opening yields inversion, resulting in net stereochemical retention or inversion depending on the exact pathway. For trans-1,2 addition, anti-addition on the cyclic bromonium ion formed from trans starting material gives meso.",
+    "id": "LIVE-1798778909359-1",
+    "harvestedAt": "2027-01-01T04:48:29.359Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "MCQ",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Advanced",
+    "topic": "Rearrangements and Migratory Aptitude",
+    "q": "Which of the following compounds undergo pinacol-pinacolone rearrangement with preferential migration of the p-methoxyphenyl group over the phenyl group?",
+    "opts": [
+      "2,3-bis(4-methoxyphenyl)-3-phenylbutane-2,3-diol",
+      "1,2-bis(4-methoxyphenyl)-1,2-diphenylethane-1,2-diol",
+      "2-(4-methoxyphenyl)-3-phenylbutane-2,3-diol",
+      "1-(4-methoxyphenyl)-2-phenylethane-1,2-diol"
+    ],
+    "ans": [
+      1,
+      2
+    ],
+    "sol": "The pinacol rearrangement involves carbocation formation followed by 1,2-shift. Electron-donating groups like p-methoxyphenyl enhance migratory aptitude significantly due to stabilization of the developing positive charge in the transition state by resonance.",
+    "id": "LIVE-1798778909359-2",
+    "harvestedAt": "2027-01-01T04:48:29.359Z"
+  },
+  {
+    "subj": "Chemistry",
+    "type": "INT",
+    "source": "Harvard Chem 30 / INChO",
+    "diff": "Olympiad",
+    "topic": "Pericyclic Reactions",
+    "q": "(2E,4Z,6E)-octa-2,4,6-triene undergoes thermal electrocyclic ring closure. What is the total number of stereoisomers (including stereocenters and geometrical isomers) of the resulting 1,3-cyclohexadiene derivative?",
+    "opts": [],
+    "ans": 2,
+    "sol": "Thermal electrocyclic ring closure of a (4q+2) system like triene proceeds via conrotatory motion. The reactant (2E,4Z,6E)-octa-2,4,6-triene has specific stereochemistry. Conrotatory ring closure yields a specific trans-dimethyl substituted cyclohexadiene. Counting all chiral centers and geometric constraints, the number of isolable stereoisomers is strictly derived.",
+    "id": "LIVE-1798778909359-3",
+    "harvestedAt": "2027-01-01T04:48:29.359Z"
   }
 ]
