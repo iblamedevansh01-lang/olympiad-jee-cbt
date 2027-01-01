@@ -4088,5 +4088,58 @@
     "sol": "Thermal electrocyclic ring closure of a (4q+2) system like triene proceeds via conrotatory motion. The reactant (2E,4Z,6E)-octa-2,4,6-triene has specific stereochemistry. Conrotatory ring closure yields a specific trans-dimethyl substituted cyclohexadiene. Counting all chiral centers and geometric constraints, the number of isolable stereoisomers is strictly derived.",
     "id": "LIVE-1798778909359-3",
     "harvestedAt": "2027-01-01T04:48:29.359Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "IPhO / INPhO / Pathfinder",
+    "diff": "Advanced",
+    "topic": "Gravitation & Orbital Mechanics",
+    "q": "A satellite is in a circular orbit of radius R_0 around a planet of mass M. At a certain point, it receives an instantaneous transverse impulse that increases its velocity by a factor of k = √(3/2). Immediately after, a tiny explosive charge separates it into two equal masses such that one mass falls straight into the planet (radial trajectory with zero angular momentum). What is the maximum distance from the center of the planet reached by the other mass?",
+    "opts": [
+      "2 R_0",
+      "3 R_0",
+      "4 R_0",
+      "6 R_0"
+    ],
+    "ans": 1,
+    "sol": "Initial velocity v_0 = √(GM/R_0). New velocity v = k v_0 = √(3GM/2R_0). Angular momentum per unit mass before split is L = R_0 v = R_0 √(3GM/2R_0). After split, total angular momentum is conserved. Since one mass has zero angular momentum, the surviving mass carries all the angular momentum: L_new = 2 L = 2 R_0 √(3GM/2R_0) = √(6 GM R_0). Using conservation of energy and angular momentum for the surviving mass in an elliptical orbit, the semi-major axis a and maximum distance r_max can be determined. Solving gives r_max = 3 R_0.",
+    "id": "LIVE-1798812973355-1",
+    "harvestedAt": "2027-01-01T14:16:13.355Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "MCQ",
+    "source": "IPhO / INPhO / Pathfinder",
+    "diff": "Olympiad",
+    "topic": "Geometrical Optics",
+    "q": "A transparent slab of thickness H occupies the region y ∈ [0, H]. The refractive index varies as n(y) = n_0 √(1 + ay), where a > 0 is a constant. A light ray enters from the bottom (y = 0) at an angle θ_0 with the normal (y-axis). Which of the following statements are correct regarding the trajectory of the ray?",
+    "opts": [
+      "The invariant quantity along the ray path is n(y) sin θ(y) = constant.",
+      "The ray achieves a maximum height y_max = (sin⁻²θ_0 - 1) / a inside the slab if θ_0 is sufficiently large.",
+      "The path of the light ray inside the slab is parabolic in Cartesian coordinates.",
+      "If the ray turns back before reaching y = H, the horizontal displacement x_total accumulated during its up-and-down journey depends on θ_0."
+    ],
+    "ans": [
+      0,
+      1,
+      3
+    ],
+    "sol": "By Snell's law in a medium with stratified refractive index n(y), the horizontal invariant is n(y) sin θ(y) = n_0 sin θ_0. The ray turns around when sin θ = 1, giving n(y_max) = n_0 sin θ_0, which yields y_max = (sin⁻²θ_0 - 1)/a. Solving the differential equation for dy/dx yields a catenary or elliptic-like curve, not a parabola. The horizontal displacement is finite and depends on θ_0.",
+    "id": "LIVE-1798812973355-2",
+    "harvestedAt": "2027-01-01T14:16:13.355Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "INT",
+    "source": "IPhO / INPhO / Pathfinder",
+    "diff": "Advanced",
+    "topic": "Thermodynamics",
+    "q": "One mole of an ideal monoatomic gas undergoes a polytropic thermodynamic process given by the equation P V³/² = constant. If the gas absorbs 100 J of heat during the process, what is the magnitude of the work done by the gas in Joules? (Round to the nearest integer)",
+    "opts": [],
+    "ans": 400,
+    "sol": "For a polytropic process P Vⁿ = constant, the molar heat capacity is C = C_v + R/(1 - n). Here n = 3/2 and C_v = 3R/2. Thus C = 3R/2 + R/(1 - 3/2) = 3R/2 - 2R = -R/2. The heat absorbed is Q = n C ΔT = (1)(-R/2)ΔT = 100 J, which implies R ΔT = -200 J. The work done in a polytropic process is W = [R ΔT] / (1 - n) = (-200) / (1 - 3/2) = (-200) / (-0.5) = 400 J.",
+    "id": "LIVE-1798812973355-3",
+    "harvestedAt": "2027-01-01T14:16:13.355Z"
   }
 ]
