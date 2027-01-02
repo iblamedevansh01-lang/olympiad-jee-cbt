@@ -4161,5 +4161,36 @@
     "sol": "Cr(III) is a d<sup>3</sup> system, which always has 3 unpaired electrons regardless of ligand field strength and forms cis/trans isomers in [Cr(en)<sub>2</sub>Cl<sub>2</sub>]<sup>+</sup>. [Co(NH<sub>3</sub>)<sub>4</sub>Cl<sub>2</sub>]<sup>+</sup> is a d<sup>6</sup> system with 4 unpaired electrons in high spin, but Co(III) is typically low spin (d<sup>6</sup>, 0 unpaired). [Cr(en)<sub>2</sub>Cl<sub>2</sub>]<sup>+</sup> satisfies both d<sup>3</sup> (3 unpaired electrons) and geometrical isomerism.",
     "id": "LIVE-1798844603232-1",
     "harvestedAt": "2027-01-01T23:03:23.232Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "SCQ",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Variable Mass Systems",
+    "q": "A smooth chain of total mass M and total length L is held at rest on a frictionless table with a small length y<sub>0</sub> hanging over a tiny hole. At t = 0, the chain is released. Assuming the chain flows smoothly through the hole without resistance, find the magnitude of the normal force N exerted by the table on the chain as a function of the hanging length y.",
+    "opts": [
+      "Mg(1 - 2y/L)",
+      "Mg(1 - y/L)",
+      "Mg(1 - 3y/L)",
+      "Mg(1 - y/2L)"
+    ],
+    "ans": 0,
+    "sol": "Using Newton's second law for variable mass, F<sub>ext</sub> = dp/dt. The tension at the hole provides the force on the moving chain. Solving the differential equation yields acceleration a = gy/L. The normal force on the remaining table portion (L - y) is N = (M/L)(L - y)(g - a) which simplifies to Mg(1 - 2y/L).",
+    "id": "LIVE-1798863424033-1",
+    "harvestedAt": "2027-01-02T04:17:04.033Z"
+  },
+  {
+    "subj": "Physics",
+    "type": "INT",
+    "source": "MIT 8.012 / 8.022 Honors",
+    "diff": "Advanced",
+    "topic": "Transient Circuits",
+    "q": "In the given circuit, an uncharged capacitor C and a resistor R are connected in series with an ideal battery of emf E via a switch. If the time constant of the circuit is &tau; = RC, find the ratio of the total thermal energy dissipated across the resistor R to the total work done by the battery after the switch is closed for a very long time (t &rarr; &infin;). Express your answer as a percentage integer (e.g., 50 for 50%).",
+    "opts": [],
+    "ans": 50,
+    "sol": "Total energy supplied by the battery is W = CE<sup>2</sup>. The final energy stored in the capacitor is U = (1/2)CE<sup>2</sup>. By energy conservation, the heat dissipated in the resistor is H = W - U = (1/2)CE<sup>2</sup>. The ratio of thermal energy to work done is H / W = 1/2, which equals 50 percent.",
+    "id": "LIVE-1798863424033-2",
+    "harvestedAt": "2027-01-02T04:17:04.033Z"
   }
 ]
