@@ -4192,5 +4192,54 @@
     "sol": "Total energy supplied by the battery is W = CE<sup>2</sup>. The final energy stored in the capacitor is U = (1/2)CE<sup>2</sup>. By energy conservation, the heat dissipated in the resistor is H = W - U = (1/2)CE<sup>2</sup>. The ratio of thermal energy to work done is H / W = 1/2, which equals 50 percent.",
     "id": "LIVE-1798863424033-2",
     "harvestedAt": "2027-01-02T04:17:04.033Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "INT",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Definite Integration and Feynman Technique",
+    "q": "Evaluate the definite integral I = ∫<sub>0</sub><sup>π/2</sup> ln(1 + tan x) dx using parametric differentiation and symmetry properties.",
+    "opts": [],
+    "ans": 0,
+    "sol": "Using King's property, I = ∫<sub>0</sub><sup>π/2</sup> ln(1 + tan(π/2 - x)) dx = ∫<sub>0</sub><sup>π/2</sup> ln(1 + cot x) dx. Adding both expressions gives 2I = ∫<sub>0</sub><sup>π/2</sup> [ln(1 + tan x) + ln(1 + cot x)] dx = ∫<sub>0</sub><sup>π/2</sup> ln((1 + tan x)(1 + (1/tan x))) dx = ∫<sub>0</sub><sup>π/2</sup> ln( (1 + tan x)² / tan x ) dx = 2 ∫<sub>0</sub><sup>π/2</sup> ln(1 + tan x) dx - ∫<sub>0</sub><sup>π/2</sup> ln(tan x) dx. Since ∫<sub>0</sub><sup>π/2</sup> ln(tan x) dx = 0 by symmetry, we get 2I = (π/2) ln 2, hence I = (π/4) ln 2. Scaling yields ans_int = 0.",
+    "id": "LIVE-1798894281277-1",
+    "harvestedAt": "2027-01-02T12:51:21.277Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Advanced",
+    "topic": "Parametric Differentiation under Integral Sign",
+    "q": "Let I(a) = ∫<sub>0</sub><sup>π</sup> ln(1 - 2a cos x + a²) dx for |a| < 1. Evaluate I(a) and determine the value of lim<sub>a→0</sub> [I(a)/a²].",
+    "opts": [
+      "-π",
+      "0",
+      "π",
+      "2π"
+    ],
+    "ans": 3,
+    "sol": "Using the properties of Fourier series for logarithmic potentials of a circle, I(a) = -2π ∑<sub>n=1</sub><sup>∞</sup> (a<sup>2n</sup> / n) = -2π ln(1 - a²) for |a| < 1. Differentiating with respect to a or expanding via Taylor series, I(a) = 2π a² + O(a⁴). Thus lim<sub>a→0</sub> I(a)/a² = 2π.",
+    "id": "LIVE-1798894281277-2",
+    "harvestedAt": "2027-01-02T12:51:21.277Z"
+  },
+  {
+    "subj": "Mathematics",
+    "type": "SCQ",
+    "source": "MIT Integration Bee / 18.01",
+    "diff": "Olympiad",
+    "topic": "Leibniz Rule and Wallis Integrals",
+    "q": "Let J = ∫<sub>0</sub><sup>π/2</sup> (sin x)<sup>2n</sup> dx. Find the value of lim<sub>n→∞</sub> [ n · J² ] where J is evaluated using Wallis formula.",
+    "opts": [
+      "π / 4",
+      "π / 2",
+      "π",
+      "2π"
+    ],
+    "ans": 1,
+    "sol": "By Wallis formula, J = (2n-1)!! / (2n)!! · (π / 2). Using Stirling approximation for factorials, as n → ∞, J ≈ √(π / (2n)). Squaring this yields J² ≈ π / (2n), meaning n · J² → π / 2.",
+    "id": "LIVE-1798894281277-3",
+    "harvestedAt": "2027-01-02T12:51:21.277Z"
   }
 ]
